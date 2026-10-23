@@ -23,7 +23,7 @@ RDEPENDS:${PN}-dev:append:class-native = " ${PN}-compiler"
 # Both dependencies are mutually exclusive
 # RDEPENDS:${PN}-dev += "${PN}-compiler"
 
-SRCREV = "3252a89f10d8e92997862167ca7d095ecda85973"
+SRCREV = "b0c0c4f8823ba69e7e43aaaf183c30a43e549924"
 BRANCH = "v1.84.x"
 SRC_URI = "gitsm://github.com/grpc/grpc.git;protocol=https;branch=${BRANCH};tag=v${PV} \
            file://0001-cmake-Link-with-libatomic-on-rv32-rv64.patch \
@@ -31,7 +31,6 @@ SRC_URI = "gitsm://github.com/grpc/grpc.git;protocol=https;branch=${BRANCH};tag=
            file://0002-tsi-fix-OpenSSL-4.0-const-and-opaque-compatibility.patch \
            file://0003-tsi-fix-ssl_transport_security_utils-for-OpenSSL-4.0.patch \
            file://0004-tsi-fix-remaining-const-qualifiers-for-OpenSSL-4.0.patch \
-           file://0001-security-Update-gRPC-repo-roots.-43699.patch \
            "
 
 inherit cmake pkgconfig
