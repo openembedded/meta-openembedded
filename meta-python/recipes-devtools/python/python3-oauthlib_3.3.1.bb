@@ -11,6 +11,8 @@ SRC_URI += " \
     file://CVE-2026-49264_p2.patch \
     file://CVE-2026-118669-dependent.patch \
     file://CVE-2026-118669.patch \
+    file://CVE-2026-49272_p1.patch \
+    file://CVE-2026-49272_p2.patch \
 "
 
 SRC_URI[sha256sum] = "0f0f8aa759826a193cf66c12ea1af1637f87b9b4622d46e866952bb022e538c9"
