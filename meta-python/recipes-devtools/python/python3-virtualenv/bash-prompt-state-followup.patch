@@ -1,0 +1,160 @@
+From 3598e201f6f044e389136b2347a8a919ac03c5f4 Mon Sep 17 00:00:00 2001
+From: Bernát Gábor <gaborjbernat@gmail.com>
+Date: Thu, 22 Oct 2026 13:06:22 -0700
+Subject: [PATCH] 🐛 fix(bash): escape the prompt for every PS1 state (#3466)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/3598e201f6f044e389136b2347a8a919ac03c5f4]
+
+Backport Changes:
+ - Select the Bash prompt-state correction only. Retain the existing
+   zsh escaping instead of introducing the newer psvar mechanism.
+ - Add compatible unittest coverage for benign prompt values, compatibility
+   levels, unknown shells, nounset, and option transitions in both directions.
+ - Omit the other upstream source, tooling, test-fixture and documentation
+   changes, including docs/changelog/3466.bugfix.rst. The RECORD-writing
+   subset is applied separately by seed-record-exclusive-write.patch.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/activation/bash/activate.sh    | 36 +++++++-----
+ tests/unit/activation/test_cve_2026_113723.py | 79 +++++++++++++++++++++++++++
+ 2 files changed, 101 insertions(+), 14 deletions(-)
+
+diff --git a/src/virtualenv/activation/bash/activate.sh b/src/virtualenv/activation/bash/activate.sh
+index 07e8201103f8c86ffd4eddb0eb6b6f45d08724f1..ea1c0d66a3da0af942d36ac1cf040d2c0b4839f3 100644
+--- a/src/virtualenv/activation/bash/activate.sh
++++ b/src/virtualenv/activation/bash/activate.sh
+@@ -71,23 +71,31 @@ fi
+ if [ -z "${VIRTUAL_ENV_DISABLE_PROMPT-}" ] &&
+     { [ -n "${BASH_VERSION-}" ] || [ -n "${ZSH_VERSION-}" ]; }; then
+     _OLD_VIRTUAL_PS1="${PS1-}"
+-    # bash expands PS1 after decoding its prompt escapes when promptvars is on or in posix mode, so the prompt holds a
+-    # reference to the variable and its value never reaches that expansion; otherwise only the decode runs and
+-    # backslashes need doubling. zsh re-expands backslashes, dollar signs and backticks under PROMPT_SUBST, which a
+-    # user can set after activation, and reads % as a prompt escape. The guards keep the substitutions away from
+-    # POSIX shells such as dash, which reject them with "Bad substitution"
+-    if [ -n "${BASH_VERSION-}" ] && { shopt -q promptvars || shopt -qo posix; }; then
+-        PS1='(${VIRTUAL_ENV_PROMPT-}) '"${PS1-}"
++    if [ -n "${BASH_VERSION-}" ]; then
++        # bash decodes its prompt escapes on every draw and expands the result when promptvars is on or in posix
++        # mode; both can change after activation and an exported PS1 reaches child shells, so the value gets escaped
++        # for both passes whatever the state is now. The escapes are built by concatenation because the replacement
++        # in ${var//pat/rep} loses backslashes depending on the bash version, BASH_COMPAT and patsub_replacement
++        _VIRTUAL_REST=$VIRTUAL_ENV_PROMPT
++        _VIRTUAL_PROMPT=
++        while [ -n "$_VIRTUAL_REST" ]; do
++            _VIRTUAL_CHAR=${_VIRTUAL_REST%"${_VIRTUAL_REST#?}"}
++            _VIRTUAL_REST=${_VIRTUAL_REST#?}
++            case $_VIRTUAL_CHAR in
++                \\) _VIRTUAL_PROMPT="$_VIRTUAL_PROMPT\\\\\\\\" ;;
++                \$ | \`) _VIRTUAL_PROMPT="$_VIRTUAL_PROMPT\\$_VIRTUAL_CHAR" ;;
++                *) _VIRTUAL_PROMPT="$_VIRTUAL_PROMPT$_VIRTUAL_CHAR" ;;
++            esac
++        done
++        unset _VIRTUAL_REST _VIRTUAL_CHAR
+     else
+         _VIRTUAL_PROMPT="${VIRTUAL_ENV_PROMPT//\\/\\\\}"
+-        if [ -n "${ZSH_VERSION-}" ]; then
+-            _VIRTUAL_PROMPT="${_VIRTUAL_PROMPT//\$/\\\$}"
+-            _VIRTUAL_PROMPT="${_VIRTUAL_PROMPT//\`/\\\`}"
+-            _VIRTUAL_PROMPT="${_VIRTUAL_PROMPT//\%/%%}"
+-        fi
+-        PS1="(${_VIRTUAL_PROMPT}) ${PS1-}"
+-        unset _VIRTUAL_PROMPT
++        _VIRTUAL_PROMPT="${_VIRTUAL_PROMPT//\$/\\\$}"
++        _VIRTUAL_PROMPT="${_VIRTUAL_PROMPT//\`/\\\`}"
++        _VIRTUAL_PROMPT="${_VIRTUAL_PROMPT//\%/%%}"
+     fi
++    PS1="(${_VIRTUAL_PROMPT}) ${PS1-}"
++    unset _VIRTUAL_PROMPT
+ fi
+ 
+ # Make sure to unalias pydoc if it's already there
+diff --git a/tests/unit/activation/test_cve_2026_113723.py b/tests/unit/activation/test_cve_2026_113723.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..27c4596952332451b6d52082b26ad4505bca77f3
+--- /dev/null
++++ b/tests/unit/activation/test_cve_2026_113723.py
+@@ -0,0 +1,79 @@
++from __future__ import annotations
++
++import os
++import shlex
++import shutil
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++
++
++@unittest.skipIf(os.name == "nt", "requires POSIX shell activation")
++class TestPromptCompatibility(unittest.TestCase):
++    def activation(self, root, prompt):
++        template = Path(__file__).resolve().parents[3] / "src/virtualenv/activation/bash/activate.sh"
++        text = template.read_text(encoding="utf-8")
++        for key, value in {
++            "__VIRTUAL_ENV__": str(root / "env"),
++            "__BIN_NAME__": "bin",
++            "__VIRTUAL_PROMPT__": prompt,
++        }.items():
++            text = text.replace(key, shlex.quote(value))
++        activate = root / "activate"
++        activate.write_text(text, encoding="utf-8")
++        return activate
++
++    def run_bash(self, activate, before="", after="", compatibility="42"):
++        env = {**os.environ, "TERM": "dumb", "BASH_COMPAT": compatibility}
++        env.pop("VIRTUAL_ENV_DISABLE_PROMPT", None)
++        commands = before + "\nPS1='BASE>'\n. " + shlex.quote(str(activate)) + "\n" + after + "\nexit\n"
++        return subprocess.run(
++            ["bash", "--noprofile", "--norc", "-i"], input=commands,
++            text=True, capture_output=True, env=env, timeout=10, check=True,
++        )
++
++    @unittest.skipUnless(shutil.which("bash"), "bash is not available")
++    def test_literal_prompt_with_compatibility_and_option_changes(self):
++        for compatibility in ("42", "44"):
++            for before, after in (
++                ("", ""),
++                ("shopt -u promptvars", "shopt -s promptvars"),
++                ("shopt -u promptvars", "set -o posix"),
++                ("shopt -u promptvars; set -o posix", ""),
++            ):
++                for prompt in ("plain", r"a\$HOME%tail", r"doubled\\slashes"):
++                    with self.subTest(compatibility=compatibility, before=before, after=after, prompt=prompt):
++                        with tempfile.TemporaryDirectory() as folder:
++                            activate = self.activation(Path(folder), prompt)
++                            result = self.run_bash(activate, before, after, compatibility)
++                            self.assertIn(f"({prompt}) BASE>", result.stderr)
++
++    @unittest.skipUnless(shutil.which("bash"), "bash is not available")
++    def test_promptvars_on_to_off_keeps_plain_prompt(self):
++        for prompt in ("plain", "two words", "owner's env"):
++            with self.subTest(prompt=prompt), tempfile.TemporaryDirectory() as folder:
++                activate = self.activation(Path(folder), prompt)
++                result = self.run_bash(activate, before="shopt -s promptvars", after="shopt -u promptvars")
++                self.assertIn(f"({prompt}) BASE>", result.stderr)
++                self.assertNotIn("${VIRTUAL_ENV_PROMPT-}", result.stderr)
++
++    @unittest.skipUnless(shutil.which("bash"), "bash is not available")
++    def test_unset_prompt_with_nounset(self):
++        with tempfile.TemporaryDirectory() as folder:
++            activate = self.activation(Path(folder), "plain")
++            result = self.run_bash(activate, after="set -u; unset VIRTUAL_ENV_PROMPT")
++            self.assertIn("(plain) BASE>", result.stderr)
++            self.assertNotIn("unbound variable", result.stderr)
++
++    @unittest.skipUnless(shutil.which("bash"), "bash is not available")
++    def test_unknown_shell_keeps_existing_prompt(self):
++        with tempfile.TemporaryDirectory() as folder:
++            activate = self.activation(Path(folder), "plain")
++            result = subprocess.run(
++                ["bash", "--noprofile", "--norc", "-c",
++                 'unset BASH_VERSION ZSH_VERSION; PS1=base; . "$1"; printf "%s" "$PS1"',
++                 "test", str(activate)],
++                text=True, capture_output=True, timeout=10, check=True,
++            )
++            self.assertEqual(result.stdout, "base")
