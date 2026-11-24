@@ -1,0 +1,165 @@
+From 685435d7fb53da12da99e195ee2753f5ca083249 Mon Sep 17 00:00:00 2001
+From: Bernát Gábor <gaborjbernat@gmail.com>
+Date: Sat, 17 Oct 2026 02:08:22 -0700
+Subject: [PATCH] 🐛 fix(fish): separate escapes from multibyte text (#3413)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CVE: CVE-2026-113732
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/685435d7fb53da12da99e195ee2753f5ca083249]
+
+Backport Changes:
+ - Refresh FishActivator context for 20.25.3 and omit the release-only
+   changelog fragment.
+ - Adapt the literal quoting tests to the existing pytest layout and add
+   unittest checks that run without a Fish installation. Add benign generated
+   activation path/prompt checks for UTF-8 and Fish 3 legacy multibyte locales,
+   skipping unavailable shells or locales. The older source has no Tcl/Tk paths.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/activation/fish/__init__.py    |  7 +-
+ tests/unit/activation/test_cve_2026_113732.py | 96 +++++++++++++++++++++++++++
+ tests/unit/activation/test_fish.py            |  2 +-
+ 3 files changed, 101 insertions(+), 4 deletions(-)
+
+diff --git a/src/virtualenv/activation/fish/__init__.py b/src/virtualenv/activation/fish/__init__.py
+index a402ce1d4483f1ea329d736405136d22e41eb543..6da51ddd2ad02b4fc7f16e177ecd2694518a54b5 100644
+--- a/src/virtualenv/activation/fish/__init__.py
++++ b/src/virtualenv/activation/fish/__init__.py
+@@ -1,5 +1,7 @@
+ from __future__ import annotations
+ 
++import re
++
+ from virtualenv.activation.via_template import ViaTemplateActivator
+ 
+ 
+@@ -9,9 +11,8 @@ class FishActivator(ViaTemplateActivator):
+ 
+     @staticmethod
+     def quote(string):
+-        # fish reads \\ and \' as escapes inside single quotes, unlike POSIX sh, so shlex.quote's output lets a
+-        # backslash before a quote end the literal early
+-        return "'" + string.replace("\\", "\\\\").replace("'", "\\'") + "'"
++        # Keep escapes beside ASCII quotes so legacy decoders cannot absorb them into a preceding multibyte character.
++        return "'" + re.sub(r"[\\']", lambda match: f"'\\{match.group()}'", string) + "'"
+ 
+ 
+ __all__ = [
+diff --git a/tests/unit/activation/test_cve_2026_113732.py b/tests/unit/activation/test_cve_2026_113732.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c7619b07d57411fd82e85aecdcec5f83cf11452e
+--- /dev/null
++++ b/tests/unit/activation/test_cve_2026_113732.py
+@@ -0,0 +1,96 @@
++from __future__ import annotations
++
++import os
++import shutil
++import subprocess
++import tempfile
++import unittest
++from argparse import Namespace
++from pathlib import Path
++from types import SimpleNamespace
++
++
++class TestFishQuote(unittest.TestCase):
++    def test_empty(self):
++        from virtualenv.activation import FishActivator
++
++        self.assertEqual(FishActivator.quote(""), "''")
++
++    def test_space(self):
++        from virtualenv.activation import FishActivator
++
++        self.assertEqual(FishActivator.quote("plain text"), "'plain text'")
++
++    def test_unicode_apostrophe(self):
++        from virtualenv.activation import FishActivator
++
++        self.assertEqual(FishActivator.quote("café's"), "'café'\\''s'")
++
++    def test_unicode_backslash(self):
++        from virtualenv.activation import FishActivator
++
++        self.assertEqual(FishActivator.quote("café\\path"), "'café'\\\\'path'")
++
++
++@unittest.skipIf(os.name == "nt", "requires POSIX fish activation")
++@unittest.skipUnless(shutil.which("fish"), "fish is not available")
++class TestFishActivationValues(unittest.TestCase):
++    @staticmethod
++    def available_locales():
++        if not shutil.which("locale"):
++            return set()
++        result = subprocess.run(["locale", "-a"], capture_output=True, text=True, check=True)
++        return set(result.stdout.splitlines())
++
++    def check_activation(self, locale_name, name, prompt):
++        from virtualenv.activation import FishActivator
++
++        with tempfile.TemporaryDirectory() as folder:
++            root = Path(folder)
++            dest = root / name
++            bin_dir = dest / "bin"
++            bin_dir.mkdir(parents=True)
++            creator = SimpleNamespace(dest=dest, bin_dir=bin_dir, env_name=name, pyenv_cfg={})
++            [activate] = FishActivator(Namespace(prompt=prompt)).generate(creator)
++            env = {**os.environ, "HOME": str(root), "LC_ALL": locale_name}
++            env.pop("VIRTUAL_ENV_DISABLE_PROMPT", None)
++            result = subprocess.run(
++                [
++                    "fish", "--no-config", "-c",
++                    'function fish_prompt; printf BASE; end; source $argv[1]; '
++                    'printf "%s\\n" "$VIRTUAL_ENV" "$VIRTUAL_ENV_PROMPT"; fish_prompt',
++                    str(activate),
++                ],
++                env=env, capture_output=True, timeout=10, check=True,
++            )
++            expected = f"{dest}\n{prompt}\n({prompt}) BASE\n".encode("utf-8")
++            self.assertEqual(result.stdout, expected)
++
++    def test_utf8_paths_and_prompts(self):
++        available = self.available_locales()
++        locale_name = next((name for name in ("C.UTF-8", "C.utf8", "en_US.UTF-8", "en_US.utf8") if name in available), None)
++        if locale_name is None:
++            self.skipTest("a UTF-8 locale is not available")
++        for name, prompt in (
++            ("two words", "plain prompt"),
++            ("owner's\\env", "owner's\\prompt"),
++            ("euro€'env", "euro€'prompt"),
++        ):
++            with self.subTest(name=name, prompt=prompt):
++                self.check_activation(locale_name, name, prompt)
++
++    def test_fish3_legacy_locale_paths_and_prompts(self):
++        version = subprocess.run(["fish", "--version"], capture_output=True, text=True, check=True).stdout
++        if "version 3." not in version:
++            self.skipTest("the legacy locale regression requires fish 3")
++        available = self.available_locales()
++        locales = [name for name in ("ja_JP.eucjp", "zh_CN.gbk", "zh_CN.gb18030", "zh_TW.big5") if name in available]
++        if not locales:
++            self.skipTest("a legacy multibyte locale is not available")
++        for locale_name in locales:
++            for name, prompt in (
++                ("euro€'env", "euro€'prompt"),
++                ("euro€\\env", "euro€\\prompt"),
++            ):
++                with self.subTest(locale=locale_name, name=name, prompt=prompt):
++                    self.check_activation(locale_name, name, prompt)
+diff --git a/tests/unit/activation/test_fish.py b/tests/unit/activation/test_fish.py
+index 8a9397ea5fb15d600082ed27f873f4264a908c18..f1ce6e93a893d8bbf2f6c2d3a51e884a9c901f3a 100644
+--- a/tests/unit/activation/test_fish.py
++++ b/tests/unit/activation/test_fish.py
+@@ -11,7 +11,7 @@ from virtualenv.info import IS_WIN
+     [
+         ("", "''"),
+         ("plain path", "'plain path'"),
+-        ("a\\b'c", "'a\\\\b\\'c'"),
++        ("a\\b'c", "'a'\\\\'b'\\''c'"),
+     ],
+ )
+ def test_fish_quote(value, expected):
