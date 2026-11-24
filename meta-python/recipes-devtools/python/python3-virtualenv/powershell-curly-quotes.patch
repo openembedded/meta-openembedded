@@ -1,0 +1,103 @@
+From 876c5ba473a311c14933eb767cc18f5d4ab3df7c Mon Sep 17 00:00:00 2001
+From: Bernát Gábor <gaborjbernat@gmail.com>
+Subject: [PATCH] 🐛 fix(activation): escape PowerShell curly single quotes
+ (#3325)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+PowerShell treats U+2018-U+201B as single-quote delimiters just like the
+ASCII apostrophe, so a prompt, environment name or Tcl/Tk library path
+carrying one closed quote()'s literal early and ran the trailing text.
+Double each of those code points too, matching how PowerShell escapes a
+quote inside a single-quoted string.
+
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/876c5ba473a311c14933eb767cc18f5d4ab3df7c]
+
+Backport Changes:
+ - Apply the five-delimiter rule with a compact str.replace loop over
+   ASCII apostrophe and U+2018-U+201B, doubling each delimiter. Retain the
+   original fix's quoting docstring instead of the follow-up's explanatory
+   comments. Omit docs/changelog/3325.bugfix.rst (release notes).
+ - Retain the older untyped method signature. Add unittest delimiter checks
+   and generated activation coverage; omit unavailable Tcl/Tk fixtures.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/activation/powershell/__init__.py   |  3 +-
+ .../activation/test_cve_powershell_curly_quotes.py | 53 ++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 1 deletion(-)
+
+diff --git a/src/virtualenv/activation/powershell/__init__.py b/src/virtualenv/activation/powershell/__init__.py
+index 8489656cc7e9ffa6a6a03fa2694052a0f94aa76f..6cbae10e6ea623d54605c91a40fc7386620fb1dd 100644
+--- a/src/virtualenv/activation/powershell/__init__.py
++++ b/src/virtualenv/activation/powershell/__init__.py
+@@ -16,7 +16,8 @@ class PowerShellActivator(ViaTemplateActivator):
+         [1]: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules
+         [2]: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parsing#passing-arguments-that-contain-quote-characters
+         """  # noqa: D205
+-        string = string.replace("'", "''")
++        for delimiter in "'\u2018\u2019\u201a\u201b":
++            string = string.replace(delimiter, delimiter * 2)
+         return f"'{string}'"
+ 
+ 
+diff --git a/tests/unit/activation/test_cve_powershell_curly_quotes.py b/tests/unit/activation/test_cve_powershell_curly_quotes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bcc31bb3526f5b5cca98427d59576c013937df90
+--- /dev/null
++++ b/tests/unit/activation/test_cve_powershell_curly_quotes.py
+@@ -0,0 +1,53 @@
++"""PowerShell's single-quoted literals recognize typographic delimiters."""
++from __future__ import annotations
++
++import json
++import shutil
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++
++from virtualenv.activation import PowerShellActivator
++from virtualenv.run import cli_run
++
++
++class PowerShellCurlyQuoteTests(unittest.TestCase):
++    def test_all_single_quote_delimiters_are_literal(self):
++        cases = [
++            ("owner's", "'owner''s'"),
++            ("owner\u2018s", "'owner\u2018\u2018s'"),
++            ("owner\u2019s", "'owner\u2019\u2019s'"),
++            ("owner\u201as", "'owner\u201a\u201as'"),
++            ("owner\u201bs", "'owner\u201b\u201bs'"),
++            ("", "''"),
++            ("two words", "'two words'"),
++        ]
++        for value, expected in cases:
++            with self.subTest(value=value):
++                self.assertEqual(PowerShellActivator.quote(value), expected)
++
++    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell is not installed")
++    def test_generated_activation_preserves_typographic_prompt(self):
++        with tempfile.TemporaryDirectory() as directory:
++            dest = Path(directory) / "env"
++            prompt = "owner's \u2018plain\u2019 \u201aquoted\u201b prompt"
++            cli_run([
++                "--without-pip", "--no-periodic-update", "--activators", "powershell",
++                "--prompt", prompt, str(dest),
++            ])
++            wrapper = Path(directory) / "check.ps1"
++            wrapper.write_text(
++                '. $args[0]\n@($env:VIRTUAL_ENV, $env:VIRTUAL_ENV_PROMPT) | ConvertTo-Json -Compress\n',
++                encoding="utf-8-sig",
++            )
++            result = subprocess.run(
++                ["pwsh", "-NoLogo", "-NoProfile", "-NonInteractive", "-File", str(wrapper),
++                 str(dest / "bin/activate.ps1")],
++                check=True, capture_output=True, text=True, encoding="utf-8", timeout=30,
++            )
++            self.assertEqual(json.loads(result.stdout), [str(dest), prompt])
++
++
++if __name__ == "__main__":
++    unittest.main()
