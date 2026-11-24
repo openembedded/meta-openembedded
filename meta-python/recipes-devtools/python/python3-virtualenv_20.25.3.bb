@@ -8,6 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0ce089158cf60a8ab6abb452b6405538"
 
 SRC_URI += "file://CVE-2026-22702.patch \
             file://CVE-2024-53899.patch \
+            file://CVE-2026-113776.patch \
             file://powershell-curly-quotes.patch \
 "
 SRC_URI[sha256sum] = "7bb554bbdfeaacc3349fa614ea5bff6ac300fc7c335e9facf3a3bcfc703f45be"
