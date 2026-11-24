@@ -21,6 +21,7 @@ SRC_URI += "file://CVE-2026-22702.patch \
             file://CVE-2026-113723.patch \
             file://bash-prompt-state-followup.patch \
             file://CVE-2026-113720.patch \
+            file://CVE-2026-113719.patch \
 "
 SRC_URI[sha256sum] = "7bb554bbdfeaacc3349fa614ea5bff6ac300fc7c335e9facf3a3bcfc703f45be"
 
