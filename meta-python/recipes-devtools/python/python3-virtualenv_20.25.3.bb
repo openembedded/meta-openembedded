@@ -16,6 +16,8 @@ SRC_URI += "file://CVE-2026-22702.patch \
             file://CVE-2026-113726.patch \
             file://CVE-2026-113725.patch \
             file://CVE-2026-113715.patch \
+            file://ensure-within-prerequisite.patch \
+            file://CVE-2026-113716.patch \
 "
 SRC_URI[sha256sum] = "7bb554bbdfeaacc3349fa614ea5bff6ac300fc7c335e9facf3a3bcfc703f45be"
 

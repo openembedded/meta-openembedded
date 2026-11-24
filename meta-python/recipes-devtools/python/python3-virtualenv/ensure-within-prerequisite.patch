@@ -1,0 +1,107 @@
+From d25f28699eefb1fc34a251e5adf2b5de844c36cd Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
+Date: Sat, 17 Oct 2026 03:25:09 -0700
+Subject: [PATCH] 🐛 fix(create): replace generated file links (#3431)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/d25f28699eefb1fc34a251e5adf2b5de844c36cd]
+
+Backport Changes:
+ - Extract only ensure_within and its exports as a prerequisite for the
+   directory-link fix. The remaining file-writing changes are applied
+   separately in CVE-2026-113721.patch.
+ - Adapt the helper to the older untyped path and logging interfaces.
+   Omit the newer test fixtures and release-only changelog; directory
+   creation checks are retained in the following CVE backport.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/util/path/__init__.py |  3 ++-
+ src/virtualenv/util/path/_sync.py    | 36 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 37 insertions(+), 2 deletions(-)
+
+diff --git a/src/virtualenv/util/path/__init__.py b/src/virtualenv/util/path/__init__.py
+index c144d8dfd7704d4727472c3695c32dddfb0b8959..f2cccc8d83d19c62ea2d6ba1453ac8850dd665fa 100644
+--- a/src/virtualenv/util/path/__init__.py
++++ b/src/virtualenv/util/path/__init__.py
+@@ -1,13 +1,14 @@
+ from __future__ import annotations
+ 
+ from ._permission import make_exe, set_tree
+-from ._sync import copy, copytree, ensure_dir, safe_delete, symlink
++from ._sync import copy, copytree, ensure_dir, ensure_within, safe_delete, symlink
+ from ._win import get_short_path_name
+ 
+ __all__ = [
+     "copy",
+     "copytree",
+     "ensure_dir",
++    "ensure_within",
+     "get_short_path_name",
+     "make_exe",
+     "safe_delete",
+diff --git a/src/virtualenv/util/path/_sync.py b/src/virtualenv/util/path/_sync.py
+index 78684f0158315f46c3aaf644fc416c5c414e42e2..bf2410fb1970f5a37dc5a0adf3fa1e873ee1d006 100644
+--- a/src/virtualenv/util/path/_sync.py
++++ b/src/virtualenv/util/path/_sync.py
+@@ -4,7 +4,10 @@ import logging
+ import os
+ import shutil
+ import sys
+-from stat import S_IWUSR
++from stat import S_ISDIR, S_ISLNK, S_IWUSR
++
++if os.name == "nt":
++    from stat import IO_REPARSE_TAG_MOUNT_POINT
+ 
+ 
+ def ensure_dir(path):
+@@ -13,6 +16,36 @@ def ensure_dir(path):
+         os.makedirs(str(path))
+ 
+ 
++def ensure_within(root, path):
++    """Create directories under root, replacing links before writing through them."""
++    parts = path.relative_to(root).parts
++    if ".." in parts:
++        raise ValueError(f"environment directory {path} must remain inside {root}")
++    ensure_dir(root)
++    folder = root
++    for part in parts:
++        folder /= part
++        try:
++            metadata = folder.lstat()
++        except FileNotFoundError:
++            pass
++        else:
++            if S_ISLNK(metadata.st_mode):
++                logging.warning("replace environment directory link %s", folder)
++                folder.unlink()
++            elif os.name == "nt" and metadata.st_reparse_tag == IO_REPARSE_TAG_MOUNT_POINT:
++                logging.warning("replace environment directory junction %s", folder)
++                folder.rmdir()
++        try:
++            folder.mkdir()
++        except FileExistsError:
++            created = folder.lstat()
++            if not S_ISDIR(created.st_mode) or (
++                os.name == "nt" and created.st_reparse_tag == IO_REPARSE_TAG_MOUNT_POINT
++            ):
++                raise NotADirectoryError(f"environment directory is not a real directory: {folder}") from None
++
++
+ def ensure_safe_to_do(src, dest):
+     if src == dest:
+         msg = f"source and destination is the same {src}"
+@@ -77,6 +110,7 @@ __all__ = [
+     "copy",
+     "copytree",
+     "ensure_dir",
++    "ensure_within",
+     "safe_delete",
+     "symlink",
+     "symlink",
