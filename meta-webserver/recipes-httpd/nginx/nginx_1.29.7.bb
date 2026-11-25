@@ -22,6 +22,7 @@ SRC_URI:append = " \
     file://CVE-2026-123633.patch \
     file://CVE-2026-123640_p1.patch \
     file://CVE-2026-123640_p2.patch \
+    file://CVE-2026-120967.patch \
 "
 
 # 1.28.x branch is the current stable branch, the recommended default
