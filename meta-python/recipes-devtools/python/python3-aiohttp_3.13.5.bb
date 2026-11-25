@@ -40,6 +40,7 @@ SRC_URI += " \
     file://CVE-2026-128127.patch \
     file://CVE-2026-128128.patch \
     file://CVE-2026-128129.patch \
+    file://CVE-2026-128132.patch \
 "
 
 CVE_PRODUCT = "aiohttp:aiohttp"
