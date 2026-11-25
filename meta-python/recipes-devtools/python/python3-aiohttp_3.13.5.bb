@@ -43,6 +43,7 @@ SRC_URI += " \
 "
 
 CVE_PRODUCT = "aiohttp:aiohttp"
+CVE_STATUS[CVE-2026-128131] = "not-applicable-config: The current sources and recipe patches lack concatenated-member iteration in ZLibDecompressor and ZSTDDecompressor."
 CVE_STATUS_GROUPS = "CVE_AIOHTTP_FIX_3_13_4"
 CVE_AIOHTTP_FIX_3_13_4[status] = "fixed-version: fixed in 3.13.4"
 CVE_AIOHTTP_FIX_3_13_4 = "CVE-2026-22815 CVE-2026-34513 CVE-2026-34514 \
