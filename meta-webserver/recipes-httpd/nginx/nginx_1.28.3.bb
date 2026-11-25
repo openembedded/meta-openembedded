@@ -25,6 +25,8 @@ SRC_URI:append = " \
     file://CVE-2026-120967.patch \
     file://CVE-2026-118899_p1.patch \
     file://CVE-2026-118899_p2.patch \
+    file://CVE-2026-123634-dependent.patch \
+    file://CVE-2026-123634.patch \
 "
 
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3dc49537b08b14c8b66ad247bb4c4593"
