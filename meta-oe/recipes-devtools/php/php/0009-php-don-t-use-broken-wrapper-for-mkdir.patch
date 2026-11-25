@@ -1,7 +1,7 @@
-From 8707720c0aea405f0e06d67354f239232cc823cc Mon Sep 17 00:00:00 2001
+From 56b0a53255b4507f64b9023d0be788097a86e7f6 Mon Sep 17 00:00:00 2001
 From: Claude Bing <cbing@cybernetics.com>
 Date: Tue, 9 Nov 2021 13:10:02 -0500
-Subject: [PATCH 09/11] php: don't use broken wrapper for mkdir
+Subject: [PATCH] php: don't use broken wrapper for mkdir
 
 Signed-off-by: Koen Kooi <koen@dominion.thruhere.net>
 
@@ -17,7 +17,7 @@ Upstream-Status: Pending
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/build/Makefile.global b/build/Makefile.global
-index 6566d052de..eb39421f2a 100644
+index b11ce20a..94e6c7b1 100644
 --- a/build/Makefile.global
 +++ b/build/Makefile.global
 @@ -1,4 +1,4 @@
@@ -26,6 +26,3 @@ index 6566d052de..eb39421f2a 100644
  INSTALL = $(top_srcdir)/build/shtool install -c
  INSTALL_DATA = $(INSTALL) -m 644
  
--- 
-2.25.1
-

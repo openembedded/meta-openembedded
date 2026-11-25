@@ -1,7 +1,7 @@
-From 03aa51625e0d1aa156c2f7cd71503b1f435d35a4 Mon Sep 17 00:00:00 2001
+From 2e941785139745116fc525164511e8b29cb9363e Mon Sep 17 00:00:00 2001
 From: Claude Bing <cbing@cybernetics.com>
 Date: Tue, 9 Nov 2021 13:08:06 -0500
-Subject: [PATCH 07/11] sapi/cli/config.m4: fix build directory
+Subject: [PATCH] sapi/cli/config.m4: fix build directory
 
 Upstream-Status: Inappropriate
 
@@ -15,7 +15,7 @@ Signed-off-by: Claude Bing <cbing@cybernetics.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/sapi/cli/config.m4 b/sapi/cli/config.m4
-index d17d531683..f2f87f9164 100644
+index 1b8e67f0..f0249194 100644
 --- a/sapi/cli/config.m4
 +++ b/sapi/cli/config.m4
 @@ -47,7 +47,7 @@ if test "$PHP_CLI" != "no"; then
@@ -27,6 +27,3 @@ index d17d531683..f2f87f9164 100644
    PHP_SUBST(PHP_EXECUTABLE)
  
    dnl Expose to Makefile.
--- 
-2.25.1
-
