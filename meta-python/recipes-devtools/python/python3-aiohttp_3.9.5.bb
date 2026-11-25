@@ -49,6 +49,7 @@ SRC_URI += "file://CVE-2024-52304.patch \
            file://CVE-2026-69243_p1.patch \
            file://CVE-2026-69243_p2.patch \
            file://CVE-2026-69243_CVE-2026-128129.patch \
+           file://CVE-2026-69244.patch \
            "
 
 CVE_STATUS[CVE-2026-34515] = "not-applicable-platform: Vulnerability only affects applications running on Windows"
