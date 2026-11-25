@@ -32,6 +32,8 @@ SRC_URI += " \
     file://CVE-2026-111063_p1.patch \
     file://CVE-2026-111063_p2.patch \
     file://CVE-2026-111064.patch \
+    file://CVE-2026-123817_p1.patch \
+    file://CVE-2026-123817_p2.patch \
 "
 
 CVE_PRODUCT = "aiohttp:aiohttp"
@@ -50,6 +52,13 @@ do_configure:prepend() {
         -I ${S}/aiohttp \
         -o ${S}/aiohttp/_http_parser.c \
         ${S}/aiohttp/_http_parser.pyx
+
+    cp ${S}/aiohttp/_websocket/reader_py.py \
+        ${S}/aiohttp/_websocket/reader_c.py
+    cython3 -3 -Werror \
+        -I ${S}/aiohttp \
+        -o ${S}/aiohttp/_websocket/reader_c.c \
+        ${S}/aiohttp/_websocket/reader_c.py
 }
 
 PACKAGECONFIG ??= ""
