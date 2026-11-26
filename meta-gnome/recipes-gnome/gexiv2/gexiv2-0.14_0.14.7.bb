@@ -15,7 +15,7 @@ GTKDOC_MESON_OPTION = "gtk_doc"
 
 inherit gnomebase gobject-introspection gtk-doc vala
 
-SRC_URI[archive.sha256sum] = "606c28aaae7b1f3ef5c8eabe5e7dffd7c5a1c866d25b7671fb847fe287a72b8b"
+SRC_URI[archive.sha256sum] = "373b67b24f1a7b5c0606aaf0ea00b352f9511751e21deba0bac650bd5159c93d"
 
 # The command line tool and the python override would clash with the files
 # installed by the current gexiv2 recipe.
