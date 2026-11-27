@@ -13,7 +13,6 @@ PTESTS_FAST_META_MULTIMEDIA = "\
     gupnp-igd \
     libmediaart-2.0 \
     libopenmpt \
-    wireplumber \
 "
 
 PTESTS_SLOW_META_MULTIMEDIA = "\
