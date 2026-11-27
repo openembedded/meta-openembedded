@@ -301,7 +301,6 @@ RDEPENDS:packagegroup-meta-python3 = "\
     python3-prompt-toolkit \
     python3-protobuf \
     python3-ptyprocess \
-    python3-pulsectl \
     python3-puremagic \
     python3-py-cpuinfo \
     python3-py-ecc \
