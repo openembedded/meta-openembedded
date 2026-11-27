@@ -21,7 +21,7 @@ VALA_MESON_DISABLE_FLAG ?= 'disabled'
 PACKAGECONFIG[pulseaudio] = "-Dpulseaudio=enabled,-Dpulseaudio=disabled,pulseaudio"
 PACKAGECONFIG[sasl] = "-Dsasl=enabled,-Dsasl=disabled,cyrus-sasl"
 
-PACKAGECONFIG ??= "pulseaudio sasl"
+PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'pulseaudio', d)} sasl"
 
 inherit pkgconfig gnomebase gettext gobject-introspection vala features_check
 
