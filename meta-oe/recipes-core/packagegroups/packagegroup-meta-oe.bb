@@ -242,7 +242,6 @@ RDEPENDS:packagegroup-meta-oe-devtools = "\
     debootstrap \
     dmalloc \
     ${@bb.utils.contains("PACKAGE_CLASSES", "package_rpm", "dnf-plugin-tui", "", d)} \
-    doxygen \
     flatbuffers \
     ${@bb.utils.contains("DISTRO_FEATURES", "x11", "geany-plugins geany", "", d)} \
     giflib \
