@@ -17,6 +17,8 @@ S = "${UNPACKDIR}/xdebug-${XDEBUG_VERSION}"
 
 UPSTREAM_CHECK_URI = "https://github.com/xdebug/xdebug/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
+# The check skips pre-release tags and there is no 3.6.0 release yet
+UPSTREAM_VERSION_UNKNOWN = "1"
 
 inherit autotools
 
