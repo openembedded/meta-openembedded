@@ -13,6 +13,9 @@ SRC_URI = "\
 
 SRC_URI[sha256sum] = "28d497a5b01c7517b2084c4b4768a1fdbbac587242775af50f5219936056361f"
 
+UPSTREAM_CHECK_URI = "https://github.com/google/perfetto/releases"
+UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+(\.\d+)+)$"
+
 S = "${UNPACKDIR}/${BP}"
 
 inherit meson
