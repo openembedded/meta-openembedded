@@ -5,12 +5,13 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://COPYING;md5=f27445198ba1500f508fce2b183ce0ff"
 DEPENDS = "sqlite3 sqlite3-native"
 
-SRC_URI = "https://download.osgeo.org/${BPN}/${BP}.tar.gz"
+GITHUB_BASE_URI = "https://github.com/OSGeo/PROJ/releases"
+SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/${BP}.tar.gz"
 SRC_URI[sha256sum] = "791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3"
 
-UPSTREAM_CHECK_REGEX = "proj-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
+UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
 
-inherit bash-completion cmake lib_package pkgconfig
+inherit bash-completion cmake lib_package pkgconfig github-releases
 
 EXTRA_OECMAKE = "-DBUILD_TESTING=OFF"
 
