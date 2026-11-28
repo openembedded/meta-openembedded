@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
 
 PYPI_PACKAGE = "python-discovery"
 
-SRC_URI[sha256sum] = "cea89e8a8b86e19731c67f8393f34eb1a2f96c9f97f3e406929a99c646a2358d"
+SRC_URI[sha256sum] = "5d66dd004e6972687438a799fa0895b7a900c1b7324a525196f1826bf7cebb03"
 
 inherit pypi python_hatchling ptest-python-pytest
 
