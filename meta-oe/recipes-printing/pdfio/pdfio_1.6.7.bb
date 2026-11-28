@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
 DEPENDS = "zlib"
 
 SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz"
-SRC_URI[sha256sum] = "be9790ff2e9f0b7052fca8e96f2fdb6ebac903910e7ed8e2d1de4b1e55a40a23"
+SRC_URI[sha256sum] = "4ca478ed8399ec0176b7cb849fd9c368305f357a985d44301d669170496e432a"
 
 GITHUB_BASE_URI = "https://github.com/michaelrsweet/pdfio/releases"
 
