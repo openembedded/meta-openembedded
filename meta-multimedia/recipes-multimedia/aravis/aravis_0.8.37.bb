@@ -16,7 +16,7 @@ DEPENDS += "\
 "
 
 SRC_URI = "https://github.com/AravisProject/aravis/releases/download/${PV}/${BPN}-${PV}.tar.xz"
-SRC_URI[sha256sum] = "246deaa0042a387ff1bc00332d0fb80537ce14abde2c28d1a54c91f17adc51bf"
+SRC_URI[sha256sum] = "231d22a63d3f8bcd0aa7868c05210b6ab532ea73a04c969fa8c9c643eff9a60c"
 
 UPSTREAM_CHECK_URI = "https://github.com/AravisProject/aravis/releases"
 # odd minor versions are development releases
