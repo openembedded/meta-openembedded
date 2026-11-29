@@ -16,11 +16,9 @@ PACKAGECONFIG[with-tests] = "-DSDBUSCPP_BUILD_TESTS=ON -DSDBUSCPP_INSTALL_TESTS=
 
 DEPENDS += "expat"
 
-SRCREV = "ca073434d2c03c2b619f7e23f285cebbf32c7e46"
+SRCREV = "83c6786e843795bef1667c178fd387cdafbc5d84"
 SRC_URI = "git://github.com/Kistler-Group/sdbus-cpp.git;protocol=https;branch=master;tag=v${PV} \
            file://0001-test-Fix-error-factory-test-for-musl-libc-compatibil.patch \
-           file://0002-tests-Use-a-longer-timeout-for-the-large-argument-me.patch \
-           file://0003-tests-Relax-the-measured-timeout-bound-in-timeout-te.patch \
            file://0004-test-complete-awaitable-test-tasks-only-after-final-.patch \
            file://run-ptest"
 
