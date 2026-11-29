@@ -21,7 +21,7 @@ REQUIRED_DISTRO_FEATURES = "opengl gobject-introspection-data"
 
 GIR_MESON_OPTION = ""
 
-SRC_URI[archive.sha256sum] = "2b2d091bec52345dab27d72b04828f89a134f946bc0a9cbdb3a2b0d055a5e032"
+SRC_URI[archive.sha256sum] = "8264f0fe6a4b1d574cf97f2c518f12f5015c44928d6b11b05fe0d0c657a16cd8"
 SRC_URI += "file://0001-meson-Support-cross-compilation-via-a-rust_target-cr.patch"
 
 require ${BPN}-crates.inc
