@@ -10,8 +10,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.TXT;md5=3bb66a14534286912cd6f26649b5c60a \
 
 DEPENDS = "clang"
 
-SRCREV = "01a091d16b3dedb808db21f32ed3e761737a3691"
-SRC_URI = "git://github.com/include-what-you-use/include-what-you-use.git;protocol=https;branch=clang_22;tag=${PV}"
+SRCREV = "c9cbc836a1af631610266c53cf1671b1671a0fdc"
+SRC_URI = "git://github.com/include-what-you-use/include-what-you-use.git;protocol=https;branch=clang_23;tag=${PV}"
 UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+\.\d+)$"
 
 inherit cmake python3native
