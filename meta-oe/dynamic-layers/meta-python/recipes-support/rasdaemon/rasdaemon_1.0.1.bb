@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=d3070efe0afa3dc41608bd82c00bb0dc"
 SRC_URI = "git://github.com/mchehab/rasdaemon.git;branch=master;protocol=https;tag=v${PV} \
            file://init"
 
-SRCREV = "83379997794e3ed6f613b91b188c754bc642de5d"
+SRCREV = "6f8603abea94ff72be73a062ceeecb5a8fda34ed"
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+\.\d+\.[0-8]?\d)$"
 
 DEPENDS = "libtraceevent"
