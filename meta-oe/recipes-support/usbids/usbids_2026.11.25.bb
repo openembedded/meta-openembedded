@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
 SRC_URI = "git://github.com/usbids/usbids.git;branch=master;protocol=https"
 
 # December 13, 2025
-SRCREV = "5de1427442504bc8e28d35cca5397d64ea177456"
+SRCREV = "ccc5a57d84913b05486abf86696d36f7574ba483"
 
 # The database is published as a rolling git repo with no tags or releases, so
 # track new commits instead.
