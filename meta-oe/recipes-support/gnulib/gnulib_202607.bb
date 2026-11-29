@@ -11,7 +11,7 @@ SECTION = "devel"
 LICENSE = "LGPL-2.0-or-later"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=ef5bccbf6e492f82800e68bdeab302eb"
-SRCREV = "4a3650d88725e8fda6387fbdbaa0ed98cdca76ce"
+SRCREV = "bad518fc4268ca1cdae0a9f5385b2bfd8a0486c8"
 
 SRC_URI = "git://git.savannah.gnu.org/git/gnulib.git;branch=stable-${PV};protocol=https \
 "
