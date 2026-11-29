@@ -10,7 +10,9 @@ SRCREV = "4832cc67b0926c7a80a4b7ce0ce00f4640ea6bec"
 UPSTREAM_CHECK_COMMITS = "1"
 
 # Apply patch to allow cross-compilation
-SRC_URI += "file://0001-allow-toolchain-override.patch"
+SRC_URI += "file://0001-allow-toolchain-override.patch \
+           file://0002-Fix-races-in-parallel-builds.patch \
+           "
 
 inherit pkgconfig
 
