@@ -302,6 +302,7 @@ RDEPENDS:packagegroup-meta-python3 = "\
     python3-pulsectl \
     python3-puremagic \
     python3-py-cpuinfo \
+    python3-py-ecc \
     python3-py-ubjson \
     python3-pyalsaaudio \
     python3-pyasn1-modules \
