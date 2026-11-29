@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/fastfetch-cli/fastfetch.git;protocol=https;branch=ma
            file://0002-users-Map-endutxent-to-endutent-when-utmpx.h-is-unav.patch \
            file://0003-CMake-links-libxcb-and-libX11-explicitly-when-not-us.patch \
            "
-SRCREV = "8c9d9c0449dd515e0088c4a60a38d2dc40c5ccd0"
+SRCREV = "27b8f8bb21f19241b7b68f79af49f35ad61f4edc"
 
 inherit cmake pkgconfig
 
