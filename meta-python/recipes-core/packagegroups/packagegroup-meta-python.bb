@@ -81,6 +81,7 @@ RDEPENDS:packagegroup-meta-python3 = "\
     python3-contextlib2 \
     python3-coverage \
     python3-cppy \
+    python3-cramjam \
     python3-crcmod \
     python3-croniter \
     python3-cson \
@@ -126,6 +127,7 @@ RDEPENDS:packagegroup-meta-python3 = "\
     python3-fasteners \
     python3-fastjsonschema \
     python3-fastnumbers \
+    python3-feedgen \
     python3-fields \
     python3-flask \
     python3-flask-babel \
