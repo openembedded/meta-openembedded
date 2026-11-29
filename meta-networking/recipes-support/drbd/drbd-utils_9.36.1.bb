@@ -7,13 +7,13 @@ SECTION = "admin"
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://COPYING;md5=5574c6965ae5f583e55880e397fbb018"
 
-SRC_URI = "git://github.com/LINBIT/drbd-utils;name=drbd-utils;branch=master;protocol=https \
+SRC_URI = "git://github.com/LINBIT/drbd-utils;name=drbd-utils;branch=9.36.x;protocol=https \
            git://github.com/LINBIT/drbd-headers;name=drbd-headers;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/drbd-headers;branch=master;protocol=https \
            file://0001-drbdmon-add-LDFLAGS-when-linking.patch \
            ${@bb.utils.contains('DISTRO_FEATURES','usrmerge','file://0001-drbd-utils-support-usrmerge.patch','',d)} \
            file://0001-fix-the-hardcoded-legacy-helper-path.patch \
            "
-SRCREV_drbd-utils = "e25b7d4d17e53811c6fd57f3ae7add0b9028cced"
+SRCREV_drbd-utils = "1089386bd64e03d7ea16b4040b5cf8b08d7680f3"
 SRCREV_drbd-headers = "4e1c1486d274c28878f1d2e98b6f9983f27fe9ca"
 
 SRCREV_FORMAT = "drbd-utils_drbd-headers"
