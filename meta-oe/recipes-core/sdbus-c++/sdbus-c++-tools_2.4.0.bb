@@ -8,7 +8,7 @@ inherit cmake
 
 DEPENDS += "expat"
 
-SRCREV = "ca073434d2c03c2b619f7e23f285cebbf32c7e46"
+SRCREV = "83c6786e843795bef1667c178fd387cdafbc5d84"
 SRC_URI = "git://github.com/Kistler-Group/sdbus-cpp.git;protocol=https;branch=master;tag=v${PV};subpath=tools"
 
 S = "${UNPACKDIR}/tools"
