@@ -10,8 +10,8 @@ LIC_FILES_CHKSUM = "file://README;md5=97d739900be6e852830f55aa3c07d4a0"
 RPROVIDES:ttf-sazanami-gothic = "virtual-japanese-font"
 RPROVIDES:ttf-sazanami-mincho = "virtual-japanese-font"
 
-SRC_URI = "https://src.fedoraproject.org/repo/pkgs/sazanami-fonts/sazanami-20040629.tar.bz2/ceef10579a75c92483171f3bd7f77df2/sazanami-20040629.tar.bz2"
-S = "${UNPACKDIR}/sazanami-20040629"
+SRC_URI = "https://src.fedoraproject.org/repo/pkgs/sazanami-fonts/sazanami-${PV}.tar.bz2/b312f77829011547b19fc16956dc6f12/sazanami-${PV}.tar.bz2"
+S = "${UNPACKDIR}/sazanami-${PV}"
 
 PACKAGES = "ttf-sazanami-gothic ttf-sazanami-mincho"
 FONT_PACKAGES = "ttf-sazanami-gothic ttf-sazanami-mincho"
@@ -30,4 +30,4 @@ do_install:append() {
     install -m 0644 ${S}/README ${D}${datadir}/doc/ttf-sazanami-mincho
 }
 
-SRC_URI[sha256sum] = "3467ce2f70a9a3fbbf8d4d97355a2f334a6351baa6722251403637a8cbebf6b7"
+SRC_URI[sha256sum] = "31d738456b2b2ffd5ebe6eb97623db179f54db25ade4bc168b92cd86ae75994c"
