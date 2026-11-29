@@ -10,19 +10,19 @@ SECTION = "net"
 SRC_URI = "git://github.com/monkey/monkey;branch=master;protocol=https;tag=v${PV} \
            file://0001-fastcgi-Use-value-instead-of-address-of-sin6_port.patch \
            file://0001-include-Fix-location-of-mk_core.h-etal.patch \
+           file://0001-build-Only-create-runtime-directories-inside-the-bui.patch \
            file://monkey.service \
            file://monkey.init \
-           file://0001-server-http-fix-malformed-request-crash-paths.patch \
-           file://0002-server-scheduler-guard-protocol-close-callback.patch \
-           file://0003-server-parser-harden-boundary-checks.patch \
            "
 
-SRCREV = "0fd3bbd657c6d6339315709ef068493c572b973c"
+SRCREV = "e257e6383585ac281ab7de2797fbc5eca64f804f"
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 EXTRA_OECMAKE = "-DMK_PATH_LOG=${localstatedir}/log/monkey/ \
                  -DPID_FILE=/run/monkey.pid \
+                 -DMK_PATH_PIDPATH=/run \
+                 -DMK_PATH_WWW=${datadir}/monkey/htdocs \
                  -DMK_PATH_CONF=${sysconfdir}/monkey/ \
                  -DWITH_PLUGINS=* \
                  -DWITHOUT_PLUGINS=mbedtls \
@@ -32,6 +32,9 @@ EXTRA_OECMAKE = "-DMK_PATH_LOG=${localstatedir}/log/monkey/ \
                 "
 
 EXTRA_OECMAKE:append:libc-musl = " -DWITH_MUSL=1 "
+
+PACKAGECONFIG ??= ""
+PACKAGECONFIG[tls] = "-DMK_TLS=ON -DMK_TLS_BACKEND=openssl,-DMK_TLS=OFF,openssl"
 
 DISABLE_STATIC = ""
 
@@ -43,6 +46,10 @@ do_configure:append() {
 
 do_install:append() {
     install -Dm 0755 ${UNPACKDIR}/monkey.init ${D}${sysconfdir}/init.d/monkey
+    # The build generates these but upstream has no install rule for them
+    for f in monkey.conf monkey.mime plugins.load sites/default; do
+        install -Dm 0644 ${B}/conf/$f ${D}${sysconfdir}/monkey/$f
+    done
     # Create /var/log/monkey in runtime.
     if [ "${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)}" ]; then
         install -d ${D}${nonarch_libdir}/tmpfiles.d
@@ -58,7 +65,7 @@ do_install:append() {
 
     # QA Issue: monkey installs files in /var/volatile, but it is expected to be empty [empty-dirs]
     # these folders are supposed to be recreated at runtime
-    find ${D}/var -type d -empty -delete
+    find ${D}/var ${D}/run -type d -empty -delete
 }
 
 INITSCRIPT_NAME = "monkey"
