@@ -22,7 +22,7 @@ LIC_FILES_CHKSUM = "\
 DEPENDS = "xkeyboard-config"
 
 SRC_URI = "git://github.com/kmscon/libtsm;protocol=https;branch=main;tag=v${PV}"
-SRCREV = "ef2365d0f9f1a370d721a82470d69c3646fe97f0"
+SRCREV = "88f335f02f8706054e3ac073f9e8629b079338ab"
 
 inherit meson pkgconfig
 
