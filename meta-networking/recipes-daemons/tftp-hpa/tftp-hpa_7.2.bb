@@ -7,43 +7,33 @@ remote machine.  This program and TFTP provide very little security, \
 and should not be enabled unless it is expressly needed."
 HOMEPAGE = "https://git.kernel.org/pub/scm/network/tftp/tftp-hpa.git/"
 SECTION = "net"
-LICENSE = "BSD-4-Clause"
-LIC_FILES_CHKSUM = "file://MCONFIG.in;beginline=1;endline=9;md5=c28ba5adb43041fae4629db05c83cbdd \
-                    file://tftp/tftp.c;beginline=1;endline=32;md5=988c1cba99d70858a26cd877209857f4"
+LICENSE = "BSD-3-Clause AND BSD-4-Clause-UC"
+LIC_FILES_CHKSUM = "file://LICENSES/BSD-3-Clause.txt;md5=191956fc5761f4f309d43958771e7bee \
+                    file://LICENSES/BSD-4-Clause-UC.txt;md5=0a2b1873d52ca8a734e17c403073bc5e \
+                    file://tftp/tftp.c;beginline=1;endline=7;md5=f34f26134815d53d8019f335465c9945"
 
 
 SRC_URI = "git://git.kernel.org/pub/scm/network/tftp/tftp-hpa.git;protocol=https;branch=master;tag=tftp-hpa-${PV} \
-           file://tftp-0.40-remap.patch \
-           file://tftp-0.42-tftpboot.patch \
-           file://tftp-0.49-chk_retcodes.patch \
-           file://tftp-hpa-5.3-cmd_arg.patch \
-           file://tftp-hpa-0.39-tzfix.patch \
-           file://tftp-hpa-0.49-fortify-strcpy-crash.patch \
-           file://tftp-hpa-0.49-stats.patch \
-           file://tftp-hpa-5.3-pktinfo.patch \
-           file://add-error-check-for-disk-filled-up.patch \
-           file://tftp-hpa-bug-fix-on-separated-CR-and-LF.patch \
-           file://fix-writing-emtpy-file.patch \
+           file://0001-autoconf-add-AC_CONFIG_MACRO_DIRS-for-autoreconf-ben.patch \
+           file://0002-Fix-autoconf-test-for-off_t.patch \
+           file://0003-tftp-fix-type-of-r_timeout.patch \
+           file://0004-tftp-fix-type-of-r_timeout-in-tftp_recvfile.patch \
            file://default \
            file://init \
            file://tftpd-hpa.socket \
            file://tftpd-hpa.service \
           "
 
-SRCREV = "15c4f369ee741e9205dc28ce631aaf6799193b04"
+SRCREV = "af23362c585b4904e51354d1e3faacc01ee85296"
 
 inherit autotools-brokensep update-rc.d update-alternatives systemd
 
 DEPENDS = "readline"
 
-EXTRA_OECONF = "--enable-largefile \
-                --enable-year2038 \
-                --with-readline \
-                --without-tcpwrappers \
-               "
+EXTRA_OECONF = "--enable-readline"
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'ipv6', d)}"
-PACKAGECONFIG[ipv6] = "--with-ipv6,--without-ipv6,"
+PACKAGECONFIG[ipv6] = "--enable-ipv6,--disable-ipv6,"
 
 CACHED_CONFIGUREVARS:libc-musl = "ac_cv_type_socklen_t=yes"
 
