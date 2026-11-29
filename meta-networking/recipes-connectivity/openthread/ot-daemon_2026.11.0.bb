@@ -8,11 +8,18 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=543b6fe90ec5901a683320a36390c65f \
                     file://third_party/mbedtls/repo/LICENSE;md5=379d5819937a6c2f1ef1630d341e026d \
                     "
 DEPENDS = "readline"
-SRCREV = "9f88ca02886595b5aad2b60007865812fd78aa98"
-PV = "0.1+git"
-
-SRC_URI = "git://github.com/openthread/openthread.git;protocol=https;branch=main \
+SRC_URI = "git://github.com/openthread/openthread.git;protocol=https;branch=main;tag=v${PV};name=openthread \
+           git://github.com/Mbed-TLS/mbedtls.git;protocol=https;branch=mbedtls-3.6;name=mbedtls;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/mbedtls/repo \
+           git://github.com/Mbed-TLS/mbedtls-framework.git;protocol=https;branch=main;name=mbedtlsfw;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/third_party/mbedtls/repo/framework \
+           file://0001-posix-backtrace-Reference-sCrashCallback-on-non-gli.patch \
            "
+
+# Submodules (recursively) listed in .gitmodules, at the revisions v${PV} pins
+SRCREV_openthread = "c6872259f4194fb76c7d333bda209343e8c88e71"
+# v3.6.5
+SRCREV_mbedtls = "e185d7fd85499c8ce5ca2a54f5cf8fe7dbe3f8df"
+SRCREV_mbedtlsfw = "457996474728cb8e968ed21953b72f74d2f536b2"
+SRCREV_FORMAT = "openthread"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
