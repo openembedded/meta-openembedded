@@ -8,10 +8,8 @@ LIC_FILES_CHKSUM = " \
     "
 
 SRC_URI = "git://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git;branch=master;protocol=https \
-           file://0001-Replace-LFS64-interfaces-off64_t-and-lseek64.patch \
-           file://0002-Drop-using-_LARGEFILE64_SOURCE.patch \
            file://0001-Do-not-emit-useless-rpath.patch"
-SRCREV = "18233e4c32857cb7ddd4960beeec8360ed834fc5"
+SRCREV = "3ce20923b3efa60d417da7acc8a327615fbd1419"
 UPSTREAM_CHECK_GITTAGREGEX = "^trace-cmd-v(?P<pver>\d+(\.\d+)+)$"
 
 
