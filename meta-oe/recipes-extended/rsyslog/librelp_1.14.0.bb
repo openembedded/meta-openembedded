@@ -11,7 +11,7 @@ SRC_URI = "git://github.com/rsyslog/librelp.git;protocol=https;branch=main;tag=v
            file://0001-tests-skip-tls-ossl-connect-failure-vg.sh-without-li.patch \
 "
 
-SRCREV = "bedc657e519568b25f611c8efc83eab6ac1068e9"
+SRCREV = "87a447e3f656d3e4d6e5f9d1f0e72a16527d342d"
 
 CVE_PRODUCT = "rsyslog:librelp"
 
