@@ -9,14 +9,14 @@ BUGTRACKER = "https://github.com/Neargye/magic_enum/issues"
 HOMEPAGE = "https://github.com/Neargye/magic_enum"
 
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=7e7717cf723eb72f57e80fdb651cb318"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=4469d371e1d5d751c951131f736253c3"
 
 SRC_URI = " \
     git://github.com/Neargye/magic_enum.git;protocol=https;branch=master \
     file://run-ptest \
 "
 
-SRCREV = "1384769c66bd16ec9bb1353f45fe8ec8ccc12dbd"
+SRCREV = "8b69251a96d755dc9364fdf31c0f4056efdad365"
 
 inherit cmake ptest
 
@@ -31,6 +31,7 @@ do_install_ptest () {
 
 # Add catkin and colcon (ROS build system) support
 FILES:${PN}-dev += "\
+    ${datadir}/magic_enum/LICENSE \
     ${datadir}/magic_enum/package.xml \
 "
 
