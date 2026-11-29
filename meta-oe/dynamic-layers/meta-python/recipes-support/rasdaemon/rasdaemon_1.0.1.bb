@@ -49,10 +49,11 @@ PACKAGECONFIG[nvidia-ns-decode] = "-Dnvidia-ns-decode=enabled,-Dnvidia-ns-decode
 PACKAGECONFIG[yitian-ns-decode] = "-Dyitian-ns-decode=enabled,-Dyitian-ns-decode=disabled"
 
 do_install:append() {
-	if [ "${libdir}/systemd/system" != "${systemd_system_unitdir}" ]; then
+	if [ -d ${D}${prefix}/lib/systemd/system ] && [ "${prefix}/lib/systemd/system" != "${systemd_system_unitdir}" ]; then
 		install -d ${D}${systemd_system_unitdir}
-		mv ${D}${libdir}/systemd/system/* ${D}${systemd_system_unitdir}/
-		rm -rf ${D}${libdir}/systemd
+		mv ${D}${prefix}/lib/systemd/system/* ${D}${systemd_system_unitdir}/
+		rm -rf ${D}${prefix}/lib/systemd
+		rmdir --ignore-fail-on-non-empty ${D}${prefix}/lib
 	fi
 	install -d ${D}${sysconfdir}/init.d
 	install -m 755 ${UNPACKDIR}/init ${D}${sysconfdir}/init.d/rasdaemon
