@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/jcrist/msgspec"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=c21402f8022478021f697044388b97c4"
 
-SRC_URI[sha256sum] = "0a13624a4969159fe35d8c2a3d377b2b61bbd8585e327440d5e52725affcce38"
+SRC_URI[sha256sum] = "a0d57d3ca7734542eb6861e72d974ab051e6cf73ea6b01b263f77170593362be"
 
 DEPENDS += "python3-setuptools-scm-native"
 
