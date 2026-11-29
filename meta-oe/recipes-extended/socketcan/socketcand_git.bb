@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = " \
 "
 
 SRC_URI = "git://github.com/linux-can/socketcand;branch=master;protocol=https"
-SRCREV = "998b0394d028e791aa97d549bfc686b4fbadf5ee"
+SRCREV = "343fad6ff62fb3dd1275c4e33a08dc382c987020"
 UPSTREAM_CHECK_COMMITS = "1"
 
 inherit meson pkgconfig
