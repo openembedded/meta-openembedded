@@ -5,7 +5,7 @@ HOMEPAGE = "https://www.msweet.org/mxml/"
 BUGTRACKER = "https://github.com/michaelrsweet/mxml/issues"
 
 SRC_URI = "git://github.com/michaelrsweet/mxml.git;branch=master;protocol=https;tag=v${PV}"
-SRCREV = "874e249a0d3b506e883210b7ceece5316a8489d4"
+SRCREV = "799711d2dd3581bb125931abf7154aff33995daa"
 
 # Package does not support out of tree builds.
 inherit autotools-brokensep
