@@ -4,7 +4,7 @@ LICENSE = "GPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
 
 SRC_URI = "git://gitlab.com/postmarketOS/reboot-mode.git;protocol=http;branch=master"
-SRCREV = "84831b20512abd9033414ca5f5a023f333525335"
+SRCREV = "79ee4bec82a910a29967b8608ab6750bcb0736ad"
 
 
 # Upstream repo has not made releases/tags after 1.0.0
