@@ -6,7 +6,7 @@ SUMMARY = "An open-source multi-platform crash reporting system"
 DESCRIPTION = "Breakpad is a library and tool suite that allows you to distribute an application to users with compiler-provided debugging information removed, record crashes in compact \"minidump\" files, send them back to your server, and produce C and C++ stack traces from these minidumps. "
 HOMEPAGE = "https://code.google.com/p/google-breakpad/"
 LICENSE = "BSD-3-Clause"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=07aeb530115539d62cacf9942fa60cac"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=97b64ca2663586bce794ede173c0aa04"
 SECTION = "libs"
 
 inherit autotools
@@ -18,20 +18,19 @@ BBCLASSEXTEND = "native"
 
 PE = "2"
 
-SRCREV_FORMAT = "breakpad_gtest_protobuf_lss"
+SRCREV_FORMAT = "breakpad_gtest_lss"
 
-SRCREV_breakpad = "f80f2888031b0570783011476a5e862fb7d848a1"
-#v1.11.0
-SRCREV_gtest = "e2239ee6043f73722e7aa812a459f54a28552929"
-SRCREV_protobuf = "cb6dd4ef5f82e41e06179dcd57d3b1d9246ad6ac"
-SRCREV_lss = "9719c1e1e676814c456b55f5f070eabad6709d31"
+# Submodules listed in .gitmodules, at the revisions breakpad pins
+SRCREV_breakpad = "69e9aada412e81575a95d0d94f4592fe1b8dfc15"
+# v1.16.0
+SRCREV_gtest = "6910c9d9165801d8827d628cb72eb7ea9dd538c5"
+SRCREV_lss = "29164a80da4d41134950d76d55199ea33fbb9613"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 SRC_URI = "git://github.com/google/breakpad;name=breakpad;branch=main;protocol=https;tag=v${PV} \
-           git://github.com/google/googletest.git;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/src/testing/gtest;name=gtest;branch=main;protocol=https \
-           git://github.com/protocolbuffers/protobuf.git;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/src/third_party/protobuf/protobuf;name=protobuf;branch=main;protocol=https \
-           git://chromium.googlesource.com/linux-syscall-support;protocol=https;branch=main;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/src/third_party/lss;name=lss \
+           git://github.com/google/googletest.git;name=gtest;branch=v1.16.x;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/src/testing \
+           git://chromium.googlesource.com/linux-syscall-support;name=lss;branch=main;protocol=https;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/src/third_party/lss \
            file://0001-include-sys-reg.h-to-get-__WORDSIZE-on-musl-libc.patch \
            file://0003-Fix-conflict-between-musl-libc-dirent.h-and-lss.patch \
            file://0001-Turn-off-sign-compare-for-musl-libc.patch \
@@ -76,7 +75,6 @@ do_install:append() {
         install -d ${D}${includedir}/breakpad/common
         install -m 0644 ${S}/src/common/memory_allocator.h ${D}${includedir}/breakpad/common/memory_allocator.h
         install -m 0644 ${S}/src/common/scoped_ptr.h ${D}${includedir}/breakpad/common/scoped_ptr.h
-        install -m 0644 ${S}/src/common/using_std_string.h ${D}${includedir}/breakpad/common/using_std_string.h
 
         install -d ${D}${includedir}/breakpad/google_breakpad/common
         install -m 0644 ${S}/src/google_breakpad/common/breakpad_types.h ${D}${includedir}/breakpad/google_breakpad/common/breakpad_types.h
