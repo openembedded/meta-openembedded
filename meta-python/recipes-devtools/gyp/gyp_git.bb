@@ -6,7 +6,7 @@ SECTION = "devel"
 
 SRC_URI = "git://chromium.googlesource.com/external/gyp;protocol=https;branch=master \
            "
-SRCREV = "a03d7413becefc8d55c8aa3df58b55b9bd0e9052"
+SRCREV = "1615ec326858f8c2bd8f30b3a86ea71830409ce4"
 
 PV = "0.1+git"
 
