@@ -12,6 +12,7 @@ SRC_URI:append = " \
                   file://CVE-2026-123634-01.patch \
                   file://CVE-2026-123634-02.patch \
                   file://CVE-2026-123633.patch \
+                  file://CVE-2026-121810.patch \
                   "
 
 SRC_URI[sha256sum] = "69ee2b237744036e61d24b836668aad3040dda461fe6f570f1787eab570c75aa"
