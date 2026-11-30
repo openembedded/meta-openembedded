@@ -26,7 +26,7 @@ SRC_URI = "git://github.com/postgresql-interfaces/psqlodbc.git;protocol=https;br
            file://run-ptest \
            "
 
-SRCREV = "b7fb29e201ea9449209923ff3f84e1c3d640b912"
+SRCREV = "c9f8985d5e339a44caf07da68d353b8ad0e3ee6a"
 PV_WITH_USCORE = "${@d.getVar('PV').replace('.', '_')}"
 UPSTREAM_CHECK_GITTAGREGEX = "^REL-(?P<pver>\d+(_\d+)+)$"
 
