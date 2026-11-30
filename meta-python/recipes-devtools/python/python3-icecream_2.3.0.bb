@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/gruns/icecream"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=eca5ce1610d64ed40920efdce85ff8d1"
 
-SRC_URI[sha256sum] = "9d7f244187f00a13f4ac77d176990e187e9c279d6cac4f7548e338291ad97343"
+SRC_URI[sha256sum] = "5fc512b2c8b858e9b2daf32fada338f1f0c2615db8a2e39fd71c633a0dc6c907"
 
 inherit pypi setuptools3
 
