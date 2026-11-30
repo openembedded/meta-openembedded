@@ -8,7 +8,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://COPYING;md5=40a21fffb367c82f39fd91a3b137c36e"
 
 SRC_URI = "git://github.com/linuxwacom/libwacom.git;branch=master;protocol=https;tag=${BP}"
-SRCREV = "d4efe9342a6da4c9b8e288d29bc19b1140d93a36"
+SRCREV = "067ee03a4a9aa2ba21f359d8563a0b492c9ac395"
 
 DEPENDS = " \
     libxml2-native \
