@@ -13,7 +13,7 @@ SRC_URI = "git://github.com/performancecopilot/pcp;branch=main;protocol=https;ta
            file://config.linux \
 	   "
 
-SRCREV = "87fc51f5ea667b1b532a03752b1a9091b5d6b3de"
+SRCREV = "0b812a88d6236f3b29c0e9b0bfedfae8eed7bfae"
 UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 
@@ -27,6 +27,7 @@ EXTRA_OECONF:append = "\
                     --with-perl=no \
                     --with-python3=yes \
                     --with-perfevent=no \
+                    --with-pmdabpf=no \
                     --with-rundir=${localstatedir}/run \
                     --with-sysconfigdir=${sysconfdir} \
                     --with-logdir=${localstatedir}/log \
