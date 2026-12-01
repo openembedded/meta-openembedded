@@ -29,14 +29,13 @@ SRC_URI = "https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz \
            file://0006-deps-disable-io_uring-support-in-libuv.patch \
            file://0007-positional-args.patch \
            file://0008-custom-env.patch \
-           file://0011-v8-handle-supplementary-case-equivalents-of-BMP-characters.patch \
            file://0012-v8-Fix-static_assert-in-discarded-constexpr-branches-for-gcc-12.patch \
            file://run-ptest \
            "
 SRC_URI:append:class-target = " \
            file://0009-Using-native-binaries.patch \
            "
-SRC_URI[sha256sum] = "a7f6204ff63b6a2cd274d48903285abb86ed53a99070e532d4c2fd787457d9e6"
+SRC_URI[sha256sum] = "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622"
 
 # Even-numbered majors are the LTS lines
 UPSTREAM_CHECK_URI = "https://nodejs.org/dist/"
