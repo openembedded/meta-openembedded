@@ -32,8 +32,14 @@ do_install:prepend() {
 }
 
 RDEPENDS:${PN} += "\
+    libmime-base32-perl \
+    perl-module-base \
+    perl-module-constant \
     perl-module-integer \
     perl-module-mime-base64 \
+    perl-module-overload \
+    perl-module-parent \
+    perl-module-scalar-util \
     perl-module-unicode-normalize \
 "
 
