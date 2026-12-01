@@ -1,7 +1,7 @@
 From 80c93b77f2abba2fd63f04ee8902754d00cdfe39 Mon Sep 17 00:00:00 2001
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 Date: Mon, 30 Nov 2026 23:28:21 -0800
-Subject: [PATCH] build: Make vendored objects depend on their symlinked
+Subject: [PATCH] build: fix parallel make race for vendored libvalkey and inih
  sources
 
 libvalkey and libpcp_web symlink the vendored libvalkey and inih sources
@@ -18,8 +18,8 @@ make an object can be compiled before the headers are linked:
 
 Make $(OBJECTS) depend on the linked files instead.
 
-Upstream-Status: Pending
-Signed-off-by: Khem Raj <raj.khem@gmail.com>
+Upstream-Status: Submitted [https://github.com/performancecopilot/pcp/pull/2816]
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  src/libpcp_web/src/GNUmakefile | 2 +-
  src/libvalkey/src/GNUmakefile  | 2 +-
