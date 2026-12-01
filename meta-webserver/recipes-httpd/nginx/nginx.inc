@@ -26,6 +26,7 @@ SRC_URI = " \
     file://CVE-2025-53859.patch \
     file://CVE-2026-1642.patch \
     file://CVE-2026-27784.patch \
+    file://CVE-2026-97205.patch \
 "
 
 inherit siteinfo update-rc.d useradd systemd
