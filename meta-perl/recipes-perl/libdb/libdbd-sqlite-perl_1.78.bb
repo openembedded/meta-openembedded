@@ -24,11 +24,13 @@ DEPENDS += "libdbi-perl-native"
 
 inherit cpan ptest-perl
 
-RDEPENDS:${PN} += "libdbi-perl \
-		   sqlite3 \
-		   perl-module-constant \
-		   perl-module-locale \
-		   perl-module-tie-hash \
+RDEPENDS:${PN} += "\
+    libdbi-perl \
+    sqlite3 \
+    perl-module-base \
+    perl-module-constant \
+    perl-module-locale \
+    perl-module-tie-hash \
 "
 
 do_install:append() {
@@ -38,15 +40,15 @@ do_install:append() {
 }
 
 do_install_ptest() {
-	cp -r ${B}/MANIFEST ${D}${PTEST_PATH}
-	chown -R root:root ${D}${PTEST_PATH}
+    cp -r ${B}/MANIFEST ${D}${PTEST_PATH}
+    chown -R root:root ${D}${PTEST_PATH}
 
-	# the t/virtual_table/11_filcontent_fulltext tests load these files directly
-	cp -r ${S}/lib ${D}${PTEST_PATH}
-	cp -r ${S}/inc ${D}${PTEST_PATH}
+    # the t/virtual_table/11_filcontent_fulltext tests load these files directly
+    cp -r ${S}/lib ${D}${PTEST_PATH}
+    cp -r ${S}/inc ${D}${PTEST_PATH}
 }
 
-RDEPENDS:${PN}-ptest += " \
+RDEPENDS:${PN}-ptest += "\
     libtest-nowarnings-perl \
     perl-module-digest-md5 \
     perl-module-encode-encoding \
@@ -57,6 +59,6 @@ RDEPENDS:${PN}-ptest += " \
     perl-module-file-spec-functions \
     perl-module-findbin \
     perl-module-test-more \
-    "
+"
 
 BBCLASSEXTEND = "native"
