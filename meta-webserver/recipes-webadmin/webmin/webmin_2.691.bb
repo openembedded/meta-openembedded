@@ -130,6 +130,30 @@ RDEPENDS:${PN} += "perl perl-module-socket perl-module-exporter perl-module-expo
 RDEPENDS:${PN} += "perl-module-warnings perl-module-xsloader perl-module-posix perl-module-autoloader"
 RDEPENDS:${PN} += "perl-module-fcntl perl-module-tie-hash perl-module-vars perl-module-time-local perl-module-config perl-module-constant"
 RDEPENDS:${PN} += "perl-module-file-glob perl-module-file-copy perl-module-sdbm-file perl-module-feature"
+RDEPENDS:${PN} += "\
+    perl-module-base \
+    perl-module-bytes \
+    perl-module-digest-md5 \
+    perl-module-digest-sha \
+    perl-module-encode \
+    perl-module-experimental \
+    perl-module-file-temp \
+    perl-module-findbin \
+    perl-module-getopt-long \
+    perl-module-http-tiny \
+    perl-module-integer \
+    perl-module-io-file \
+    perl-module-io-handle \
+    perl-module-io-select \
+    perl-module-io-socket-inet \
+    perl-module-lib \
+    perl-module-mime-base64 \
+    perl-module-pod-usage \
+    perl-module-sys-hostname \
+    perl-module-term-ansicolor \
+    perl-module-time-hires \
+    perl-module-utf8 \
+"
 
 PACKAGES_DYNAMIC += "webmin-module-* webmin-theme-*"
 RRECOMMENDS:${PN} += "webmin-module-system-status"
