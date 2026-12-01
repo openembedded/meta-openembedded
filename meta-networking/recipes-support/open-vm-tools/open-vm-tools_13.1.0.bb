@@ -56,7 +56,7 @@ SRCREV = "50cede15e10a21ab919f5ad2961ae0a1840a1911"
 
 S = "${UNPACKDIR}/${BP}/open-vm-tools"
 
-DEPENDS = "glib-2.0 glib-2.0-native util-linux libdnet procps libtirpc"
+DEPENDS = "glib-2.0 glib-2.0-native util-linux libdnet procps libtirpc rpcsvc-proto-native"
 
 # open-vm-tools is supported only on x86.
 COMPATIBLE_HOST = '(x86_64.*|i.86.*)-linux'
