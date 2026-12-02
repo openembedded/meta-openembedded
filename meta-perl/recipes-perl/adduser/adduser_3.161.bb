@@ -11,7 +11,7 @@ SRC_URI = "https://launchpad.net/debian/+archive/primary/+sourcefiles/adduser/${
            file://0001-adduser-set-default-shell-with-sbin-nologin.patch \
 "
 
-SRC_URI[sha256sum] = "389320b856d93f30037d476f4ad1c997b8f007c5627faed48f7976b4b9df5611"
+SRC_URI[sha256sum] = "f0047b45306495b9a23bf1f412ce30a77685739dfafcaa628747bf94cba0c48c"
 
 UPSTREAM_CHECK_URI = "${DEBIAN_MIRROR}/main/a/adduser"
 UPSTREAM_CHECK_REGEX = "adduser_(?P<pver>\d+(\.\d+)+)"
