@@ -8,14 +8,14 @@ objects, such as IntArg, FloatArg, and StringArg. While the library is not stric
 compliant with the GNU or POSIX standards, it is close. \
 "
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://COPYING;md5=5c64b2e8cc50917b2744a90950faa7cd"
+LIC_FILES_CHKSUM = "file://COPYING;md5=79e4a7d0162e3a5de4c399b35829ca01"
 
-SRCREV = "81b3d2a0c47895c22e9bb8c577f5ab521f76e5d2"
-# The 1.4 line has only -rc tags so far (1.4.0-rc1/rc2), which the checker skips;
-# older stable tags are "vX.Y.Z". Marked unknown until 1.4.0 final is tagged.
-UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
-UPSTREAM_VERSION_UNKNOWN = "1"
-SRC_URI = "git://git.code.sf.net/p/tclap/code;branch=1.4"
+SRC_URI = "${SOURCEFORGE_MIRROR}/tclap/v${PV}/tclap-${PV}.tar.gz"
+SRC_URI[sha256sum] = "413014a7e68740d9aa972a058532e3e9959b4af7509d6ae7b11a8c1828378567"
+
+# Releases are published as tarballs only; the git repository has no tags for them
+UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/tclap/files/"
+UPSTREAM_CHECK_REGEX = "/files/v(?P<pver>\d+(\.\d+)+)/"
 
 inherit cmake
 
