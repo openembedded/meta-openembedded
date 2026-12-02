@@ -11,6 +11,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=f39a8d10930fb37bd59adabb3b9d0bd6"
 SRC_URI = "git://github.com/influxdata/flux.git;protocol=https;branch=master;tag=v${PV}"
 SRCREV = "b03b6bce7c27b8accc0cd00b12e32439a8fe19c3"
 
+# influxdb links libflux through the flux Go module (v0.200.0 in influxdb-go-mods.inc);
+# the two versions have to move together
+RECIPE_NO_UPDATE_REASON = "Must match the github.com/influxdata/flux version used by influxdb"
+
 require ${BPN}-crates.inc
 
 inherit cargo cargo-update-recipe-crates
