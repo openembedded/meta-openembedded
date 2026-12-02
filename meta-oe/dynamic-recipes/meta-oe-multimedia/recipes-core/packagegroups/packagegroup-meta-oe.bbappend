@@ -1,1 +1,1 @@
-RDEPENDS:packagegroup-meta-oe-graphics:append = "${@bb.utils.contains('BBFILE_COLLECTIONS', 'multimedia-layer', ' taisei', '', d)}"
+RDEPENDS:packagegroup-meta-oe-graphics:append = "${@bb.utils.have_layer('meta-oe-multimedia', d, ' taisei', '')}"

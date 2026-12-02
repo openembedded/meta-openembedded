@@ -41,6 +41,6 @@ BBCLASSEXTEND = "native"
 
 python() {
     if bb.utils.contains('PTEST_ENABLED', '1', 'True', 'False', d) and \
-       'networking-layer' not in d.getVar('BBFILE_COLLECTIONS').split():
+       not bb.utils.have_layer('meta-oe-networking', d):
         raise bb.parse.SkipRecipe('ptest requires meta-networking to be present.')
 }

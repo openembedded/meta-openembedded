@@ -47,7 +47,7 @@ RDEPENDS:packagegroup-meta-networking-connectivity = "\
     vlan \
     vpnc \
     ez-ipupdate \
-    ${@bb.utils.contains("BBFILE_COLLECTIONS", "meta-python", "firewalld", "", d)} \
+    ${@bb.utils.have_layer('meta-oe-python', d, 'firewalld', '')} \
     freeradius \
     mbedtls \
     miniupnpd \
