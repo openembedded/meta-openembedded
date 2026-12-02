@@ -25,11 +25,11 @@ SRC_URI = "git://github.com/openthread/ot-br-posix.git;protocol=https;branch=mai
            "
 
 # Submodules (recursively) listed in .gitmodules, at the revisions v${PV} pins
-SRCREV_otbr = "76fb21d666a41050b43f8eaabc30e71d9d75d9fd"
-SRCREV_openthread = "ecd308b4a00f76d643b352f8f5c4ffc287bb33a2"
-# v3.6.5
-SRCREV_mbedtls = "e185d7fd85499c8ce5ca2a54f5cf8fe7dbe3f8df"
-SRCREV_mbedtlsfw = "457996474728cb8e968ed21953b72f74d2f536b2"
+SRCREV_otbr = "5b0d73192274a325a311e2569c5324d244beabaf"
+SRCREV_openthread = "d1f8c0a6badbfbd3ed60b5ed62e82826c6ba1a84"
+# v3.6.8
+SRCREV_mbedtls = "82e69999f91126589a28b70dd75b69fbcabe2711"
+SRCREV_mbedtlsfw = "ced31491c5ec907a6be533512f19dc1779230ac1"
 SRCREV_cjson = "cf97c6f066d81fdbba4ef722cfd327bbbba2365c"
 # v0.19.0
 SRCREV_httplib = "03cf43ebaa55f27a2778bed870ea3549f7e84e2c"
