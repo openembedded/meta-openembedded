@@ -18,7 +18,9 @@ SRC_URI = " \
     git://github.com/neovim/neovim.git;protocol=https;branch=release-0.12;tag=v${PV} \
     file://0001-cmake-allow-omitting-build-paths-from-the-binary.patch \
 "
-SRCREV = "779c36969e31080503be2dfccbcc3f999e289606"
+SRCREV = "96097f57c767ade032da024a1be55686e8c4badd"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 inherit cmake pkgconfig gettext mime-xdg update-alternatives
 
