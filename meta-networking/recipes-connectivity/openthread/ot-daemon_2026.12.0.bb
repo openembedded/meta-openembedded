@@ -15,10 +15,10 @@ SRC_URI = "git://github.com/openthread/openthread.git;protocol=https;branch=main
            "
 
 # Submodules (recursively) listed in .gitmodules, at the revisions v${PV} pins
-SRCREV_openthread = "c6872259f4194fb76c7d333bda209343e8c88e71"
-# v3.6.5
-SRCREV_mbedtls = "e185d7fd85499c8ce5ca2a54f5cf8fe7dbe3f8df"
-SRCREV_mbedtlsfw = "457996474728cb8e968ed21953b72f74d2f536b2"
+SRCREV_openthread = "bc967cb5ef3f9a5cc880d2327b1c7a222768bb99"
+# v3.6.8
+SRCREV_mbedtls = "82e69999f91126589a28b70dd75b69fbcabe2711"
+SRCREV_mbedtlsfw = "ced31491c5ec907a6be533512f19dc1779230ac1"
 SRCREV_FORMAT = "openthread"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
