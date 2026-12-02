@@ -18,6 +18,6 @@ RDEPENDS:${PN} += " \
 	python3-math \
 "
 
-SRC_URI[sha256sum] = "ce520d6f857f34d792847328f1a55f567650c34f86be6a99ba720330f14b9abd"
+SRC_URI[sha256sum] = "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
 
 BBCLASSEXTEND = "native nativesdk"
