@@ -6,7 +6,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2ee41112a44fe7014dce33e26468ba93"
 SRC_URI = " \
     git://github.com/OpenIDC/liboauth2;protocol=https;branch=master;tag=v${PV}"
 
-SRCREV = "85da4346435aec77f2ff11b529f2c1e8e5033c44"
+SRCREV = "0357b81c69e4b564a27db7b92f86408cb7a50afc"
+
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 DEPENDS = "libpcre2 jansson curl openssl cjose"
 
