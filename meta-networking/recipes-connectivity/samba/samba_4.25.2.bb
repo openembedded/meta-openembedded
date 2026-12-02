@@ -35,8 +35,9 @@ SRC_URI:append:libc-musl = " \
            file://samba-4.3.9-remove-getpwent_r.patch \
            "
 
-SRC_URI[sha256sum] = "7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d"
+SRC_URI[sha256sum] = "d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26"
 
+UPSTREAM_CHECK_URI = "https://download.samba.org/pub/samba/stable/"
 UPSTREAM_CHECK_REGEX = "samba\-(?P<pver>\d+\.\d+(\.\d+)+).tar.gz"
 
 inherit systemd waf-samba cpan-base perlnative update-rc.d perl-version pkgconfig
