@@ -56,6 +56,7 @@ PTESTS_FAST_META_OE = "\
     openjpeg \
     oprofile \
     pegtl \
+    pg-cron \
     pv \
     sdbus-c++ \
     tomlplusplus \
