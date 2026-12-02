@@ -3,7 +3,8 @@ HOMEPAGE = "https://github.com/MycroftAI/mycroft-skills-manager"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e23fadd6ceef8c618fc1c65191d846fa"
 
-SRC_URI[sha256sum] = "a502aee54917cd394217b31c977a1ba3d9541a0120e0a045c49fd77b328e4a29"
+SRC_URI += "file://0001-setup.py-Do-not-read-requirements-files-missing-from.patch"
+SRC_URI[sha256sum] = "3fbed593800aa669f0af2f01edfc3b54de46e995e0bdf03c5ea3693bdeab8735"
 
 inherit pypi setuptools3
 
@@ -19,6 +20,7 @@ RDEPENDS:${PN} += " \
     python3-pako \
     python3-pyyaml \
     python3-requests \
+    pyxdg \
 "
 
 do_install:append() {
