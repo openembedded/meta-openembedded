@@ -1,7 +1,7 @@
 SUMMARY = "CMake is an open-source, cross-platform family of tools designed to build, test and package software"
 LICENSE = "Apache-2.0 AND BSD-3-Clause"
 LIC_FILES_CHKSUM = " \
-	file://LICENSE_BSD_3;md5=9134cb61aebbdd79dd826ccb9ae6afcd \
+	file://cmake-licenses/LICENSE.rst;md5=69baa2b64b4976226122f87ecbad32c5 \
 	file://LICENSE_Apache_20;md5=19cbd64715b51267a47bf3750cc6a8a5 \
 "
 
@@ -10,7 +10,7 @@ DEPENDS = "ninja-native cmake-native python3-scikit-build-native python3-scikit-
 PYPI_ARCHIVE_NAME_PREFIX = "pypi-"
 
 inherit pypi python_setuptools_build_meta
-SRC_URI[sha256sum] = "88088f35743b423482408ec9342ade6299fd01f48f56b2066f51c624cada69a5"
+SRC_URI[sha256sum] = "a6183dc25bcdf2a686caf49e81a7ec2edc92ba408070f1549a3e927a6e8fb5c7"
 
 SRC_URI += " \
 	file://CMakeLists.txt \
