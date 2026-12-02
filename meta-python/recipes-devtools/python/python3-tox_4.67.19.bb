@@ -6,7 +6,7 @@ HOMEPAGE = "https://tox.readthedocs.org/"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
 
-SRC_URI[sha256sum] = "8b170aa8d97cd3020f221fb876902aa70878b9fcbdbd1440ab3a33502b6c4d4e"
+SRC_URI[sha256sum] = "b9e57faab4f49219f65551ceb13e8c2df827b0bd4069e9f9ed6d21b899674106"
 
 BBCLASSEXTEND = "native nativesdk"
 inherit pypi python_hatchling
