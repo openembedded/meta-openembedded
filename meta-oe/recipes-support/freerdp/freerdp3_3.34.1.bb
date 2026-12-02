@@ -8,10 +8,11 @@ RDEPENDS:${PN}-ptest += "cmake coreutils"
 
 inherit pkgconfig cmake ptest
 
-SRCREV = "65bcca1913a28cbdd7eb913599f692bd2b707991"
+SRCREV = "fe1886e0d4a32b2570d7546c27cf47fb2b58973a"
 SRC_URI = "git://github.com/FreeRDP/FreeRDP.git;nobranch=1;protocol=https;tag=${PV} \
            file://run-ptest"
 
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>3(\.\d+)+)$"
 
 CVE_PRODUCT = "freerdp"
 
