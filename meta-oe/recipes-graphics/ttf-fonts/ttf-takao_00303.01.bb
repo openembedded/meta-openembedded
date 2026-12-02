@@ -9,14 +9,14 @@ SECTION = "User Interface/X"
 LICENSE = "IPA"
 LIC_FILES_CHKSUM = "file://IPA_Font_License_Agreement_v1.0.txt;md5=6cd3351ba979cf9db1fad644e8221276"
 
-SRC_URI = "https://launchpad.net/takao-fonts/trunk/15.03/+download/TakaoFonts_00303.01.tar.xz"
+SRC_URI = "https://launchpad.net/takao-fonts/trunk/15.03/+download/TakaoFonts_${PV}.tar.xz"
 SRC_URI[sha256sum] = "e9871f72ac69acb3e277aebbee7ca01fbebf54800733e29fafdc46133fc3552f"
 
-# Launchpad project dormant since the 15.03 release; the only published tarballs
-# are named TakaoFonts_00303.01, which is not comparable to PV 003.03.01.
-UPSTREAM_VERSION_UNKNOWN = "1"
+# PV follows the TakaoFonts_<version> tarball names on Launchpad
+UPSTREAM_CHECK_URI = "https://launchpad.net/takao-fonts/+download"
+UPSTREAM_CHECK_REGEX = "TakaoFonts_(?P<pver>\d+\.\d+)\.tar"
 
-S = "${UNPACKDIR}/TakaoFonts_00303.01"
+S = "${UNPACKDIR}/TakaoFonts_${PV}"
 
 PACKAGES = "ttf-takao-pgothic ttf-takao-gothic ttf-takao-pmincho ttf-takao-mincho"
 FONT_PACKAGES = "ttf-takao-pgothic ttf-takao-gothic ttf-takao-pmincho ttf-takao-mincho"
