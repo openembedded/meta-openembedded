@@ -6,7 +6,8 @@ LIC_FILES_CHKSUM = "\
                     file://LICENSE;md5=27586b20700d7544c06933afe56f7df4 \
                     file://docs/license.rst;md5=13da439ad060419fb7cf364523017cfb"
 
-SRC_URI[sha256sum] = "fb6b8048af08d4ab061610d5b7d3696a7e4c95337dbda880edb9f95812cabc20"
+SRC_URI += "file://0001-pyproject.toml-Allow-building-with-flit_core-3.12.patch"
+SRC_URI[sha256sum] = "9e6ffa8511012ca89732324c1c253efd7b4d35632dcbdf80aa793fe01804af3e"
 
 CVE_PRODUCT = "marshmallow"
 
