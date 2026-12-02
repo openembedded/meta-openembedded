@@ -4,9 +4,11 @@ LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://scripts/tgtd.spec;beginline=7;endline=7;md5=21c19ea7dad04648b9c2f791b6e29b4c"
 DEPENDS = "sg3-utils libaio"
 
-SRCREV = "4922507af70c65e4c6e35489f1651f841d01ebaf"
+SRCREV = "1741756aa244834bb67ddf2e7882f165d27b2d5c"
 
-SRC_URI = "git://github.com/fujita/tgt.git;branch=master;protocol=https \
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+
+SRC_URI = "git://github.com/fujita/tgt.git;branch=master;protocol=https;tag=v${PV} \
 	      file://0001-Correct-the-path-of-header-files-check-in-Yocto-buil.patch \
         file://0001-usr-Makefile-WARNING-fix.patch \
         file://usr-Makefile-apply-LDFLAGS-to-all-executables.patch \
