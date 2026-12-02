@@ -5,10 +5,12 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=ba06c93410cc51bafc66fa06456879bf"
 
 SRC_URI = " \
-    git://github.com/gcovr/gcovr.git;branch=main;protocol=https \
+    git://github.com/gcovr/gcovr.git;branch=main;protocol=https;tag=${PV} \
     file://0001-pyproject.toml-Support-newer-versions.patch \
 "
-SRCREV = "6e49f2f4d05f0bde932dc40f95d6e501c0e42651"
+SRCREV = "f1716a6ca1f645fc188bb4d9e94086325531f0e2"
+
+UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(\.\d+)+)"
 
 
 inherit python_hatchling
