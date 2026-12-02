@@ -1,7 +1,7 @@
 include gsl.inc
 
 SRC_URI = "${GNU_MIRROR}/gsl/gsl-${PV}.tar.gz"
-SRC_URI[sha256sum] = "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190"
+SRC_URI[sha256sum] = "9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e"
 
 # GNU_MIRROR resolves to ftpmirror.gnu.org, which round-robins to mirrors whose
 # directory listings are not always parseable; check the canonical archive.
