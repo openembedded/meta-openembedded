@@ -4,13 +4,14 @@ of eBPF programs and maps."
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 UPSTREAM_CHECK_URI = "https://www.kernel.org/"
+UPSTREAM_CHECK_REGEX = "linux-(?P<pver>\d+(\.\d+)+)\.tar\.xz"
 
 DEPENDS = "binutils-native elfutils-native"
 
 inherit native bash-completion
 
 SRC_URI = "${KERNELORG_MIRROR}/linux/kernel/v${@d.getVar('PV').split('.')[0]}.x/linux-${PV}.tar.xz"
-SRC_URI[sha256sum] = "8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723"
+SRC_URI[sha256sum] = "c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d"
 
 S = "${UNPACKDIR}/linux-${PV}"
 
