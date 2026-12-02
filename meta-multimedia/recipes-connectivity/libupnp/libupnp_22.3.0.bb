@@ -8,10 +8,12 @@ HOMEPAGE = "http://pupnp.sourceforge.net/"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://COPYING;md5=394a0f17b97f33426275571e15920434"
 
-SRCREV = "661db97c1a485c0dc2ab464b23ba5156cd9d40c0"
+SRCREV = "26e42158c6998ba11b382325a3eeb884e7b59ba8"
 SRC_URI = "git://github.com/pupnp/pupnp.git;protocol=https;branch=main;tag=release-${PV} \
            file://run-ptest \
           "
+
+UPSTREAM_CHECK_GITTAGREGEX = "release-(?P<pver>\d+(\.\d+)+)"
 
 inherit cmake pkgconfig ptest python3native
 
