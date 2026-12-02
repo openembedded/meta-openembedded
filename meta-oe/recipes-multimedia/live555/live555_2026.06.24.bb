@@ -9,17 +9,18 @@ SECTION = "devel"
 
 DEPENDS = "openssl"
 
-URLV = "${@d.getVar('PV')[0:4]}.${@d.getVar('PV')[4:6]}.${@d.getVar('PV')[6:8]}"
-SRC_URI = "https://download.videolan.org/pub/contrib/live555/live.${URLV}.tar.gz \
+SRC_URI = "https://download.videolan.org/pub/contrib/live555/live.${PV}.tar.gz \
            file://config.linux-cross"
 
 # only latest live version stays on http://www.live555.com/liveMedia/public/, add mirror for older
 MIRRORS += "http://www.live555.com/liveMedia/public/ http://download.videolan.org/contrib/live555/ \n"
 
-SRC_URI[sha256sum] = "2c54c2e090065849d0ab8cc7b06942f4e66dde17f2a0c80ae20b907d562c937e"
-# PV is a compact date (YYYYMMDD) while upstream tarballs use live.YYYY.MM.DD,
-# which do not compare against PV; the check cannot map the two schemes.
-UPSTREAM_VERSION_UNKNOWN = "1"
+SRC_URI[sha256sum] = "b22182db20fe554be886f74c453f6b900e471de9585a401b0b60228aebc27ef7"
+# PV follows the upstream live.YYYY.MM.DD tarball names; PE covers the move
+# from the compact YYYYMMDD form, which sorted above them
+PE = "1"
+UPSTREAM_CHECK_URI = "https://download.videolan.org/pub/contrib/live555/"
+UPSTREAM_CHECK_REGEX = "live\.(?P<pver>\d+\.\d+\.\d+)\.tar\.gz"
 CVE_PRODUCT = "live555 live555_media_server live555:streaming_media live555:liblivemedia"
 
 S = "${UNPACKDIR}/live"
