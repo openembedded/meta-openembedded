@@ -11,12 +11,11 @@ DEPENDS += "perl"
 
 SRC_URI = "git://github.com/makamaka/JSON.git;protocol=https;branch=master"
 
-SRCREV = "39bc0e567c202762a575fed2844ebdb941c3ca09"
-# Upstream tags are plain "X.YZ" (e.g. 4.11); PV mirrors them padded (4.05 -> 4.05000).
-UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(\.\d+)+)"
-# PV uses CPAN zero-padded versioning (4.05000) which cannot be compared
-# against upstream's plain tags (4.11); the regex resolves but vercmp mis-sorts.
-UPSTREAM_VERSION_UNKNOWN = "1"
+SRCREV = "2e2812bb38a143ef2e0a553104c0a58a693f8ca7"
+# PV follows the plain upstream tags (4.11); PE covers the move away from the
+# zero-padded CPAN form (4.05000), which sorted above newer releases
+PE = "1"
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+\.\d+)$"
 
 
 inherit cpan
