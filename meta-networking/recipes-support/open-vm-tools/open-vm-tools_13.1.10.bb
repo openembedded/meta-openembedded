@@ -52,7 +52,7 @@ UPSTREAM_CHECK_GITTAGREGEX = "stable-(?P<pver>\d+(\.\d+)+)"
 SRC_URI:append:libc-musl = " file://0001-Add-resolv_compat.h-for-musl-builds.patch;patchdir=.. \
 "
 
-SRCREV = "50cede15e10a21ab919f5ad2961ae0a1840a1911"
+SRCREV = "f2ab6bc022918fd952b5de86c3aa9dfd6c0efa19"
 
 S = "${UNPACKDIR}/${BP}/open-vm-tools"
 
