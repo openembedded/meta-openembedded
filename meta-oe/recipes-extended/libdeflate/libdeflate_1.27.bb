@@ -8,6 +8,8 @@ DEPENDS += "gzip zlib"
 
 SRC_URI = "git://github.com/ebiggers/libdeflate.git;protocol=https;branch=master;tag=v${PV}"
 
-SRCREV = "92e6a0db9fa848d742f9eb286c92afc60f2c3dda"
+SRCREV = "d168ceba9e89e6db03f463dfb0b05e1cf5dd2cf3"
+
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 inherit cmake pkgconfig
