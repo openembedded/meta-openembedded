@@ -84,7 +84,7 @@ do_install_ptest() {
 
 RDEPENDS:${PN}-ptest += "\
   make bash coreutils libgcc util-linux gawk grep \
-  python3-core python3-io \
+  python3-core python3-datetime python3-io \
 "
 RRECOMMENDS:${PN}-ptest += "${@bb.utils.filter('PACKAGECONFIG', 'valgrind', d)}"
 
