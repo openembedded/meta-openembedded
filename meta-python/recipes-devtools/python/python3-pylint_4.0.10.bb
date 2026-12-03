@@ -3,8 +3,8 @@ HOMEPAGE = "https://www.pylint.org/"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=c107cf754550e65755c42985a5d4e9c9"
 
-SRCREV = "ecb84baf74ae152a511e5fdada5000c85250a48f"
-SRC_URI += "git://github.com/pylint-dev/pylint;branch=main;protocol=https;tag=v${PV} \
+SRCREV = "fdb12bcac060e9c5f03658ae4422d0343db41de9"
+SRC_URI += "git://github.com/pylint-dev/pylint;nobranch=1;protocol=https;tag=v${PV} \
            file://0001-Adjust-test-expectations-for-ptest.patch \
            file://0002-pyproject.toml-Keep-tool.setuptools.license-files.patch \
            file://0003-astroid-4.1.2-endlineno.patch \
