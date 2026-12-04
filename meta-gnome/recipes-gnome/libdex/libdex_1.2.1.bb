@@ -11,7 +11,7 @@ DEPENDS:append:libc-musl = " libucontext"
 
 LDFLAGS:append:libc-musl = " -lucontext"
 
-SRC_URI[archive.sha256sum] = "69f5b244c21f6402831c3ab8af85a01772f72fb118677388436f12f32bfb06d9"
+SRC_URI[archive.sha256sum] = "04097471d43fa726de39174f550a4a05470c5b063403a84a6fb43238986cba6f"
 
 PACKAGECONFIG ?= ""
 PACKAGECONFIG[pygobject] = "-Dpygobject=true,-Dpygobject=false,,python3-pygobject"
