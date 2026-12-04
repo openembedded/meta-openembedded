@@ -10,10 +10,9 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=884d48c2aa7b82e1ad4a33909fab24b6"
 
 SRC_URI = "git://github.com/nxp-imx/bcu;protocol=https;branch=master;tag=${BPN}_${PV} \
-           file://0001-Fix-error-on-ubuntu-25-builds.patch \
            file://0001-create_version_h.sh-Add-a-shebang.patch \
            "
-SRCREV = "a6625496b140e9e7a738c59e75bb163d3edd6f09"
+SRCREV = "c16f6047f523b5eaf8085215fd327eef8bec1daf"
 
 # bcu_1.2.1 is a stray 2023 tag outside master; releases are 1.1.x
 PE = "1"
