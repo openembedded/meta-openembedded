@@ -3,7 +3,7 @@ SUMMARY = "Snagboot intends to be an open-source replacement vendor-specific too
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
-SRC_URI[sha256sum] = "280003da631bb47434d1d5428e713524d6cf8a5ee049ebc5990363af3721dd05"
+SRC_URI[sha256sum] = "0652acefc85546e169793cca2b7fe7c2ff876be6662d173fbbdcc4f66af26454"
 
 inherit pypi python_setuptools_build_meta
 
