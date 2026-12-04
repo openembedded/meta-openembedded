@@ -28,6 +28,7 @@ RDEPENDS:${PN} += " \
     python3-multiprocessing \
     python3-pygments \
     python3-setuptools \
+    python3-tomllib \
 "
 
 BBCLASSEXTEND = "native nativesdk"
