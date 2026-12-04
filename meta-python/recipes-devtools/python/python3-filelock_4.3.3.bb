@@ -9,7 +9,7 @@ CVE_PRODUCT = "tox-dev:filelock"
 
 SRC_URI += "file://run-ptest"
 
-SRC_URI[sha256sum] = "4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"
+SRC_URI[sha256sum] = "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
 
 BBCLASSEXTEND = "native nativesdk"
 
