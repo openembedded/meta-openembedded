@@ -22,11 +22,10 @@ SRC_URI += "\
     gomod://github.com/go-logr/logr;version=v1.4.4;sha256sum=3ab107c1d280ce798eaa744efd595982fa709d4023f3f38d24189827483c1710 \
     gomod://github.com/go-logr/stdr;version=v1.2.2;sha256sum=9dd6893bf700198485ae699640b49bc1efbc6c73b37cb5792a0476e1fd8f7fef \
     gomod://github.com/gobwas/httphead;version=v0.1.0;sha256sum=a4646f1d12786fee639c489219e7c667b10f7dc19578a4e7222bd17c5d9bdf8a \
-    gomod://github.com/gobwas/pool;version=v0.2.1;sha256sum=79b505a9f42b141affca1eedd2edc87ae922482d052e16e3b6e5e3c9dcec89e1 \
-    gomod://github.com/gobwas/ws;version=v1.2.1;sha256sum=423d7d8b1364e1d9b0c4418905f7dfc29c092dc2db4c80fb66b695d4a002daca \
+    gomod://github.com/gobwas/ws;version=v1.5.0;sha256sum=7a2a0e465bd59ad7f24dc4d4029e4cade8b31ebea976ccfd8794612f9123ea82 \
     gomod://github.com/google/gopacket;version=v1.1.19;sha256sum=fc8cbe2239683199e677cb39f9303ae8d4a365f3c8cd8a2dcfa1f14c41bcff88 \
     gomod://github.com/google/uuid;version=v1.6.0;sha256sum=d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed \
-    gomod://github.com/gorilla/websocket;version=v1.5.3;sha256sum=dbbd31dd0f08548c5dc43e4c2f12bbba66abff5252b224b1cd06afbb72783a76 \
+    gomod://github.com/gorilla/websocket;version=v1.5.4-0.20250319132907-e064f32e3674;sha256sum=81809e9741b37f386c8d28c9c6a23511f4a2465fd024a690a4c44a439e32e832 \
     gomod://github.com/grpc-ecosystem/grpc-gateway/v2;version=v2.29.0;sha256sum=92aa0dbc15037aeddca97ff7f8e4c61bdc3841a34a0df9bc27af30265e598f2d \
     gomod://github.com/ipostelnik/cli/v2;version=v2.3.1-0.20210324024421-b6ea8234fe3d;sha256sum=aca312ba74a296d714476d2fa1a10ff9a125338589d8e7731206b44f044ba0f2 \
     gomod://github.com/json-iterator/go;version=v1.1.12;sha256sum=d001ea57081afd0e378467c8f4a9b6a51259996bb8bb763f78107eaf12f99501 \
