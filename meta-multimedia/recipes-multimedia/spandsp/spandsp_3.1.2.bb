@@ -21,7 +21,7 @@ SRC_URI = "\
     file://0001-configure-Replace-manual-search-for-libxml-by-AC_CHE.patch \
     file://0002-configure-Use-AX_PROG_CC_FOR_BUILD-for-cross-compili.patch \
 "
-SRCREV = "8f1e1646bdec99eac5fd2cd92c35563f736b9b89"
+SRCREV = "8a1ca58291c9d8bd2f5adf1f86f1e2d56f7b3b0d"
 
 inherit autotools
 
