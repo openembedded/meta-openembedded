@@ -18,7 +18,7 @@ VALA_MESON_OPTION = "with-vala"
 VALA_MESON_ENABLE_FLAG ?= 'enabled'
 VALA_MESON_DISABLE_FLAG ?= 'disabled'
 
-PACKAGECONFIG[pulseaudio] = "-Dpulseaudio=enabled,-Dpulseaudio=disabled,pulseaudio"
+PACKAGECONFIG[pulseaudio] = "-Dpulseaudio=enabled,-Dpulseaudio=disabled,libpulse"
 PACKAGECONFIG[sasl] = "-Dsasl=enabled,-Dsasl=disabled,cyrus-sasl"
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'pulseaudio', d)} sasl"
