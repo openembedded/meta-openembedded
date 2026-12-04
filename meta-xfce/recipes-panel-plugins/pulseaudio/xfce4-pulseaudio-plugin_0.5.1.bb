@@ -9,7 +9,7 @@ inherit xfce-panel-plugin features_check
 
 REQUIRED_DISTRO_FEATURES = "pulseaudio"
 
-DEPENDS += "dbus-glib pulseaudio"
+DEPENDS += "dbus-glib libpulse"
 
 SRC_URI[sha256sum] = "8e1f3a505f37aa3bc2816a58bec5f9555366f1c476f10eab59fd0e6581d08c47"
 
