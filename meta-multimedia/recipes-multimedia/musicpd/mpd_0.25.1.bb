@@ -10,7 +10,7 @@ DEPENDS += " \
     curl \
     fmt \
     sqlite3 \
-    ${@bb.utils.filter('DISTRO_FEATURES', 'pulseaudio', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'pulseaudio', 'libpulse', '', d)} \
     yajl \
     boost \
     icu \
