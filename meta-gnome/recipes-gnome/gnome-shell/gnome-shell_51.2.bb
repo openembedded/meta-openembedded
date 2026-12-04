@@ -31,8 +31,7 @@ GIR_MESON_OPTION = ""
 # gobject-introspection is mandatory and cannot be configured
 REQUIRED_DISTRO_FEATURES += "gobject-introspection-data"
 
-SRC_URI += "file://0001-shell-app-usage.c-only-include-x11-headers-if-HAVE_X.patch"
-SRC_URI[archive.sha256sum] = "c1eb08d9651a567ed5d9b2791371f1898e657cf45e75e1d88adefbab807977d6"
+SRC_URI[archive.sha256sum] = "70c9439d8f1956acafa92e301c3d95f4f113757db2c1273561d046d2eb5f5399"
 
 PACKAGECONFIG ??= " \
     camera-monitor \
