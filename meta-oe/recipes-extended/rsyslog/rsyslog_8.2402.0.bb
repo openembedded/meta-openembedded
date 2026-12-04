@@ -27,6 +27,7 @@ SRC_URI = "https://www.rsyslog.com/files/download/rsyslog/${BPN}-${PV}.tar.gz \
            file://0001-tests-disable-the-check-for-inotify.patch \
            file://CVE-2026-19654.patch \
            file://CVE-2026-19654-regression.patch \
+           file://CVE-2026-129837.patch \
 "
 
 SRC_URI:append:libc-musl = " \
