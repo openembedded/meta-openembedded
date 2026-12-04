@@ -9,8 +9,8 @@ DEPENDS += "python3-wheel-native"
 
 # Maintainer refused to upload source to pypi.org, but said he would in a
 # future release. In the meantime, do github
-SRC_URI = "git:///github.com/russhousley/pyhsslms.git;branch=master;protocol=https"
-SRCREV = "c798728deed6d3f681c9e6bfd7fe8a6705f5638b"
+SRC_URI = "git://github.com/russhousley/pyhsslms.git;branch=master;protocol=https;tag=${PV}"
+SRCREV = "893404aea88cdbc96ec4b434e50d0921731a7118"
 
 
 RDEPENDS:${PN} += " \
