@@ -20,8 +20,9 @@ DEPENDS = "\
     zlib \
 "
 
-SRC_URI = "git://github.com/kmscon/kmscon;protocol=https;branch=main;tag=v${PV}"
-SRCREV = "bd3efdf5c33e2a7049621fb4973e25f72f83cfe8"
+SRC_URI = "git://github.com/kmscon/kmscon;protocol=https;branch=v10.1.x;tag=v${PV}"
+SRCREV = "690243bc900a5c27d2ac2562514b868fc37ba155"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 SRC_URI += " \
 "
