@@ -6,6 +6,6 @@ LIC_FILES_CHKSUM = "file://PKG-INFO;beginline=6;endline=6;md5=320eb2c24b8d2e890b
 inherit pypi python_setuptools_build_meta
 
 
-SRC_URI[sha256sum] = "5c513edc18ac4e5feb11204c379e15c26b849127f569e8d5284e380986cbdcc8"
+SRC_URI[sha256sum] = "3965c19fe0184d73df7f3b1852e284491233b9b091ee036f0c26b80544c51762"
 
 BBCLASSEXTEND = "native"
