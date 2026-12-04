@@ -6,7 +6,7 @@ HOMEPAGE = "https://www.tornadoweb.org/en/stable/"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-SRC_URI[sha256sum] = "28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a"
+SRC_URI[sha256sum] = "1e33a35c0c4add27f741305ba03a8730db5d15d2198c7bb85101843822bd1595"
 
 inherit pypi python_setuptools_build_meta
 
