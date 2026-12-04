@@ -36,6 +36,11 @@ PACKAGECONFIG[pulseaudio] = "--enable-pulse, --disable-pulse, pulseaudio"
 PACKAGECONFIG[gstreamer] = "--enable-gstreamer, --disable-gstreamer, gstreamer1.0"
 PACKAGECONFIG[gtk] = "--enable-gtk, --disable-gtk, gtk+"
 PACKAGECONFIG[gtk3] = "--enable-gtk3, --disable-gtk3, gtk+3"
+PACKAGECONFIG[udev] = "--enable-udev, --disable-udev, udev"
+
+do_install:append() {
+	rmdir --ignore-fail-on-non-empty ${D}${bindir}
+}
 
 FILES:${PN} += " \
 	${systemd_system_unitdir} \
