@@ -24,7 +24,7 @@ do_install_ptest() {
 	cat > ${T}/ptest-pgxs.mk << 'EOF'
 ptest-pgxs-vars:
 	@echo "REGRESS=$(REGRESS)"
-	@echo "REGRESS_OPTS=$(REGRESS_OPTS)"
+	@echo "REGRESS_OPTS=$(EXTRA_REGRESS_OPTS) $(REGRESS_OPTS)"
 EOF
 	vars=$(oe_runmake -s -C ${B}/${PTEST_PGXS_DIR} -f Makefile -f ${T}/ptest-pgxs.mk ptest-pgxs-vars)
 	regress=$(echo "$vars" | sed -n 's/^REGRESS=//p')
