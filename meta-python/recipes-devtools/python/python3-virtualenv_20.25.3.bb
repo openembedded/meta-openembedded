@@ -27,6 +27,12 @@ SRC_URI += "file://CVE-2026-22702.patch \
             file://seed-record-exclusive-write.patch \
             file://CVE-2026-102938.patch \
             file://CVE-2026-113713.patch \
+            file://seed-pypi-verified-https.patch \
+            file://CVE-2026-102930.patch \
+            file://seed-require-wheel-digests.patch \
+            file://seed-verify-wheels-before-caching.patch \
+            file://seed-isolate-pip-install.patch \
+            file://seed-isolate-wheel-cache.patch \
 "
 SRC_URI[sha256sum] = "7bb554bbdfeaacc3349fa614ea5bff6ac300fc7c335e9facf3a3bcfc703f45be"
 
@@ -40,5 +46,6 @@ DEPENDS += "\
 RDEPENDS:${PN} += " \
     python3-distlib \
     python3-filelock \
+    python3-packaging \
     python3-platformdirs \
 "

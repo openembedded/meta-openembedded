@@ -1,0 +1,178 @@
+From d51fc2c6000e5739840f894536e83e5da2962ac0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
+Date: Tue, 14 Apr 2026 13:20:04 -0700
+Subject: [PATCH] 🐛 fix(periodic-update): refuse unverified HTTPS to PyPI by default (#3122)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Security hardening. When the verified HTTPS request to
+`https://pypi.org/pypi/<dist>/json` failed, the periodic update retried
+the request with an unverified SSL context and used whatever came back.
+The original comment justified this with 'the information we request is
+not sensitive', but the metadata drives the decision about which wheel
+version virtualenv considers 'up to date'. 🔒 A network-level attacker
+that can break the handshake can then pin virtualenv to an older seed
+wheel and silently suppress security updates.
+
+The fallback is now skipped by default. A failed verified request logs
+the error and returns `None`, which the periodic update path already
+handles gracefully — no wheel bump happens and the run continues. Hosts
+with genuinely broken trust stores can opt back in by setting
+`VIRTUALENV_PERIODIC_UPDATE_INSECURE=1`, which is logged at WARNING so
+it shows up in CI output. The env var is documented in
+`docs/how-to/usage.rst` next to the existing override knobs.
+
+CVE: CVE-2026-102930
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/48f6fdcc14b8654236f9081adbff10a32f536940]
+
+Backport Changes:
+- Remove the unverified SSL context fallback in the 20.25.3 metadata
+  request code and set a ten-second timeout on the verified request.
+- Keep verification mandatory. Omit the upstream insecure opt-in and
+  its usage documentation and release note.
+- Adapt the 20.25.3 request mocks and assert that a certificate error
+  causes no unverified retry.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/seed/wheels/periodic_update.py | 23 +++----------
+ .../unit/seed/wheels/test_periodic_update.py  | 33 +++++++------------
+ 2 files changed, 17 insertions(+), 39 deletions(-)
+
+diff --git a/src/virtualenv/seed/wheels/periodic_update.py b/src/virtualenv/seed/wheels/periodic_update.py
+index a421079b0958d5438ea113b012b28d338aa736dc..fa834c491efd175ebc1364d13d61747537522529 100644
+--- a/src/virtualenv/seed/wheels/periodic_update.py
++++ b/src/virtualenv/seed/wheels/periodic_update.py
+@@ -5,7 +5,6 @@ from __future__ import annotations
+ import json
+ import logging
+ import os
+-import ssl
+ import sys
+ from datetime import datetime, timedelta, timezone
+ from itertools import groupby
+@@ -14,7 +13,6 @@ from shutil import copy2
+ from subprocess import DEVNULL, Popen
+ from textwrap import dedent
+ from threading import Thread
+-from urllib.error import URLError
+ from urllib.request import urlopen
+ 
+ from virtualenv.app_data import AppDataDiskFolder
+@@ -329,12 +327,6 @@ def release_date_for_wheel_path(dest):
+     return None
+ 
+ 
+-def _request_context():
+-    yield None
+-    # fallback to non verified HTTPS (the information we request is not sensitive, so fallback)
+-    yield ssl._create_unverified_context()  # noqa: S323, SLF001
+-
+-
+ _PYPI_CACHE = {}
+ 
+ 
+@@ -345,18 +337,13 @@ def _pypi_get_distribution_info_cached(distribution):
+ 
+ 
+ def _pypi_get_distribution_info(distribution):
+-    content, url = None, f"https://pypi.org/pypi/{distribution}/json"
++    url = f"https://pypi.org/pypi/{distribution}/json"
+     try:
+-        for context in _request_context():
+-            try:
+-                with urlopen(url, context=context) as file_handler:  # noqa: S310
+-                    content = json.load(file_handler)
+-                break
+-            except URLError as exception:
+-                logging.error("failed to access %s because %r", url, exception)  # noqa: TRY400
+-    except Exception as exception:  # noqa: BLE001
++        with urlopen(url, timeout=10) as file_handler:  # noqa: S310
++            return json.load(file_handler)
++    except (OSError, ValueError) as exception:
+         logging.error("failed to access %s because %r", url, exception)  # noqa: TRY400
+-    return content
++        return None
+ 
+ 
+ def manual_upgrade(app_data, env):
+diff --git a/tests/unit/seed/wheels/test_periodic_update.py b/tests/unit/seed/wheels/test_periodic_update.py
+index 3172bc8e616abdb542ba0a2356493fc5d984d107..c1c4ef26917aa081aa6c36205b671ac0a914bccb 100644
+--- a/tests/unit/seed/wheels/test_periodic_update.py
++++ b/tests/unit/seed/wheels/test_periodic_update.py
+@@ -410,9 +410,9 @@ def test_do_update_first(tmp_path, mocker, time_freeze):
+     pypi_release = json.dumps({"releases": releases})
+ 
+     @contextmanager
+-    def _release(of, context):
++    def _release(of, timeout):
+         assert of == "https://pypi.org/pypi/pip/json"
+-        assert context is None
++        assert timeout == 10
+         yield StringIO(pypi_release)
+ 
+     url_o = mocker.patch("virtualenv.seed.wheels.periodic_update.urlopen", side_effect=_release)
+@@ -516,28 +516,19 @@ def test_new_version_ne():
+     )
+ 
+ 
+-def test_get_release_unsecure(mocker, caplog):
+-    @contextmanager
+-    def _release(of, context):
+-        assert of == "https://pypi.org/pypi/pip/json"
+-        if context is None:
+-            msg = "insecure"
+-            raise URLError(msg)
+-        assert context
+-        yield StringIO(json.dumps({"releases": {"20.1": [{"upload_time": "2020-12-22T12:12:12"}]}}))
+-
+-    url_o = mocker.patch("virtualenv.seed.wheels.periodic_update.urlopen", side_effect=_release)
++def test_get_release_does_not_retry_with_unverified_tls(mocker, caplog):
++    exc = URLError("certificate verification failed")
++    url_o = mocker.patch("virtualenv.seed.wheels.periodic_update.urlopen", side_effect=exc)
+ 
+     result = release_date_for_wheel_path(Path("pip-20.1.whl"))
+ 
+-    assert result == datetime(year=2020, month=12, day=22, hour=12, minute=12, second=12, tzinfo=timezone.utc)
+-    assert url_o.call_count == 2
+-    assert "insecure" in caplog.text
+-    assert " failed " in caplog.text
++    assert result is None
++    url_o.assert_called_once_with("https://pypi.org/pypi/pip/json", timeout=10)
++    assert repr(exc) in caplog.text
+ 
+ 
+ def test_get_release_fails(mocker, caplog):
+-    exc = RuntimeError("oh no")
++    exc = OSError("oh no")
+     url_o = mocker.patch("virtualenv.seed.wheels.periodic_update.urlopen", side_effect=exc)
+ 
+     result = release_date_for_wheel_path(Path("pip-20.1.whl"))
+@@ -579,7 +570,7 @@ def test_download_stop_with_embed(tmp_path, mocker, time_freeze):
+     do_update("pip", "3.9", str(wheel.path), str(app_data_outer), [], True)
+ 
+     assert download_wheel.call_count == 3
+-    assert url_o.call_count == 2
++    url_o.assert_called_once_with("https://pypi.org/pypi/pip/json", timeout=10)
+ 
+     assert read_dict.call_count == 1
+     assert write.call_count == 1
+@@ -602,7 +593,7 @@ def test_download_manual_stop_after_one_download(tmp_path, mocker, time_freeze):
+     do_update("pip", "3.9", str(wheel.path), str(app_data_outer), [], False)
+ 
+     assert download_wheel.call_count == 1
+-    assert url_o.call_count == 2
++    url_o.assert_called_once_with("https://pypi.org/pypi/pip/json", timeout=10)
+     assert read_dict.call_count == 1
+     assert write.call_count == 1
+ 
+@@ -625,7 +616,7 @@ def test_download_manual_ignores_pre_release(tmp_path, mocker, time_freeze):
+     do_update("pip", "3.9", str(wheel.path), str(app_data_outer), [], False)
+ 
+     assert download_wheel.call_count == 1
+-    assert url_o.call_count == 2
++    url_o.assert_called_once_with("https://pypi.org/pypi/pip/json", timeout=10)
+     assert read_dict.call_count == 1
+     assert write.call_count == 1
+     wrote_json = write.call_args[0][0]

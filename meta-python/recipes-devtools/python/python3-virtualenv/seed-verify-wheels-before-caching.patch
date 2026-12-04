@@ -1,0 +1,359 @@
+From 120b026f6d7d362b52449f73896c33dd0c73950e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
+Date: Sat, 17 Oct 2026 03:30:06 -0700
+Subject: [PATCH] 🐛 fix(seed): verify wheels before caching (#3430)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CVE: CVE-2026-113714 CVE-2026-113717
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/7babec66e043e1cc8bc66869a063653898719d96]
+
+Backport Changes:
+- Adapt private download staging, archive identity and compatibility
+  checks, and cache promotion to the 20.25.3 Wheel interfaces. Declare
+  packaging for the version, requirement and wheel filename checks.
+- Route pip seeding through wheel acquisition and install offline from
+  a private directory of the selected wheels. Preserve the existing
+  POSIX launcher repair and the older command and environment APIs.
+- Adapt download selection and pip seeder tests to the older fixtures.
+  Omit the upstream release note and standalone tests for unavailable
+  wheels, freeze output, wrong versions and unsupported Python versions.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ pyproject.toml                           |  1 +
+ src/virtualenv/seed/embed/pip_invoke.py  | 58 +++++++++------
+ src/virtualenv/seed/wheels/acquire.py    | 90 ++++++++++++++----------
+ tests/unit/seed/embed/test_pip_invoke.py | 27 +++----
+ tests/unit/seed/wheels/test_acquire.py   | 19 +++--
+ 5 files changed, 114 insertions(+), 81 deletions(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 0aaa3db7ecf66447c1e7588bf367b3bd2f6d8a32..f28345c7092720680b9b6c7f4ac95f6d45722ba4 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -45,6 +45,7 @@ dependencies = [
+   "distlib<1,>=0.3.7",
+   "filelock<4,>=3.12.2",
+   'importlib-metadata>=6.6; python_version < "3.8"',
++  "packaging>=23.1",
+   "platformdirs<5,>=3.9.1",
+ ]
+ optional-dependencies.docs = [
+diff --git a/src/virtualenv/seed/embed/pip_invoke.py b/src/virtualenv/seed/embed/pip_invoke.py
+index 95b2af56be1642d776517d538d992b0cbddfdd12..1891886f2544146a617aa311b499d6a943c78f9c 100644
+--- a/src/virtualenv/seed/embed/pip_invoke.py
++++ b/src/virtualenv/seed/embed/pip_invoke.py
+@@ -9,8 +9,10 @@ from base64 import urlsafe_b64encode
+ from contextlib import contextmanager
+ from importlib.metadata import distributions
+ from pathlib import Path
++from shutil import copyfile
+ from stat import S_IMODE
+ from subprocess import Popen
++from tempfile import TemporaryDirectory
+ 
+ from virtualenv.discovery.cached_py_info import LogCmd
+ from virtualenv.seed.embed.base_embed import BaseEmbed
+@@ -80,29 +82,39 @@ class PipInvoke(BaseEmbed):
+ 
+     @contextmanager
+     def get_pip_install_cmd(self, exe, for_py_version):
+-        cmd = [str(exe), "-m", "pip", "-q", "install", "--only-binary", ":all:", "--disable-pip-version-check"]
+-        if not self.download:
+-            cmd.append("--no-index")
+-        folders = set()
+-        for dist, version in self.distribution_to_versions().items():
+-            wheel = get_wheel(
+-                distribution=dist,
+-                version=version,
+-                for_py_version=for_py_version,
+-                search_dirs=self.extra_search_dir,
+-                download=False,
+-                app_data=self.app_data,
+-                do_periodic_update=self.periodic_update,
+-                env=self.env,
+-            )
+-            if wheel is None:
+-                msg = f"could not get wheel for distribution {dist}"
+-                raise RuntimeError(msg)
+-            folders.add(str(wheel.path.parent))
+-            cmd.append(Version.as_pip_req(dist, wheel.version))
+-        for folder in sorted(folders):
+-            cmd.extend(["--find-links", str(folder)])
+-        yield cmd
++        cmd = [
++            str(exe),
++            "-m",
++            "pip",
++            "-q",
++            "install",
++            "--no-index",
++            "--only-binary",
++            ":all:",
++            "--disable-pip-version-check",
++            "--ignore-installed",
++        ]
++        # Only wheel files selected by get_wheel may participate in the offline install.
++        with TemporaryDirectory(prefix="virtualenv-seed-") as folder:
++            cmd.extend(["--find-links", folder])
++            for dist, version in self.distribution_to_versions().items():
++                wheel = get_wheel(
++                    distribution=dist,
++                    version=version,
++                    for_py_version=for_py_version,
++                    search_dirs=self.extra_search_dir,
++                    download=self.download,
++                    app_data=self.app_data,
++                    do_periodic_update=self.periodic_update,
++                    env=self.env,
++                )
++                if wheel is None:
++                    msg = f"could not get wheel for distribution {dist}"
++                    raise RuntimeError(msg)
++                staged_wheel = Path(folder) / wheel.name
++                copyfile(wheel.path, staged_wheel)
++                cmd.append(Version.as_pip_req(dist, wheel.version))
++            yield cmd
+ 
+ 
+ __all__ = [
+diff --git a/src/virtualenv/seed/wheels/acquire.py b/src/virtualenv/seed/wheels/acquire.py
+index f5235c44bd44a113da28e410af70036ebfb5522d..15cba30c01dd9753f6f8089dbe0c2a978fbe672d 100644
+--- a/src/virtualenv/seed/wheels/acquire.py
++++ b/src/virtualenv/seed/wheels/acquire.py
+@@ -7,6 +7,10 @@ import sys
+ from operator import eq, lt
+ from pathlib import Path
+ from subprocess import PIPE, CalledProcessError, Popen
++from tempfile import TemporaryDirectory
++
++from packaging.specifiers import Specifier
++from packaging.utils import canonicalize_name
+ 
+ from .bundle import from_bundle, load_embed_wheel
+ from .periodic_update import UnverifiedWheelError, add_wheel_to_update_log, verify_wheel_digest
+@@ -60,50 +64,58 @@ def get_wheel(  # noqa: PLR0913
+ 
+ 
+ def download_wheel(distribution, version_spec, for_py_version, search_dirs, app_data, to_folder, env):  # noqa: PLR0913
++    """Verify a staged seed wheel before publishing it to the wheelhouse."""
+     to_download = f"{distribution}{version_spec or ''}"
+     logging.debug("download wheel %s %s to %s", to_download, for_py_version, to_folder)
+-    cmd = [
+-        sys.executable,
+-        "-m",
+-        "pip",
+-        "download",
+-        "--progress-bar",
+-        "off",
+-        "--disable-pip-version-check",
+-        "--only-binary=:all:",
+-        "--no-deps",
+-        "--python-version",
+-        for_py_version,
+-        "-d",
+-        str(to_folder),
+-        to_download,
+-    ]
+-    # pip has no interface in python - must be a new sub-process
+     verify_against_pypi = not any(custom_index_settings(env))
+     env = pip_wheel_env_run(search_dirs, app_data, env)
+-    process = Popen(cmd, env=env, stdout=PIPE, stderr=PIPE, universal_newlines=True, encoding="utf-8")  # noqa: S603
+-    out, err = process.communicate()
+-    if process.returncode != 0:
+-        kwargs = {"output": out, "stderr": err}
+-        raise CalledProcessError(process.returncode, cmd, **kwargs)
+-    result = _find_downloaded_wheel(distribution, version_spec, for_py_version, to_folder, out)
+-    if result is None:
+-        msg = f"could not find downloaded wheel for {to_download}"
++    to_folder.mkdir(parents=True, exist_ok=True)
++    with TemporaryDirectory(dir=str(to_folder), prefix="download-") as staging:
++        cmd = [
++            sys.executable,
++            "-m",
++            "pip",
++            "download",
++            "--progress-bar",
++            "off",
++            "--disable-pip-version-check",
++            "--only-binary=:all:",
++            "--no-deps",
++            "--python-version",
++            for_py_version,
++            "-d",
++            staging,
++            to_download,
++        ]
++        process = Popen(cmd, env=env, stdout=PIPE, stderr=PIPE, universal_newlines=True, encoding="utf-8")  # noqa: S603
++        out, err = process.communicate()
++        if process.returncode != 0:
++            raise CalledProcessError(process.returncode, cmd, output=out, stderr=err)
++        wheel = _downloaded_wheel(Path(staging), distribution, version_spec)
++        if verify_against_pypi:
++            verify_wheel_digest(wheel)
++        if not wheel.support_py(for_py_version):
++            msg = f"downloaded wheel {wheel.name} does not support Python {for_py_version}"
++            raise RuntimeError(msg)
++        destination = to_folder / wheel.name
++        wheel.path.replace(destination)
++        return Wheel(destination)
++
++
++def _downloaded_wheel(folder, distribution, version_spec):
++    files = list(folder.iterdir())
++    if len(files) != 1 or files[0].is_symlink() or not files[0].is_file():
++        msg = f"could not find downloaded wheel for {distribution}: expected one archive"
++        raise RuntimeError(msg)
++    wheel = Wheel.from_path(files[0])
++    if (
++        wheel is None
++        or canonicalize_name(wheel.distribution) != canonicalize_name(distribution)
++        or (version_spec and not Specifier(version_spec).contains(wheel.version))
++    ):
++        msg = f"unexpected downloaded wheel {files[0].name} for {distribution}{version_spec or ''}"
+         raise RuntimeError(msg)
+-    if verify_against_pypi:
+-        verify_wheel_digest(result)
+-    logging.debug("downloaded wheel %s", result.name)
+-    return result
+-
+-
+-def _find_downloaded_wheel(distribution, version_spec, for_py_version, to_folder, out):
+-    for line in out.splitlines():
+-        stripped_line = line.lstrip()
+-        for marker in ("Saved ", "File was already downloaded "):
+-            if stripped_line.startswith(marker):
+-                return Wheel(Path(stripped_line[len(marker) :]).absolute())
+-    # if for some reason the output does not match fallback to the latest version with that spec
+-    return find_compatible_in_house(distribution, version_spec, for_py_version, to_folder)
++    return wheel
+ 
+ 
+ def find_compatible_in_house(distribution, version_spec, for_py_version, in_folder):
+diff --git a/tests/unit/seed/embed/test_pip_invoke.py b/tests/unit/seed/embed/test_pip_invoke.py
+index 0c7e6b665727a6544a10f8d9693090203f5c244b..8c1a16e1277151a3d7ea98b4a47a6fa36501a7f0 100644
+--- a/tests/unit/seed/embed/test_pip_invoke.py
++++ b/tests/unit/seed/embed/test_pip_invoke.py
+@@ -1,7 +1,7 @@
+ from __future__ import annotations
+ 
+-import itertools
+ import sys
++from pathlib import Path
+ from shutil import copy2
+ 
+ import pytest
+@@ -30,21 +30,23 @@ def test_base_bootstrap_via_pip_invoke(tmp_path, coverage_env, mocker, current_f
+     mocker.patch("virtualenv.seed.wheels.bundle.load_embed_wheel", side_effect=_load_embed_wheel)
+ 
+     def _execute(cmd, env):
+-        expected = set()
++        expected = {}
+         for distribution, with_version in versions.items():
+             if distribution == no:
+                 continue
+             if with_version == "embed" or old[distribution] == new[distribution]:
+-                expected.add(BUNDLE_FOLDER)
++                expected[old[distribution]] = BUNDLE_FOLDER
+             else:
+-                expected.add(extra_search_dir)
+-        expected_list = list(
+-            itertools.chain.from_iterable(["--find-links", str(e)] for e in sorted(expected, key=str)),
+-        )
+-        found = cmd[-len(expected_list) :] if expected_list else []
+-        assert "--no-index" not in cmd
+-        cmd.append("--no-index")
+-        assert found == expected_list
++                expected[new[distribution]] = extra_search_dir
++        assert "--no-index" in cmd
++        assert cmd.count("--find-links") == 1
++        staging = Path(cmd[cmd.index("--find-links") + 1])
++        wheels = list(staging.iterdir())
++        pins = {f"{filename.split('-')[0]}=={filename.split('-')[1]}" for filename in expected}
++        assert {value for value in cmd if "==" in value} == pins
++        assert {wheel.name for wheel in wheels} == set(expected)
++        for wheel in wheels:
++            assert wheel.read_bytes() == (expected[wheel.name] / wheel.name).read_bytes()
+         return original(cmd, env)
+ 
+     original = PipInvoke._execute  # noqa: SLF001
+@@ -55,7 +57,8 @@ def test_base_bootstrap_via_pip_invoke(tmp_path, coverage_env, mocker, current_f
+         "--seeder",
+         "pip",
+         str(tmp_path / "env"),
+-        "--download",
++        "--no-download",
++        "--no-periodic-update",
+         "--creator",
+         current_fastest,
+         "--extra-search-dir",
+diff --git a/tests/unit/seed/wheels/test_acquire.py b/tests/unit/seed/wheels/test_acquire.py
+index abb84fb5a07c58120c3bbdd80170f197fb6c691c..220135896efab43d408a7f6dadbc29ad0429bf2b 100644
+--- a/tests/unit/seed/wheels/test_acquire.py
++++ b/tests/unit/seed/wheels/test_acquire.py
+@@ -40,8 +40,8 @@ def pip_download(mocker, for_py_version):
+     process.communicate.return_value = "", ""
+ 
+     def run(cmd, **kwargs):  # noqa: ARG001
+-        destination = Path(cmd[cmd.index("-d") + 1])
+-        copyfile(wheel.path, destination / wheel.name)
++        staging = Path(cmd[cmd.index("-d") + 1])
++        copyfile(wheel.path, staging / wheel.name)
+         return process
+ 
+     mocker.patch("virtualenv.seed.wheels.acquire.Popen", side_effect=run)
+@@ -57,7 +57,9 @@ def test_download_wheel_bad_output(mocker, for_py_version, session_app_data, tmp
+     assert result.path.read_bytes() == pip_download.path.read_bytes()
+     assert list(tmp_path.iterdir()) == [result.path]
+     verify.assert_called_once()
+-    assert verify.call_args.args[0].path == result.path
++    staged = verify.call_args.args[0].path
++    assert staged.name == pip_download.name
++    assert staged.parent.parent == tmp_path
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -74,6 +76,7 @@ def test_download_wheel_rejects_failed_verification(
+ 
+     verify.assert_called_once()
+     assert verify.call_args.args[0].name == pip_download.name
++    assert list(tmp_path.iterdir()) == []
+ 
+ 
+ @pytest.mark.parametrize("env_var", ["PIP_INDEX_URL", "PIP_EXTRA_INDEX_URL", "PIP_INDEX"])
+@@ -90,19 +93,21 @@ def test_download_wheel_skips_digest_check_for_custom_index(
+     verify.assert_not_called()
+ 
+ 
+-def test_download_fails(mocker, for_py_version, session_app_data):
++def test_download_fails(mocker, for_py_version, session_app_data, tmp_path):
+     p_open = mocker.MagicMock()
+     mocker.patch("virtualenv.seed.wheels.acquire.Popen", return_value=p_open)
+     p_open.communicate.return_value = "out", "err"
+     p_open.returncode = 1
+ 
+-    as_path = mocker.MagicMock()
+     with pytest.raises(CalledProcessError) as context:
+-        download_wheel("pip", "==1", for_py_version, [], session_app_data, as_path, os.environ)
++        download_wheel("pip", "==1", for_py_version, [], session_app_data, tmp_path, {})
+     exc = context.value
+     assert exc.output == "out"
+     assert exc.stderr == "err"
+     assert exc.returncode == 1
++    staging = Path(exc.cmd[-2])
++    assert staging.parent == tmp_path
++    assert not staging.exists()
+     assert [
+         sys.executable,
+         "-m",
+@@ -116,7 +121,7 @@ def test_download_fails(mocker, for_py_version, session_app_data):
+         "--python-version",
+         for_py_version,
+         "-d",
+-        str(as_path),
++        str(staging),
+         "pip==1",
+     ] == exc.cmd
+ 

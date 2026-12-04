@@ -1,0 +1,205 @@
+From cc938e1d34a5b305a86d9cebd7351b48fc0447e2 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
+Date: Tue, 22 Sep 2026 17:10:31 -0700
+Subject: [PATCH] 🐛 fix(seed): fail closed when PyPI digest is unknown (#3302)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CVE: CVE-2026-102930
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/91460add8f53f4654c4aae3898e739c03fb69946]
+
+Backport Changes:
+- Build on the fail-closed check in the preceding patch. Refresh the
+  per-distribution metadata cache between bounded digest retries.
+- Use the 20.25.3 load_embed_wheel interface for the bundled fallback.
+  Keep refusal for pinned versions and a digest mismatch.
+- Adapt verification failure, unavailable metadata and cache refresh
+  tests to the older fixtures. Omit the upstream release note.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/seed/wheels/acquire.py         | 28 +++++++----
+ src/virtualenv/seed/wheels/periodic_update.py | 11 ++++
+ tests/unit/seed/wheels/test_acquire.py        | 16 +++---
+ .../unit/seed/wheels/test_periodic_update.py  | 50 +++++++++++++++++++
+ 4 files changed, 88 insertions(+), 17 deletions(-)
+
+diff --git a/src/virtualenv/seed/wheels/acquire.py b/src/virtualenv/seed/wheels/acquire.py
+index a4cd0b9792e92acf1263e41c3cd34fa8de478034..f5235c44bd44a113da28e410af70036ebfb5522d 100644
+--- a/src/virtualenv/seed/wheels/acquire.py
++++ b/src/virtualenv/seed/wheels/acquire.py
+@@ -8,8 +8,8 @@ from operator import eq, lt
+ from pathlib import Path
+ from subprocess import PIPE, CalledProcessError, Popen
+ 
+-from .bundle import from_bundle
+-from .periodic_update import add_wheel_to_update_log, verify_wheel_digest
++from .bundle import from_bundle, load_embed_wheel
++from .periodic_update import UnverifiedWheelError, add_wheel_to_update_log, verify_wheel_digest
+ from .util import Version, Wheel, discover_wheels
+ 
+ 
+@@ -38,15 +38,21 @@ def get_wheel(  # noqa: PLR0913
+ 
+     if download and wheel is None and version != Version.embed:
+         # 2. download from the internet
+-        wheel = download_wheel(
+-            distribution=distribution,
+-            version_spec=Version.as_version_spec(version),
+-            for_py_version=for_py_version,
+-            search_dirs=search_dirs,
+-            app_data=app_data,
+-            to_folder=app_data.house,
+-            env=env,
+-        )
++        try:
++            wheel = download_wheel(
++                distribution=distribution,
++                version_spec=Version.as_version_spec(version),
++                for_py_version=for_py_version,
++                search_dirs=search_dirs,
++                app_data=app_data,
++                to_folder=app_data.house,
++                env=env,
++            )
++        except UnverifiedWheelError as exception:
++            if version != Version.bundle:
++                raise
++            logging.warning("%s, seeding the bundled %s instead", exception, distribution)
++            return load_embed_wheel(app_data, distribution, for_py_version, None)
+         if wheel is not None and app_data.can_update:
+             add_wheel_to_update_log(wheel, for_py_version, app_data)
+ 
+diff --git a/src/virtualenv/seed/wheels/periodic_update.py b/src/virtualenv/seed/wheels/periodic_update.py
+index 14241ac469f9824911c4722476ead07e68660291..36e1b2b155f2aec85b658d039d1ee29ae7046357 100644
+--- a/src/virtualenv/seed/wheels/periodic_update.py
++++ b/src/virtualenv/seed/wheels/periodic_update.py
+@@ -14,6 +14,7 @@ from shutil import copy2
+ from subprocess import DEVNULL, Popen
+ from textwrap import dedent
+ from threading import Thread
++from time import sleep
+ from urllib.request import urlopen
+ 
+ from virtualenv.app_data import AppDataDiskFolder
+@@ -328,6 +329,9 @@ def release_date_for_wheel_path(dest):
+     return None
+ 
+ 
++_DIGEST_RETRY_DELAYS = (1.0, 2.0, 4.0)
++
++
+ class UnverifiedWheelError(RuntimeError):
+     """PyPI did not supply the digest for a downloaded wheel."""
+ 
+@@ -335,6 +339,13 @@ class UnverifiedWheelError(RuntimeError):
+ def verify_wheel_digest(wheel):
+     """Require an authenticated PyPI SHA-256 for the exact wheel filename."""
+     expected = _pypi_sha256_for_wheel(wheel)
++    for delay in _DIGEST_RETRY_DELAYS:
++        if expected is not None:
++            break
++        logging.warning("could not obtain the sha256 of %s from PyPI, retrying in %s seconds", wheel.name, delay)
++        _PYPI_CACHE.pop(wheel.distribution, None)
++        sleep(delay)
++        expected = _pypi_sha256_for_wheel(wheel)
+     if expected is None:
+         msg = f"refusing downloaded wheel {wheel.name}: could not obtain its sha256 from PyPI to verify it"
+         raise UnverifiedWheelError(msg)
+diff --git a/tests/unit/seed/wheels/test_acquire.py b/tests/unit/seed/wheels/test_acquire.py
+index 56e33a1675c0cde9e57b6217a0a0f6257f76dc3a..abb84fb5a07c58120c3bbdd80170f197fb6c691c 100644
+--- a/tests/unit/seed/wheels/test_acquire.py
++++ b/tests/unit/seed/wheels/test_acquire.py
+@@ -13,7 +13,7 @@ import pytest
+ from virtualenv.app_data import AppDataDiskFolder
+ from virtualenv.seed.wheels.acquire import download_wheel, get_wheel, pip_wheel_env_run
+ from virtualenv.seed.wheels.embed import get_embed_wheel
+-from virtualenv.seed.wheels.periodic_update import dump_datetime
++from virtualenv.seed.wheels.periodic_update import UnverifiedWheelError, dump_datetime
+ from virtualenv.seed.wheels.util import Wheel
+ 
+ if TYPE_CHECKING:
+@@ -60,12 +60,16 @@ def test_download_wheel_bad_output(mocker, for_py_version, session_app_data, tmp
+     assert verify.call_args.args[0].path == result.path
+ 
+ 
+-def test_download_wheel_rejects_failed_verification(mocker, for_py_version, session_app_data, tmp_path, pip_download):
+-    verify = mocker.patch(
+-        "virtualenv.seed.wheels.acquire.verify_wheel_digest", side_effect=RuntimeError("digest mismatch")
+-    )
++@pytest.mark.parametrize(
++    ("error", "message"),
++    [(RuntimeError, "digest mismatch"), (UnverifiedWheelError, "digest unavailable")],
++)
++def test_download_wheel_rejects_failed_verification(
++    mocker, for_py_version, session_app_data, tmp_path, pip_download, error, message
++):
++    verify = mocker.patch("virtualenv.seed.wheels.acquire.verify_wheel_digest", side_effect=error(message))
+ 
+-    with pytest.raises(RuntimeError, match="digest mismatch"):
++    with pytest.raises(error, match=message):
+         download_wheel("pip", f"=={pip_download.version}", for_py_version, [], session_app_data, tmp_path, {})
+ 
+     verify.assert_called_once()
+diff --git a/tests/unit/seed/wheels/test_periodic_update.py b/tests/unit/seed/wheels/test_periodic_update.py
+index 318364e45aeb869969ee55d11ae61ba1cb559291..5788dbe47697aecc6f4ed8e68d1427cc0499d4da 100644
+--- a/tests/unit/seed/wheels/test_periodic_update.py
++++ b/tests/unit/seed/wheels/test_periodic_update.py
+@@ -572,6 +572,56 @@ def test_verify_wheel_digest_mismatch(mocker, digest_wheel):
+     request.assert_called_once()
+ 
+ 
++@pytest.mark.parametrize(
++    ("filename", "digests", "version"),
++    [
++        pytest.param("pip-20.1-py2-none-any.whl", {"sha256": "0" * 64}, "20.1", id="filename-unlisted"),
++        pytest.param("pip-20.1-py3-none-any.whl", {}, "20.1", id="sha256-unlisted"),
++        pytest.param("pip-20.1-py3-none-any.whl", {"sha256": "0" * 64}, "19.0", id="version-unlisted"),
++    ],
++)
++def test_verify_wheel_digest_rejects_missing_metadata(mocker, digest_wheel, filename, digests, version):
++    request = mocker.patch(
++        "virtualenv.seed.wheels.periodic_update.urlopen",
++        side_effect=[_digest_response(filename, digests, version) for _ in range(4)],
++    )
++    sleep = mocker.patch("virtualenv.seed.wheels.periodic_update.sleep")
++
++    with pytest.raises(UnverifiedWheelError, match="could not obtain its sha256"):
++        verify_wheel_digest(digest_wheel)
++
++    assert request.call_count == 4
++    assert sleep.call_count == 3
++
++
++def test_verify_wheel_digest_rejects_unavailable_pypi(mocker, digest_wheel):
++    request = mocker.patch("virtualenv.seed.wheels.periodic_update.urlopen", side_effect=URLError("offline"))
++    sleep = mocker.patch("virtualenv.seed.wheels.periodic_update.sleep")
++
++    with pytest.raises(UnverifiedWheelError, match="could not obtain its sha256"):
++        verify_wheel_digest(digest_wheel)
++
++    assert request.call_count == 4
++    assert sleep.call_count == 3
++
++
++def test_verify_wheel_digest_refreshes_cached_metadata(mocker, digest_wheel):
++    expected = hashlib.sha256(digest_wheel.path.read_bytes()).hexdigest()
++    request = mocker.patch(
++        "virtualenv.seed.wheels.periodic_update.urlopen",
++        side_effect=[
++            _digest_response(digest_wheel.name, {}),
++            _digest_response(digest_wheel.name, {"sha256": expected}),
++        ],
++    )
++    sleep = mocker.patch("virtualenv.seed.wheels.periodic_update.sleep")
++
++    verify_wheel_digest(digest_wheel)
++
++    assert request.call_count == 2
++    sleep.assert_called_once()
++
++
+ def mock_download(mocker, pip_version_remote):
+     def download():
+         index = 0

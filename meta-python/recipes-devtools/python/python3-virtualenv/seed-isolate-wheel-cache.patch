@@ -1,0 +1,287 @@
+From 8889b5173148442e61551004c79f2767de4a32e3 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
+Date: Fri, 20 Nov 2026 18:13:05 -0800
+Subject: [PATCH] 🐛 fix(seed): isolate custom-index wheels in shared app-data (#3756)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CVE: CVE-2026-102930
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/bc78fcfb9ad3e10b34e713764c7ad1fac326d4a3]
+
+Backport Changes:
+- Adapt the index namespace to the older disk and read-only app-data
+  classes. Scope wheelhouse, update logs and images under verified-v1,
+  leaving legacy entries available to already linked environments.
+- Share custom-index detection between cache selection and verification.
+  Pass the environment through the older periodic-update entry points.
+- Cover index separation and periodic update propagation using the
+  older wheel and app-data fixtures. Omit the newer dedicated-directory
+  policy, content-addressed cache records, yanked-wheel handling, and
+  the associated tests, docs and release note.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/app_data/__init__.py           |  4 +--
+ src/virtualenv/app_data/read_only.py          |  4 +--
+ src/virtualenv/app_data/via_disk_folder.py    | 26 +++++++++++++++----
+ src/virtualenv/seed/wheels/acquire.py         |  7 ++---
+ src/virtualenv/seed/wheels/periodic_update.py | 13 ++++++----
+ tests/unit/seed/wheels/test_acquire.py        | 12 +++++----
+ .../unit/seed/wheels/test_periodic_update.py  |  6 +++--
+ 7 files changed, 46 insertions(+), 26 deletions(-)
+
+diff --git a/src/virtualenv/app_data/__init__.py b/src/virtualenv/app_data/__init__.py
+index 301a00f7fdc0f43601d25960979bf46427a3d679..bb9631bdd25421707ae20befcaec9e2fc9501674 100644
+--- a/src/virtualenv/app_data/__init__.py
++++ b/src/virtualenv/app_data/__init__.py
+@@ -32,7 +32,7 @@ def make_app_data(folder, **kwargs):
+     folder = os.path.abspath(folder)
+ 
+     if is_read_only:
+-        return ReadOnlyAppData(folder)
++        return ReadOnlyAppData(folder, env=env)
+ 
+     try:
+         os.makedirs(folder, exist_ok=True)
+@@ -41,7 +41,7 @@ def make_app_data(folder, **kwargs):
+         logging.info("could not create app data folder %s due to %r", folder, exception)
+ 
+     if os.access(folder, os.W_OK):
+-        return AppDataDiskFolder(folder)
++        return AppDataDiskFolder(folder, env=env)
+     logging.debug("app data folder %s has no write access", folder)
+     return TempAppData()
+ 
+diff --git a/src/virtualenv/app_data/read_only.py b/src/virtualenv/app_data/read_only.py
+index 952dbad5a259e9e89bd7bea7934bdd55c971686b..3fb7dd25e5b8f49b389fa530ee32a71e55ce5580 100644
+--- a/src/virtualenv/app_data/read_only.py
++++ b/src/virtualenv/app_data/read_only.py
+@@ -10,11 +10,11 @@ from .via_disk_folder import AppDataDiskFolder, PyInfoStoreDisk
+ class ReadOnlyAppData(AppDataDiskFolder):
+     can_update = False
+ 
+-    def __init__(self, folder: str) -> None:
++    def __init__(self, folder: str, env=None) -> None:
+         if not os.path.isdir(folder):
+             msg = f"read-only app data directory {folder} does not exist"
+             raise RuntimeError(msg)
+-        super().__init__(folder)
++        super().__init__(folder, env=env)
+         self.lock = NoOpFileLock(folder)
+ 
+     def reset(self) -> None:
+diff --git a/src/virtualenv/app_data/via_disk_folder.py b/src/virtualenv/app_data/via_disk_folder.py
+index 5228e49a8e663d9470e7ef82abf3a5e31b911f9d..5962bd9722c54cca84208f6232d70617210e8caa 100644
+--- a/src/virtualenv/app_data/via_disk_folder.py
++++ b/src/virtualenv/app_data/via_disk_folder.py
+@@ -4,7 +4,7 @@ A rough layout of the current storage goes as:
+ virtualenv-app-data
+ ├── py - <version> <cache information about python interpreters>
+ │  └── *.json/lock
+-├── wheel <cache wheels used for seeding>
++├── wheel/verified-v1/<index namespace> <cache wheels used for seeding>
+ │   ├── house
+ │   │   └── *.whl <wheels downloaded go here>
+ │   └── <python major.minor> -> 3.9
+@@ -26,6 +26,7 @@ from __future__ import annotations
+ 
+ import json
+ import logging
++import os
+ from abc import ABC
+ from contextlib import contextmanager, suppress
+ from hashlib import sha256
+@@ -38,14 +39,29 @@ from virtualenv.version import __version__
+ from .base import AppData, ContentStore
+ 
+ 
++def custom_index_settings(env):
++    """Return the explicit pip index settings that exempt downloads from PyPI verification."""
++    return tuple(env.get(name, "") for name in ("PIP_INDEX_URL", "PIP_EXTRA_INDEX_URL", "PIP_INDEX"))
++
++
+ class AppDataDiskFolder(AppData):
+     """Store the application data on the disk within a folder layout."""
+ 
+     transient = False
+     can_update = True
+ 
+-    def __init__(self, folder) -> None:
++    def __init__(self, folder, env=None) -> None:
+         self.lock = ReentrantFileLock(folder)
++        indexes = custom_index_settings(os.environ if env is None else env)
++        if any(indexes):
++            self._wheel_cache_key = "custom-" + sha256(json.dumps(indexes).encode("utf-8")).hexdigest()
++        else:
++            self._wheel_cache_key = "pypi"
++
++    @property
++    def _wheel_cache(self):
++        # Old caches may contain wheels saved before verification was introduced.
++        return self.lock / "wheel" / "verified-v1" / self._wheel_cache_key
+ 
+     def __repr__(self) -> str:
+         return f"{type(self).__name__}({self.lock.path})"
+@@ -93,16 +109,16 @@ class AppDataDiskFolder(AppData):
+                             filename.unlink()
+ 
+     def embed_update_log(self, distribution, for_py_version):
+-        return EmbedDistributionUpdateStoreDisk(self.lock / "wheel" / for_py_version / "embed" / "3", distribution)
++        return EmbedDistributionUpdateStoreDisk(self._wheel_cache / for_py_version / "embed" / "3", distribution)
+ 
+     @property
+     def house(self):
+-        path = self.lock.path / "wheel" / "house"
++        path = self._wheel_cache.path / "house"
+         path.mkdir(parents=True, exist_ok=True)
+         return path
+ 
+     def wheel_image(self, for_py_version, name):
+-        return self.lock.path / "wheel" / for_py_version / "image" / "1" / name
++        return self._wheel_cache.path / for_py_version / "image" / "1" / name
+ 
+ 
+ class JSONStoreDisk(ContentStore, ABC):
+diff --git a/src/virtualenv/seed/wheels/acquire.py b/src/virtualenv/seed/wheels/acquire.py
+index 15cba30c01dd9753f6f8089dbe0c2a978fbe672d..e0b4afe980ca43d9cce137837bd9561e880c63eb 100644
+--- a/src/virtualenv/seed/wheels/acquire.py
++++ b/src/virtualenv/seed/wheels/acquire.py
+@@ -12,16 +12,13 @@ from tempfile import TemporaryDirectory
+ from packaging.specifiers import Specifier
+ from packaging.utils import canonicalize_name
+ 
++from virtualenv.app_data.via_disk_folder import custom_index_settings
++
+ from .bundle import from_bundle, load_embed_wheel
+ from .periodic_update import UnverifiedWheelError, add_wheel_to_update_log, verify_wheel_digest
+ from .util import Version, Wheel, discover_wheels
+ 
+ 
+-def custom_index_settings(env):
+-    """Return the explicit pip index settings that exempt downloads from PyPI verification."""
+-    return tuple(env.get(name, "") for name in ("PIP_INDEX_URL", "PIP_EXTRA_INDEX_URL", "PIP_INDEX"))
+-
+-
+ def get_wheel(  # noqa: PLR0913
+     distribution,
+     version,
+diff --git a/src/virtualenv/seed/wheels/periodic_update.py b/src/virtualenv/seed/wheels/periodic_update.py
+index 36e1b2b155f2aec85b658d039d1ee29ae7046357..7a95150f00ecc02bd37bd031110be4d6682f766c 100644
+--- a/src/virtualenv/seed/wheels/periodic_update.py
++++ b/src/virtualenv/seed/wheels/periodic_update.py
+@@ -216,7 +216,7 @@ def trigger_update(distribution, for_py_version, wheel, search_dirs, app_data, e
+     ]
+     debug = env.get("_VIRTUALENV_PERIODIC_UPDATE_INLINE") == "1"
+     pipe = None if debug else DEVNULL
+-    kwargs = {"stdout": pipe, "stderr": pipe}
++    kwargs = {"stdout": pipe, "stderr": pipe, "env": env}
+     if not debug and sys.platform == "win32":
+         kwargs["creationflags"] = CREATE_NO_WINDOW
+     process = Popen(cmd, **kwargs)  # noqa: S603
+@@ -234,10 +234,10 @@ def trigger_update(distribution, for_py_version, wheel, search_dirs, app_data, e
+         process.returncode = 0
+ 
+ 
+-def do_update(distribution, for_py_version, embed_filename, app_data, search_dirs, periodic):  # noqa: PLR0913
++def do_update(distribution, for_py_version, embed_filename, app_data, search_dirs, periodic, env=None):  # noqa: PLR0913
+     versions = None
+     try:
+-        versions = _run_do_update(app_data, distribution, embed_filename, for_py_version, periodic, search_dirs)
++        versions = _run_do_update(app_data, distribution, embed_filename, for_py_version, periodic, search_dirs, env)
+     finally:
+         logging.debug("done %s %s with %s", distribution, for_py_version, versions)
+     return versions
+@@ -250,12 +250,14 @@ def _run_do_update(  # noqa: C901, PLR0913
+     for_py_version,
+     periodic,
+     search_dirs,
++    env=None,
+ ):
+     from virtualenv.seed.wheels import acquire  # noqa: PLC0415
+ 
+     wheel_filename = None if embed_filename is None else Path(embed_filename)
+     embed_version = None if wheel_filename is None else Wheel(wheel_filename).version_tuple
+-    app_data = AppDataDiskFolder(app_data) if isinstance(app_data, str) else app_data
++    env = os.environ if env is None else env
++    app_data = AppDataDiskFolder(app_data, env=env) if isinstance(app_data, str) else app_data
+     search_dirs = [Path(p) if isinstance(p, str) else p for p in search_dirs]
+     wheelhouse = app_data.house
+     embed_update_log = app_data.embed_update_log(distribution, for_py_version)
+@@ -291,7 +293,7 @@ def _run_do_update(  # noqa: C901, PLR0913
+             search_dirs=search_dirs,
+             app_data=app_data,
+             to_folder=wheelhouse,
+-            env=os.environ,
++            env=env,
+         )
+         if dest is None or (update_versions and update_versions[0].filename == dest.name):
+             break
+@@ -426,6 +428,7 @@ def _run_manual_upgrade(app_data, distribution, for_py_version, env):
+         app_data=app_data,
+         search_dirs=[],
+         periodic=False,
++        env=env,
+     )
+ 
+     args = [
+diff --git a/tests/unit/seed/wheels/test_acquire.py b/tests/unit/seed/wheels/test_acquire.py
+index 220135896efab43d408a7f6dadbc29ad0429bf2b..f767677993f9e94675ef411eb96e2cbae0c7d348 100644
+--- a/tests/unit/seed/wheels/test_acquire.py
++++ b/tests/unit/seed/wheels/test_acquire.py
+@@ -80,16 +80,18 @@ def test_download_wheel_rejects_failed_verification(
+ 
+ 
+ @pytest.mark.parametrize("env_var", ["PIP_INDEX_URL", "PIP_EXTRA_INDEX_URL", "PIP_INDEX"])
+-def test_download_wheel_skips_digest_check_for_custom_index(
+-    mocker, for_py_version, session_app_data, tmp_path, pip_download, env_var
+-):
++def test_download_wheel_skips_digest_check_for_custom_index(mocker, for_py_version, tmp_path, pip_download, env_var):
+     verify = mocker.patch("virtualenv.seed.wheels.acquire.verify_wheel_digest")
+     env = {env_var: "https://index.example.invalid/simple"}
++    custom_app_data = AppDataDiskFolder(tmp_path, env=env)
+ 
+-    result = download_wheel("pip", f"=={pip_download.version}", for_py_version, [], session_app_data, tmp_path, env)
++    result = download_wheel(
++        "pip", f"=={pip_download.version}", for_py_version, [], custom_app_data, custom_app_data.house, env
++    )
+ 
+-    assert result.path == tmp_path / pip_download.name
++    assert result.path == custom_app_data.house / pip_download.name
+     assert result.path.read_bytes() == pip_download.path.read_bytes()
++    assert not (AppDataDiskFolder(tmp_path, env={}).house / pip_download.name).exists()
+     verify.assert_not_called()
+ 
+ 
+diff --git a/tests/unit/seed/wheels/test_periodic_update.py b/tests/unit/seed/wheels/test_periodic_update.py
+index 5788dbe47697aecc6f4ed8e68d1427cc0499d4da..3cabe8fef5eefcd75b6c5c68df0ff7847f969e36 100644
+--- a/tests/unit/seed/wheels/test_periodic_update.py
++++ b/tests/unit/seed/wheels/test_periodic_update.py
+@@ -59,7 +59,9 @@ def test_manual_upgrade(session_app_data, caplog, mocker, for_py_version):
+         app_data,  # noqa: ARG001
+         search_dirs,  # noqa: ARG001
+         periodic,  # noqa: ARG001
++        env,
+     ):
++        assert env is os.environ
+         if distribution == "pip":
+             return [new_version]
+         return []
+@@ -319,7 +321,7 @@ def test_trigger_update_no_debug(for_py_version, session_app_data, tmp_path, moc
+     )
+ 
+     assert args == ([sys.executable, "-c", cmd],)
+-    expected = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
++    expected = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "env": os.environ}
+     if sys.platform == "win32":
+         expected["creationflags"] = CREATE_NO_WINDOW
+     assert kwargs == expected
+@@ -366,7 +368,7 @@ def test_trigger_update_debug(for_py_version, session_app_data, tmp_path, mocker
+         )
+     )
+     assert args == ([sys.executable, "-c", cmd],)
+-    expected = {"stdout": None, "stderr": None}
++    expected = {"stdout": None, "stderr": None, "env": os.environ}
+     assert kwargs == expected
+     assert process.communicate.call_count == 1
+ 

@@ -1,0 +1,104 @@
+From 6981fae2d1135f15b15bed3cf368ad417cc7fdb3 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
+Date: Fri, 20 Nov 2026 13:54:11 -0800
+Subject: [PATCH] 🐛 fix(seed): isolate pip and finish cleanup (#3728)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+CVE: CVE-2026-102930
+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/b2b1867d801558dc73f71a4bdb17521895ca3537]
+
+Backport Changes:
+- Adapt the selected-wheel isolation to the 20.25.3 pip command and
+  environment handling. Pass the private wheel paths directly to pip,
+  suppress inherited pip configuration and disable user-site and
+  dependency installation.
+- Adapt the pip seeder test assertions to the direct wheel arguments
+  and isolated environment. Omit upstream reseed link traversal, child
+  cleanup, their tests, and the documentation and release notes.
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+---
+ src/virtualenv/seed/embed/pip_invoke.py  | 10 +++++++---
+ tests/unit/seed/embed/test_pip_invoke.py | 10 +++++-----
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/src/virtualenv/seed/embed/pip_invoke.py b/src/virtualenv/seed/embed/pip_invoke.py
+index 1891886f2544146a617aa311b499d6a943c78f9c..d1f5cea554acb91796187a6bc7580a4ef65d53e0 100644
+--- a/src/virtualenv/seed/embed/pip_invoke.py
++++ b/src/virtualenv/seed/embed/pip_invoke.py
+@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
+ from virtualenv.discovery.cached_py_info import LogCmd
+ from virtualenv.seed.embed.base_embed import BaseEmbed
+ from virtualenv.seed.embed.via_app_data.pip_install.base import shell_shebang
+-from virtualenv.seed.wheels import Version, get_wheel, pip_wheel_env_run
++from virtualenv.seed.wheels import get_wheel, pip_wheel_env_run
+ from virtualenv.util.path import write_file
+ 
+ 
+@@ -31,6 +31,8 @@ class PipInvoke(BaseEmbed):
+         for_py_version = creator.interpreter.version_release_str
+         with self.get_pip_install_cmd(creator.exe, for_py_version) as cmd:
+             env = pip_wheel_env_run(self.extra_search_dir, self.app_data, self.env)
++            env = {key: value for key, value in env.items() if not key.upper().startswith("PIP_")}
++            env["PIP_CONFIG_FILE"] = os.devnull
+             self._execute(cmd, env)
+         if os.name == "posix":
+             self._rewrite_launchers(creator)
+@@ -88,7 +90,10 @@ class PipInvoke(BaseEmbed):
+             "pip",
+             "-q",
+             "install",
++            "--isolated",
++            "--no-user",
+             "--no-index",
++            "--no-deps",
+             "--only-binary",
+             ":all:",
+             "--disable-pip-version-check",
+@@ -96,7 +101,6 @@ class PipInvoke(BaseEmbed):
+         ]
+         # Only wheel files selected by get_wheel may participate in the offline install.
+         with TemporaryDirectory(prefix="virtualenv-seed-") as folder:
+-            cmd.extend(["--find-links", folder])
+             for dist, version in self.distribution_to_versions().items():
+                 wheel = get_wheel(
+                     distribution=dist,
+@@ -113,7 +117,7 @@ class PipInvoke(BaseEmbed):
+                     raise RuntimeError(msg)
+                 staged_wheel = Path(folder) / wheel.name
+                 copyfile(wheel.path, staged_wheel)
+-                cmd.append(Version.as_pip_req(dist, wheel.version))
++                cmd.append(str(staged_wheel))
+             yield cmd
+ 
+ 
+diff --git a/tests/unit/seed/embed/test_pip_invoke.py b/tests/unit/seed/embed/test_pip_invoke.py
+index 8c1a16e1277151a3d7ea98b4a47a6fa36501a7f0..acfddcbc06f2c0d4d33929ad881e23a53fef76ea 100644
+--- a/tests/unit/seed/embed/test_pip_invoke.py
++++ b/tests/unit/seed/embed/test_pip_invoke.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import os
+ import sys
+ from pathlib import Path
+ from shutil import copy2
+@@ -38,12 +39,11 @@ def test_base_bootstrap_via_pip_invoke(tmp_path, coverage_env, mocker, current_f
+                 expected[old[distribution]] = BUNDLE_FOLDER
+             else:
+                 expected[new[distribution]] = extra_search_dir
++        wheels = [Path(value) for value in cmd if value.endswith(".whl")]
+         assert "--no-index" in cmd
+-        assert cmd.count("--find-links") == 1
+-        staging = Path(cmd[cmd.index("--find-links") + 1])
+-        wheels = list(staging.iterdir())
+-        pins = {f"{filename.split('-')[0]}=={filename.split('-')[1]}" for filename in expected}
+-        assert {value for value in cmd if "==" in value} == pins
++        assert "--no-deps" in cmd
++        assert "--find-links" not in cmd
++        assert env["PIP_CONFIG_FILE"] == os.devnull
+         assert {wheel.name for wheel in wheels} == set(expected)
+         for wheel in wheels:
+             assert wheel.read_bytes() == (expected[wheel.name] / wheel.name).read_bytes()
