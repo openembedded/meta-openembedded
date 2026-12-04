@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/ilanschnell/bitarray"
 LICENSE = "PSF-2.0"
 LIC_FILES_CHKSUM = "file://PKG-INFO;beginline=8;endline=8;md5=6abe80c028e4ee53045a33ae807c64fd"
 
-SRC_URI[sha256sum] = "1f8bdf27eea32ab5783e32d3df105bab429e8097adc95d6307635238cfb5d366"
+SRC_URI[sha256sum] = "b0383158d7cbbf5268b5a1eec299c86333e8b0bb0e71cc9be808a75702942f61"
 
 inherit python_setuptools_build_meta pypi
 
