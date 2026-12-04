@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=678ec81495ba50edf81e84e4f1aa69f3"
 
 # The PyPI package omits some files for testing like tests/__init__.py
 # so use the GitHub source instead.
-SRCREV = "b26d4a5541a002dd6c1a9643b8db452977843dd7"
+SRCREV = "ade5ce8928ebd4972835530a1a432947fbc5015f"
 SRC_URI = "\
     git://github.com/pika/pika;branch=main;protocol=https;tag=${PV} \
     file://run-ptest \
