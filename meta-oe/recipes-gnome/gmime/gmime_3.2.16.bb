@@ -11,7 +11,7 @@ inherit gnomebase gobject-introspection vala gtk-doc
 SRC_URI = "https://github.com/jstedfast/${BPN}/releases/download/${PV}/${BP}.tar.xz \
     file://iconv-detect.h \
 "
-SRC_URI[sha256sum] = "84cd2a481a27970ec39b5c95f72db026722904a2ccf3fdbd57b280cf2d02b5c4"
+SRC_URI[sha256sum] = "c633b79e4375f274ae4dfb19a7c7a1a8d687ebd502de39ee3521052068195342"
 
 UPSTREAM_CHECK_URI = "https://github.com/jstedfast/gmime/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
