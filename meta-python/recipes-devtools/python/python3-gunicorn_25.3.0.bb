@@ -11,6 +11,10 @@ CVE_PRODUCT = "gunicorn"
 
 SRC_URI += " \
 	file://run-ptest \
+	file://CVE-2026-134820_p1.patch \
+	file://CVE-2026-134820_p2.patch \
+	file://CVE-2026-134820_p3.patch \
+	file://CVE-2026-134820_p4.patch \
 "
 
 # python-misc for wsgiref
