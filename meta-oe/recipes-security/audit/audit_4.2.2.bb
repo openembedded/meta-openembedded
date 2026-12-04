@@ -12,7 +12,8 @@ SRC_URI = "git://github.com/linux-audit/${BPN}-userspace.git;branch=master;proto
            file://auditd \
           "
 
-SRCREV = "00659601cc23dc243bb0f451977636ff77fcf80f"
+SRCREV = "6926b5ae987e6d2c8873b3e0fe55496db3eea98c"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 inherit autotools python3targetconfig update-rc.d systemd bash-completion
 
