@@ -22,10 +22,10 @@ DEPENDS = " \
     libgtop \
     libgudev \
     libnma \
+    libpulse \
     libpwquality \
     libxml2 \
     polkit \
-    pulseaudio \
     samba \
     setxkbmap-native \
     tecla \
@@ -37,7 +37,7 @@ DEPENDS = " \
 
 inherit gtk-icon-cache pkgconfig gnomebase gsettings gettext gi-docgen upstream-version-is-even bash-completion features_check
 
-REQUIRED_DISTRO_FEATURES += "opengl polkit pulseaudio systemd"
+REQUIRED_DISTRO_FEATURES += "opengl polkit systemd"
 
 SRC_URI = "https://download.gnome.org/sources/gnome-control-center/${@oe.utils.trim_version('${PV}', 1)}/gnome-control-center-${PV}.tar.xz"
 SRC_URI[sha256sum] = "6dab67eab50ec842ae55c797b180b853b8a8d3f0292cf4325a081fbb5b75ffc1"
