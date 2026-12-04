@@ -8,7 +8,7 @@ DEPENDS:append:class-target = " ${BPN}-native"
 SRC_URI = "git://github.com/snowballstem/snowball.git;branch=main;protocol=https;tag=v${PV} \
            file://0001-Build-so-lib.patch \
            "
-SRCREV = "6389c79f91cd67ed2de3ebdcf84ec8c2d2d23c11"
+SRCREV = "dfa0d1823b8dfed6ae4f16cdd04b523f281d245b"
 
 LIBVER = "0.0.0"
 
