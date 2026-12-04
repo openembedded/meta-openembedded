@@ -14,6 +14,7 @@ DEPENDS = " \
     gnome-desktop \
     gsettings-desktop-schemas \
     gtk4 \
+    libpulse \
     libsoup-3.0 \
     libxml2 \
     mutter \
