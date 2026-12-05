@@ -11,7 +11,7 @@ require ${BPN}-licenses.inc
 
 RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
 SRC_URI = "git://github.com/pgsty/mc.git;protocol=https;branch=main;destsuffix=${GO_SRCURI_DESTSUFFIX};tag=${RELEASE_TAG}"
-SRCREV = "a37a9f054fba828a0bbbceb4e9ff247ccf09c28d"
+SRCREV = "81296ef3fe79c95bd906641429ed2fdb1278a020"
 require ${BPN}-go-mods.inc
 
 UPSTREAM_CHECK_GITTAGREGEX = "^RELEASE\.(?P<pver>\d{4}-\d{2}-\d{2})T"
