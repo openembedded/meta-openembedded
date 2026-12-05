@@ -11,7 +11,7 @@ require ${BPN}-licenses.inc
 
 RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
 SRC_URI = "git://github.com/pgsty/silo.git;protocol=https;branch=main;destsuffix=${GO_SRCURI_DESTSUFFIX};tag=${RELEASE_TAG}"
-SRCREV = "44e848fedf8cec3d8c0da4b1aa8422390a2b7a8b"
+SRCREV = "a8b3e68743afe89e216d5013ad3a5ede4612b540"
 require ${BPN}-go-mods.inc
 
 UPSTREAM_CHECK_GITTAGREGEX = "^RELEASE\.(?P<pver>\d{4}-\d{2}-\d{2})T"
