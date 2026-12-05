@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=e10d05d29ec6d8be8bfc503683f1bc9a"
 
 inherit pypi python_pdm ptest
 
-SRC_URI[sha256sum] = "a5bcffb52081ba39df0d5e9a884fc6f819d92e3a42389343ba77cbf809fe1f45"
+SRC_URI[sha256sum] = "a0e9a63d8120138cdaf63548a6cb4ea477d82bd8037a37ebf7f69448f5946653"
 
 SRC_URI += " \
         file://run-ptest \
