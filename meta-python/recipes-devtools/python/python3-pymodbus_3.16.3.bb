@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/riptideio/pymodbus/"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=12a490c6cffa2e76a6df8aa1fa29e183"
 
-SRC_URI[sha256sum] = "64057981fac117ed4b75ea8ef6035369f6ae803247700a5efdf75d76a2be8aef"
+SRC_URI[sha256sum] = "4f1c36b764304356e13a74732f85175c5f661aceaa25b7e7dd0faa340ac03a15"
 
 inherit pypi python_setuptools_build_meta
 
