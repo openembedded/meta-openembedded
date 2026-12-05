@@ -16,7 +16,7 @@ RDEPENDS:${PN} = "\
 
 inherit setuptools3 pypi
 
-SRC_URI[sha256sum] = "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+SRC_URI[sha256sum] = "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471"
 
 # Because the pyproject.toml is still in development and it contains invalid
 # requirements.
