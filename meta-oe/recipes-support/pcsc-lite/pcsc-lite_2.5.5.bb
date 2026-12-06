@@ -12,7 +12,10 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=9637dc508442c2f458df6444fca97e09"
 DEPENDS = "autoconf-archive-native flex-native"
 
 SRC_URI = "https://pcsclite.apdu.fr/files/${BP}.tar.xz"
-SRC_URI[sha256sum] = "23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078"
+SRC_URI[sha256sum] = "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
+
+UPSTREAM_CHECK_URI = "https://pcsclite.apdu.fr/files/"
+UPSTREAM_CHECK_REGEX = "pcsc-lite-(?P<pver>\d+(\.\d+)+)\.tar\.xz"
 
 inherit meson systemd pkgconfig perlnative useradd
 
