@@ -35,8 +35,16 @@ EOF
 	schedules=""
 	# REGRESS_OPTS is split on whitespace, so an option whose value
 	# contains spaces or quotes is not supported
+	prev=""
 	for o in $(echo "$vars" | sed -n 's/^REGRESS_OPTS=//p'); do
+		if [ -n "$prev" ]; then
+			o="$prev=$o"
+			prev=""
+		fi
 		case "$o" in
+		--temp-config|--temp-instance|--dbname|--inputdir|--expecteddir|--schedule)
+			prev="$o"
+			;;
 		--temp-config=*) conf=$(basename "${o#--temp-config=}") ;;
 		--temp-instance=*|--dbname=*) ;;
 		--inputdir=*) inputdir="${o#--inputdir=}"; opts="$opts $o" ;;
