@@ -36,7 +36,7 @@ SRC_URI = "${SOURCEFORGE_MIRROR}/openipmi/OpenIPMI-${PV}.tar.gz \
 
 S = "${UNPACKDIR}/OpenIPMI-${PV}"
 
-SRC_URI[sha256sum] = "614097444340519eeeacb1d5d052103b1e6dd353e1141d7da524e09068442f5a"
+SRC_URI[sha256sum] = "ad4565af2cf9e00601e405e867a15335c912e31d6ccbd3b6df041016456a9c8b"
 
 inherit autotools-brokensep pkgconfig perlnative update-rc.d systemd cpan-base python3targetconfig sourceforge-releases
 
