@@ -32,6 +32,7 @@ EOF
 	opts=""
 	inputdir=.
 	expecteddir=.
+	outputdir=.
 	schedules=""
 	# REGRESS_OPTS is split on whitespace, so an option whose value
 	# contains spaces or quotes is not supported
@@ -42,13 +43,14 @@ EOF
 			prev=""
 		fi
 		case "$o" in
-		--temp-config|--temp-instance|--dbname|--inputdir|--expecteddir|--schedule)
+		--temp-config|--temp-instance|--dbname|--inputdir|--expecteddir|--outputdir|--schedule)
 			prev="$o"
 			;;
 		--temp-config=*) conf=$(basename "${o#--temp-config=}") ;;
 		--temp-instance=*|--dbname=*) ;;
 		--inputdir=*) inputdir="${o#--inputdir=}"; opts="$opts $o" ;;
 		--expecteddir=*) expecteddir="${o#--expecteddir=}"; opts="$opts $o" ;;
+		--outputdir=*) outputdir="${o#--outputdir=}"; opts="$opts $o" ;;
 		--schedule=*)
 			schedules="$schedules ${o#--schedule=}"
 			opts="$opts --schedule=$(basename "${o#--schedule=}")"
@@ -79,8 +81,8 @@ EOF
 		printf '%b\n' "${PTEST_PGXS_CONF}" >> ${D}${PTEST_PATH}/tests/ptest.conf
 	fi
 
-	printf 'REGRESS="%s"\nREGRESS_OPTS="%s"\nPGBIN="%s"\nPG_REGRESS="%s"\n' \
-		"$regress" "$opts" "${bindir}" \
+	printf 'REGRESS="%s"\nREGRESS_OPTS="%s"\nOUTPUTDIR="%s"\nPGBIN="%s"\nPG_REGRESS="%s"\n' \
+		"$regress" "$opts" "$outputdir" "${bindir}" \
 		"${libdir}/postgresql/pgxs/src/test/regress/pg_regress" \
 		> ${D}${PTEST_PATH}/ptest-pgxs.vars
 
@@ -112,7 +114,7 @@ if [ "$RC" -ne 0 ]; then
         cat "$LOG"
         echo
     fi
-    [ -f "$WORK/regression.diffs" ] && cat "$WORK/regression.diffs"
+    [ -f "$WORK/$OUTPUTDIR/regression.diffs" ] && cat "$WORK/$OUTPUTDIR/regression.diffs"
 fi
 rm -rf "$WORK"
 [ "$RC" -eq 0 ]
