@@ -4,7 +4,7 @@ LICENSE = "MIT"
 SECTION = "devel/python"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2fb6fa1a6f1792d78de19ad1bb653c31"
 
-SRC_URI[sha256sum] = "20ce4044e39b0d12a53ad63a1056a8e1faa9813b50c33a4109949e4510093559"
+SRC_URI[sha256sum] = "8ae5f93bb0fc7c52afad1988f3730b3d8c56cde9dbc16effcd9b874310e3fdd3"
 
 inherit pypi python_setuptools_build_meta ptest-python-pytest
 
