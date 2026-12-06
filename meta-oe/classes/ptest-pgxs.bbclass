@@ -106,7 +106,8 @@ LOG="$WORK/pg_regress.log"
     tee "$LOG" |
     sed -n -e 's/^ok [0-9]* *[-+] *\([^ ]*\).*/PASS: \1/p' \
            -e 's/^not ok [0-9]* *[-+] *\([^ ]*\).*/FAIL: \1/p'
-RC=$(cat "$WORK/rc" 2>/dev/null || echo 2)
+RC=$(cat "$WORK/rc" 2>/dev/null)
+[ -n "$RC" ] || RC=2
 
 if [ "$RC" -ne 0 ]; then
     if [ "$RC" -ne 1 ] || ! grep -q '^\(not \)\{0,1\}ok [0-9]' "$LOG"; then
