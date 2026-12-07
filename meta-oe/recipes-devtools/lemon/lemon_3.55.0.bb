@@ -5,10 +5,10 @@ SECTION = "devel"
 
 LIC_FILES_CHKSUM = "file://tool/lemon.c;endline=8;md5=c7551a78fa3fdecd96d1ad6761d205ee"
 
-SRC_URI = "git://github.com/sqlite/sqlite;protocol=https;branch=branch-3.54"
+SRC_URI = "git://github.com/sqlite/sqlite;protocol=https;branch=master"
 UPSTREAM_CHECK_GITTAGREGEX = "^version-(?P<pver>\d+(\.\d+)+)$"
 
-SRCREV = "57520227c95396ce39ba6ecaac8d475b78dd3964"
+SRCREV = "65ceee7c97b1ec3db2c2e76a78f3c254abc1d473"
 
 
 do_compile() {
