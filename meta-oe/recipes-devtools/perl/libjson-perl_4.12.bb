@@ -11,7 +11,7 @@ DEPENDS += "perl"
 
 SRC_URI = "git://github.com/makamaka/JSON.git;protocol=https;branch=master"
 
-SRCREV = "2e2812bb38a143ef2e0a553104c0a58a693f8ca7"
+SRCREV = "9702cdf5b605e828bebddc0679646241917587a5"
 # PV follows the plain upstream tags (4.11); PE covers the move away from the
 # zero-padded CPAN form (4.05000), which sorted above newer releases
 PE = "1"
