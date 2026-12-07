@@ -12,7 +12,7 @@ SRC_URI = " \
     file://init \
     file://hostapd.service \
 "
-SRC_URI[sha256sum] = "994bfae6b4277401eb34a605c8183505408ee85eda4d9648366a4300aa04931c"
+SRC_URI[sha256sum] = "f5288647328d761c618929a5b3f012ab534bbaaff597975f4f53332126e31f44"
 
 UPSTREAM_CHECK_URI = "https://w1.fi/releases/"
 UPSTREAM_CHECK_REGEX = "hostapd-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
