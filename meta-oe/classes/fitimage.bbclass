@@ -42,6 +42,11 @@
 #
 # Valid options for the [type] varflag are: "kernel", "fdt", "fdto", "fdtapply", "ramdisk", "bootscript".
 #
+# If no "fdt", "fdto" or "fdtapply" image is given, a single configuration
+# node "${FITIMAGE_CONFIG_PREFIX}1" without a "fdt" property is generated.
+# This is useful e.g. for QEMU virt machines, where the devicetree is provided
+# by QEMU itself.
+#
 # To enable signing, set
 #
 #    FITIMAGE_SIGN = "1"
@@ -299,8 +304,10 @@ def fitimage_emit_section_config(d, fd, dtb, kernelcount, ramdiskcount, setupcou
     cmdline = d.getVar("FITIMAGE_CMDLINE")
     conf_default = None
     conf_prefix = d.getVar('FITIMAGE_CONFIG_PREFIX') or ""
+    # Configurations without FDT are named after their index
+    conf_node = f'{conf_prefix}{dtb or dtbcount}'
 
-    bb.note(f"Adding {conf_prefix}{dtb} section to ITS file")
+    bb.note(f"Adding {conf_node} section to ITS file")
 
     conf_desc="Linux kernel"
     if dtb:
@@ -314,15 +321,16 @@ def fitimage_emit_section_config(d, fd, dtb, kernelcount, ramdiskcount, setupcou
     if cmdline:
          conf_desc += ", command line"
     if dtbcount == 1:
-        conf_default = d.getVar('FITIMAGE_DEFAULT_CONFIG') or f'{conf_prefix}{dtb}'
+        conf_default = d.getVar('FITIMAGE_DEFAULT_CONFIG') or conf_node
 
     if conf_default:
         fd.write(f'\t\tdefault = "{conf_default}";\n')
-    fd.write(f'\t\t{conf_prefix}{dtb} {{\n')
+    fd.write(f'\t\t{conf_node} {{\n')
     fd.write(f'\t\t\tdescription = "{dtbcount} {conf_desc}";\n')
     if kernelcount:
         fd.write('\t\t\tkernel = "kernel-1";\n')
-    fd.write(f'\t\t\tfdt = "fdt-{dtb}";\n')
+    if dtb:
+        fd.write(f'\t\t\tfdt = "fdt-{dtb}";\n')
     if ramdiskcount:
         fd.write(f'\t\t\tramdisk = "ramdisk-{ramdiskcount}";\n')
     if bootscriptid:
@@ -506,11 +514,13 @@ python write_manifest() {
             dtb_path, dtb_file = os.path.split(dtb)
             fitimage_emit_section_config_fdto(d, fd, dtb_file, compatible)
             confcount += 1
+        if confcount == 0:
+            # No devicetree given, e.g. because it is provided by the
+            # firmware or emulator (QEMU virt), so emit a FDT-less config
+            bb.note("No 'fdt' or 'fdto' image given, adding configuration without FDT")
+            fitimage_emit_section_config(d, fd, None, kernelcount, ramdiskcount, setupcount, bootscriptid, None, dtbcount)
 
         fitimage_emit_section_end(d, fd)
-
-        if confcount == 0:
-            bb.fatal("Empty 'configurations' node generated! At least one 'fdt' or 'fdto' type is required.")
 
         fitimage_emit_fit_footer(d, fd)
 }
