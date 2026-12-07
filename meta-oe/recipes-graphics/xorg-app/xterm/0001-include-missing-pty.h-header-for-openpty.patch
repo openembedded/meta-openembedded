@@ -1,4 +1,4 @@
-From 929ab7669f51dd9339c81aa02ca62048234749de Mon Sep 17 00:00:00 2001
+From 745aa32bd15e550adc49d1d81672480990555703 Mon Sep 17 00:00:00 2001
 From: Khem Raj <raj.khem@gmail.com>
 Date: Thu, 16 May 2024 23:10:00 -0700
 Subject: [PATCH] include missing pty.h header for openpty()
