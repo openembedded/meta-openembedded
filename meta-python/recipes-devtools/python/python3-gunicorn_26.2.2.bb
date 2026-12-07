@@ -3,15 +3,14 @@ SUMMARY = "WSGI HTTP Server for UNIX"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=5dc9171ccd8fcbd7827c850148b3ca98"
 
-SRC_URI[sha256sum] = "62b864895d9ebff0b2f9867ba04fe811c93121596540830c9c916d0769668447"
+SRC_URI = "git://github.com/benoitc/gunicorn.git;branch=master;protocol=https;tag=${PV} \
+           file://run-ptest \
+"
+SRCREV = "8d98faa9a13d3399a7bea81b5169e5cd72225395"
 
-inherit pypi python_setuptools_build_meta ptest
+inherit python_setuptools_build_meta ptest
 
 CVE_PRODUCT = "gunicorn"
-
-SRC_URI += " \
-	file://run-ptest \
-"
 
 # python-misc for wsgiref
 RDEPENDS:${PN}-ptest += " \
