@@ -84,12 +84,12 @@ do_install_ptest() {
     sed -i \
     -e 's@^#! */usr/bin/env python$@#!/usr/bin/env python3@' \
     -e 's@^#! */usr/bin/python.*@#!/usr/bin/env python3@' {} +
-    cp -rf ${S}/tools/ ${D}${PTEST_PATH}/../../tools/
+    # The python tests look for the tools at ../../tools relative to tests/python
+    cp -rf ${S}/tools/ ${D}${PTEST_PATH}/tools/
 }
 
 FILES:${PN} += "${PYTHON_SITEPACKAGES_DIR}"
 FILES:${PN}-ptest += "${libdir}/libbcc.so"
-FILES:${PN}-ptest += "${libdir}/tools/"
 FILES:${PN}-ptest += "/opt/"
 FILES:${PN}-doc += "${datadir}/${PN}/man"
 
