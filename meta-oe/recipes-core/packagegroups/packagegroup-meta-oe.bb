@@ -873,6 +873,7 @@ RDEPENDS:packagegroup-meta-oe-support = "\
     ssiapi \
     stm32flash \
     ${@bb.utils.contains("DISTRO_FEATURES", "x11", "remmina synergy", "", d)} \
+    sysledctl \
     syslog-ng \
     tbb \
     thin-provisioning-tools \
