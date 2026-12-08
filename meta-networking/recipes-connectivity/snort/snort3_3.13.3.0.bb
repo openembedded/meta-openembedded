@@ -12,7 +12,7 @@ SRC_URI = "git://github.com/snort3/snort3.git;protocol=https;branch=master;tag=$
            file://0001-cmake-Pass-noline-flag-to-flex.patch \
 		  "
 
-SRCREV = "fe29cbe7403acc0dd428065a69d8f29cc311c18e"
+SRCREV = "8c5d93cfcd3acf10b6e2e5521cf77ade0d270b16"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+){3})$"
 
