@@ -14,7 +14,7 @@ SRC_URI = " \
 	file://transmission-daemon \
 "
 
-SRCREV = "a6d907d9ea2313143af714d7830feb6c1b60b84c"
+SRCREV = "004527f8d1e96dd853a041fa56a88f699201ed79"
 
 
 inherit cmake gettext update-rc.d pkgconfig systemd mime-xdg
