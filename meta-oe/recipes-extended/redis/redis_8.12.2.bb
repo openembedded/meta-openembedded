@@ -17,7 +17,7 @@ SRC_URI = "http://download.redis.io/releases/${BP}.tar.gz \
            file://0005-Define-_GNU_SOURCE-to-get-PTHREAD_MUTEX_INITIALIZER.patch \
            file://0006-src-Makefile-do-not-build-the-test-modules-from-all.patch \
           "
-SRC_URI[sha256sum] = "cc8664f360d88e96d1a8ab49c389becf212a8701d0333d3d39feea4f0f8ca8b6"
+SRC_URI[sha256sum] = "4e8d8d5d9922eff2357a1c091bf1dc88438c3cded5dd1a826b38d0a8dd667c00"
 
 UPSTREAM_CHECK_URI = "https://download.redis.io/releases/"
 UPSTREAM_CHECK_REGEX = "redis-(?P<pver>\d+\.\d+\.\d+)\.tar"
