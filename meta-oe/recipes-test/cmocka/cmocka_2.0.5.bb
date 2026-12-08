@@ -6,7 +6,7 @@ HOMEPAGE = "https://cmocka.org/"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-SRCREV = "46941311c323c9c4656ffe2b64d2985743d39103"
+SRCREV = "6ae09fbcf21a78a760f26ce2e215bf84ddd76f5b"
 SRC_URI = "git://gitlab.com/cmocka/cmocka.git;protocol=https;branch=stable-2.0;tag=cmocka-${PV} \
            file://run-ptest \
           "
