@@ -21,7 +21,7 @@ SRC_URI = "${KERNELORG_MIRROR}/linux/daemons/autofs/v5/autofs-${PV}.tar.gz \
            file://0009-hash.h-include-sys-reg.h-instead-of-bits-reg.h.patch \
            file://0010-misc-Use-autofs_strerror_r-with-non-glibc-C-librarie.patch \
            "
-SRC_URI[sha256sum] = "966bcacb571a7000a4d2afda0db5f7af84e4ef2444f04d7fc17898f1d2409c6b"
+SRC_URI[sha256sum] = "fc08e6230497b65e4d9019e5be2883a7b2c7c949c35bf13224e8d24574a252d5"
 
 UPSTREAM_CHECK_URI = "${KERNELORG_MIRROR}/linux/daemons/autofs/v5/"
 

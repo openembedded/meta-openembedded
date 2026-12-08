@@ -12,13 +12,11 @@ Signed-off-by: Changqing Li <changqing.li@windriver.com>
 ---
  configure.ac | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-
 diff --git a/configure.ac b/configure.ac
-index 770c885..2af3b60 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -12,7 +12,7 @@ define([AC_CACHE_SAVE], )dnl
- AC_INIT(.autofs-5.2.0)
+@@ -12,7 +12,7 @@
+ AC_INIT(.autofs-5.2.1)
  
  # for pkg-config macros
 -m4_include([/usr/share/aclocal/pkg.m4])
