@@ -27,6 +27,7 @@ SRC_URI = "gitsm://github.com/iovisor/bcc;branch=master;protocol=https;lfs=0;tag
            file://run-ptest \
            file://ptest_wrapper.sh \
            file://0002-tests-cc-bind-UDP-socket-before-sockmap-sockhash-upd.patch \
+           file://0003-cc-bpf_module_rw_engine-find-the-leaf-type-by-size.patch \
            "
 
 SRCREV = "306a2819f73d9525430693e6399d58caf6e12b3b"
