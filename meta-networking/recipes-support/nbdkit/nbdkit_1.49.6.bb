@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=26250adec854bc317493f6fb98efe049"
 SRC_URI = "git://gitlab.com/nbdkit/nbdkit.git;protocol=https;branch=master;tag=v${PV} \
            file://0002-plugins-Avoid-absolute-buildpaths-in-binaries.patch \
            "
-SRCREV = "4915a2cbaffdd74856be52574c22ae3cfd5985c9"
+SRCREV = "e06b80e0e5c24a186a3effc8fadadcbe8631eac4"
 
 
 DEPENDS = "curl xz e2fsprogs zlib"
