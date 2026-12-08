@@ -74,6 +74,10 @@ do_install_ptest() {
     install -d ${D}/opt
     install ${B}/tests/cc/test_libbcc_no_libbpf ${B}/tests/cc/libusdt_test_lib.so ${D}${PTEST_PATH}/tests/cc
     cp -rf ${S}/tests/python ${D}${PTEST_PATH}/tests/python
+    # run-ptest configures tests/python as a top-level CMake project, but upstream
+    # only uses it as a subdirectory so it has no cmake_minimum_required(), which
+    # CMake 4.x rejects.
+    sed -i '1i cmake_minimum_required(VERSION 3.5)' ${D}${PTEST_PATH}/tests/python/CMakeLists.txt
     install ${UNPACKDIR}/ptest_wrapper.sh ${D}${PTEST_PATH}/tests
     install ${S}/examples/networking/simulation.py ${D}${PTEST_PATH}/tests/python
     find ${S}/tools/ -type f -name "*.py" -exec \
