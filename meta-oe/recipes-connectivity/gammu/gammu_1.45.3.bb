@@ -11,7 +11,7 @@ SRC_URI = "https://github.com/gammu/gammu/releases/download/${PV}/Gammu-${PV}.ta
 
 S = "${UNPACKDIR}/Gammu-${PV}"
 
-SRC_URI[sha256sum] = "92478c1c6d8df193f3d5e36648fd05fc3eff26254034f025cad2a0ffba5aec23"
+SRC_URI[sha256sum] = "b5c3122ee0384e4a53d7e0a569a8010737ade3b0815fd6b19a34c514ca693e1b"
 
 UPSTREAM_CHECK_URI = "https://github.com/gammu/gammu/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
