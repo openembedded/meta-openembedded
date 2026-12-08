@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b9f683a957276148387db50971a7b3ef"
 
 DEPENDS += "python3-hatch-vcs-native"
 
-SRC_URI[sha256sum] = "72128b48b6a72af965babd63dccc5a110f0729e6404dcd8c5c75eaac31b80d84"
+SRC_URI[sha256sum] = "7244d717f2dcbc03b27ac13db1d23018f1b9c8228ce1d0b485b432b249c6d5ca"
 
 inherit pypi python_hatchling
 
