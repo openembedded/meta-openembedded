@@ -11,9 +11,8 @@ DEPENDS = "openssl zlib curl \
 
 inherit siteinfo python3native systemd useradd
 
-SRCREV = "1fd1fee93dc835b17751f55e5ddaf193d14496d9"
+SRCREV = "5204e0a2d4aeee64198d1d4bd3d3aa75a5da0ef8"
 SRC_URI = "git://github.com/mongodb/mongo.git;branch=v${PV};protocol=https;tag=r${PV} \
-           file://0001-moduleconfig.py-python-3.12-compatibility.patch \
            file://0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch \
            file://0001-distsrc-Use-shutil.which-instead-of-distutils.patch \
            file://disable_runtime_check.patch \
@@ -26,7 +25,6 @@ SRC_URI = "git://github.com/mongodb/mongo.git;branch=v${PV};protocol=https;tag=r
            file://0001-The-std-lib-unary-binary_function-base-classes-are-d.patch \
            file://0004-ssl-Fix-build-with-OpenSSL-4.patch \
            file://0001-SERVER-79426-fix-build-issues-under-clang-15.patch \
-           file://0001-SERVER-77007-MongoDB-fails-to-compile-with-Clang-15-.patch \
            file://0005-sbe-Add-default-constructors-to-RowEq-and-RowHasher.patch \
            file://0006-pcre-Fix-build-with-PCRE2-10.49.patch \
            file://0007-SConstruct-Honor-js-engine-none.patch \
