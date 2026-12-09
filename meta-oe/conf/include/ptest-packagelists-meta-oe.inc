@@ -83,6 +83,7 @@ PTESTS_SLOW_META_OE = "\
     jsoncpp \
     libusb-compat \
     mariadb \
+    pg-hint-plan \
     postgresql \
     re2 \
     rocksdb \
