@@ -88,6 +88,7 @@ PTESTS_SLOW_META_OE = "\
     mariadb \
     pg-hint-plan \
     postgresql \
+    postgresql-hll \
     re2 \
     rocksdb \
     tbb \
