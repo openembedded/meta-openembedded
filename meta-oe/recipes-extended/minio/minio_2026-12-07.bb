@@ -9,9 +9,10 @@ LICENSE = "AGPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=eb1e647870add0502f8f010b19de32af"
 require ${BPN}-licenses.inc
 
-RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
+RELEASE_TIME = "07-00-00"
+RELEASE_TAG = "RELEASE.${PV}T${RELEASE_TIME}Z"
 SRC_URI = "git://github.com/pgsty/silo.git;protocol=https;branch=main;destsuffix=${GO_SRCURI_DESTSUFFIX};tag=${RELEASE_TAG}"
-SRCREV = "a8b3e68743afe89e216d5013ad3a5ede4612b540"
+SRCREV = "ce33110a0f5b7a16a162846ade0e1b07117266c8"
 require ${BPN}-go-mods.inc
 
 UPSTREAM_CHECK_GITTAGREGEX = "^RELEASE\.(?P<pver>\d{4}-\d{2}-\d{2})T"
@@ -39,7 +40,7 @@ python go_extract_lic_modules() {
 }
 do_compile[prefuncs] += "go_extract_lic_modules"
 GOBUILDFLAGS:append = " -tags=kqueue"
-GO_EXTRA_LDFLAGS = "-X ${GO_IMPORT}/cmd.Version=${PV}T00:00:00Z \
+GO_EXTRA_LDFLAGS = "-X ${GO_IMPORT}/cmd.Version=${PV}T${@d.getVar('RELEASE_TIME').replace('-', ':')}Z \
                     -X ${GO_IMPORT}/cmd.ReleaseTag=${RELEASE_TAG} \
                     -X ${GO_IMPORT}/cmd.CommitID=${SRCREV} \
                     -X ${GO_IMPORT}/cmd.ShortCommitID=${@d.getVar('SRCREV')[:12]}"

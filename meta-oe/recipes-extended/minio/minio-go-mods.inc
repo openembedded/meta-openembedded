@@ -193,9 +193,9 @@ SRC_URI += "\
     gomod://github.com/oklog/ulid/v2;version=v2.1.2;sha256sum=0af1a4847c9dcf0084230afbe6d9265f433d9f45e2507ce155e3dbbd312aa7c3 \
     gomod://github.com/olekukonko/tablewriter;version=v0.0.5;sha256sum=ba678c0fddd0645293afc2ac50a5943730d755e31059f588f4b4a8c581b65dad \
     gomod://github.com/pandatix/go-abnf;version=v0.5.5;sha256sum=66f3e5a08438d897f3ffe1caec5b57888dc51736370473ddd896dfe809ccf192 \
-    gomod://github.com/pgsty/mc;version=v0.0.0-20261205115855-81296ef3fe79;sha256sum=87dd2c86c4636f6f90e1d73f43ae8b35a58006fcebebcf09cbebff4cc3d3d4b7 \
-    gomod://github.com/pgsty/silo-console;version=v0.0.0-20261205125258-4d0ca60d3c24;sha256sum=2093907272059d165ea6083c55ef22fd6f513c68ac564459d1769ca0c8ed9462 \
-    gomod://github.com/pgsty/silo-pkg/v3;version=v3.17.0;sha256sum=a5682de4197b2d3c69cd3a973d9ed03f44a2539895d4853a749178590df29d88 \
+    gomod://github.com/pgsty/mc;version=v0.0.0-20261206235548-3713ca1e713e;sha256sum=fcaf5f2da765b7ab0b5b11681f650635b50450a482361813611f9ec3f55f0553 \
+    gomod://github.com/pgsty/silo-console;version=v0.0.0-20261207000234-2e9e7c17f5ef;sha256sum=9e3472e2ea7315613147e70885b7e6d24954e522ebd574a13a56cff4bc824d35 \
+    gomod://github.com/pgsty/silo-pkg/v3;version=v3.17.3;sha256sum=fae74dc80c906eaa147f46da23c7bc02cb1b465b81034b40a2f564b04fbcee28 \
     gomod://github.com/philhofer/fwd;version=v1.2.1;sha256sum=9ec2258d5158e79d534c60e4460bb3201eaeaf64ad7f5cce9dc4bea17b877bb4 \
     gomod://github.com/pierrec/lz4/v4;version=v4.1.34;sha256sum=8a7eec842cba4a2d54e56b8158ad9bdf37de7b1cb38f9de8437fad4c20419fb6 \
     gomod://github.com/pkg/browser;version=v0.0.0-20240102092130-5ac0b6a4141c;sha256sum=8524ae36d809564d1f218978593b5c565cf3ee8dccd035d66b336ad0c56e60d1 \

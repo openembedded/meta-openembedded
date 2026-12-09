@@ -201,9 +201,9 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/oklog/ulid/v2@v2.1.2/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
     file://pkg/mod/github.com/olekukonko/tablewriter@v0.0.5/LICENSE.md;md5=0b3be5790ce7a5a6c959f60a5ce4c138;spdx=MIT \
     file://pkg/mod/github.com/pandatix/go-abnf@v0.5.5/LICENSE;md5=d3af9189e0a449a8402ddf72567f0748;spdx=MIT \
-    file://pkg/mod/github.com/pgsty/mc@v0.0.0-20261205115855-81296ef3fe79/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
-    file://pkg/mod/github.com/pgsty/silo-console@v0.0.0-20261205125258-4d0ca60d3c24/.license.tmpl;md5=827e9e66e41a17097098394f08613ed0;spdx=AGPL-3.0-or-later \
-    file://pkg/mod/github.com/pgsty/silo-pkg/v3@v3.17.0/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
+    file://pkg/mod/github.com/pgsty/mc@v0.0.0-20261206235548-3713ca1e713e/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
+    file://pkg/mod/github.com/pgsty/silo-console@v0.0.0-20261207000234-2e9e7c17f5ef/.license.tmpl;md5=827e9e66e41a17097098394f08613ed0;spdx=AGPL-3.0-or-later \
+    file://pkg/mod/github.com/pgsty/silo-pkg/v3@v3.17.3/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
     file://pkg/mod/github.com/philhofer/fwd@v1.2.1/LICENSE.md;md5=cfd452e4c91aa5191e3af8f3e4b67a9a;spdx=MIT \
     file://pkg/mod/github.com/pierrec/lz4/v4@v4.1.34/LICENSE;md5=09ece85f3c312a63b522bfc6ebd44943;spdx=BSD-3-Clause \
     file://pkg/mod/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c/LICENSE;md5=2c6b03e6a9b13bd75b50a8dbeed074da;spdx=BSD-2-Clause \
