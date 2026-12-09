@@ -5,9 +5,9 @@ SECTION = "console/tools"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://../LICENSE;md5=a05663ae6cca874123bf667a60dca8c9"
 
-SRC_URI = "git://github.com/sandstorm-io/capnproto.git;branch=release-${PV};protocol=https;tag=v${PV} \
+SRC_URI = "git://github.com/sandstorm-io/capnproto.git;nobranch=1;protocol=https;tag=v${PV} \
            file://0001-Export-binaries-only-for-native-build.patch"
-SRCREV = "373e61ec89e2359f1c362e9b2eadc552f4779306"
+SRCREV = "32e1cbc716342d1cf8b196e8cb0f3dcb00b9aeb3"
 
 S = "${UNPACKDIR}/${BP}/c++"
 
