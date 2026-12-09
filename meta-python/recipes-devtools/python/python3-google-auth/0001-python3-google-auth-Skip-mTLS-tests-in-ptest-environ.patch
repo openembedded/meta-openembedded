@@ -21,8 +21,6 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
  tests/transport/test_requests.py |    6 ++++++
  tests/transport/test_urllib3.py  |    2 ++
  2 files changed, 8 insertions(+)
-
-diff --git a/tests/transport/test_requests.py b/tests/transport/test_requests.py
 --- a/tests/transport/test_requests.py
 +++ b/tests/transport/test_requests.py
 @@ -504,6 +504,7 @@
@@ -41,15 +39,15 @@ diff --git a/tests/transport/test_requests.py b/tests/transport/test_requests.py
      def test_invalid_cert_or_key(self):
          with pytest.raises(exceptions.MutualTLSChannelError):
              google.auth.transport.requests._MutualTlsAdapter(
-@@ -750,6 +752,7 @@
-             "https://{}/".format(default_host)
-         )
+@@ -918,6 +920,7 @@
+         assert [p["iat"] for p in payloads] == sorted(p["iat"] for p in payloads)
+         assert len({p["iat"] for p in payloads}) == expected_attempts
  
 +    @pytest.mark.skip(reason="mTLS requires certificates not available in ptest")
      def test_configure_mtls_channel_with_callback(self):
          mock_callback = mock.Mock()
          mock_callback.return_value = (
-@@ -771,6 +774,7 @@
+@@ -939,6 +942,7 @@
              google.auth.transport.requests._MutualTlsAdapter,
          )
  
@@ -57,7 +55,7 @@ diff --git a/tests/transport/test_requests.py b/tests/transport/test_requests.py
      @mock.patch(
          "google.auth.transport._mtls_helper.get_client_cert_and_key", autospec=True
      )
-@@ -1671,6 +1675,7 @@
+@@ -1839,6 +1843,7 @@
  
  
  class TestMutualTlsOffloadAdapter(object):
@@ -65,7 +63,7 @@ diff --git a/tests/transport/test_requests.py b/tests/transport/test_requests.py
      @mock.patch.object(requests.adapters.HTTPAdapter, "init_poolmanager")
      @mock.patch.object(requests.adapters.HTTPAdapter, "proxy_manager_for")
      @mock.patch.object(
-@@ -1701,6 +1706,7 @@
+@@ -1869,6 +1874,7 @@
          adapter.proxy_manager_for()
          mock_proxy_manager_for.assert_called_with(ssl_context=adapter._ctx_proxymanager)
  
@@ -73,10 +71,9 @@ diff --git a/tests/transport/test_requests.py b/tests/transport/test_requests.py
      @mock.patch.object(requests.adapters.HTTPAdapter, "init_poolmanager")
      @mock.patch.object(requests.adapters.HTTPAdapter, "proxy_manager_for")
      @mock.patch.object(
-diff --git a/tests/transport/test_urllib3.py b/tests/transport/test_urllib3.py
 --- a/tests/transport/test_urllib3.py
 +++ b/tests/transport/test_urllib3.py
-@@ -94,12 +94,14 @@
+@@ -96,12 +96,14 @@
  
  
  class TestMakeMutualTlsHttp(object):
