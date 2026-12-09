@@ -59,6 +59,7 @@ PTESTS_FAST_META_OE = "\
     oprofile \
     pegtl \
     pg-cron \
+    pg-ivm \
     pv \
     sdbus-c++ \
     tomlplusplus \
