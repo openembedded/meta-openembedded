@@ -9,7 +9,7 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=577f3759f01bb22ff222a93e90a20c6d"
 
 SRC_URI = "git://github.com/baresip/re.git;protocol=https;branch=main;tag=v${PV}"
-SRCREV = "b827bcaf55a18be141ca7bcee1e22872a3a29656"
+SRCREV = "7e18b65d09696a1b0418888d82be2e44e2917af6"
 
 inherit cmake pkgconfig
 
