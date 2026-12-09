@@ -60,6 +60,7 @@ PTESTS_FAST_META_OE = "\
     pegtl \
     pg-cron \
     pg-ivm \
+    pg-wait-sampling \
     pv \
     sdbus-c++ \
     tomlplusplus \
