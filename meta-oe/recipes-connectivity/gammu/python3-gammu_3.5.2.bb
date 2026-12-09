@@ -11,7 +11,7 @@ PYPI_PACKAGE_SDIST = "python_gammu"
 inherit pypi python_setuptools_build_meta pkgconfig
 
 SRC_URI += ""
-SRC_URI[sha256sum] = "d6082d685983d898f9ab6b401b96a620857bf337bf07e38b80f6b8ab08fe459a"
+SRC_URI[sha256sum] = "43a3af154e9d06b5617e9ecdfa14cf5e1d399043822f8b385244b45c11851b13"
 
 DEPENDS += "gammu python3-packaging-native"
 
