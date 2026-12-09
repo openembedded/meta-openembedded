@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/valkey-io/valkey.git;branch=${@oe.utils.trim_version
            file://0001-src-Do-not-reset-FINAL_LIBS.patch \
            file://GNU_SOURCE-7.patch \
            "
-SRCREV = "d1a551720f5feb1a2ff5b9a7b5e22520ae77eeef"
+SRCREV = "c949477343c6fcdd984530d905f8b73f35951da8"
 
 RPROVIDES:${PN} = "virtual-redis"
 
