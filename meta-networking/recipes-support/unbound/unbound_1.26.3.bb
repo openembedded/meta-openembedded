@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/NLnetLabs/unbound.git;protocol=https;branch=master;t
            file://run-ptest \
            "
 
-SRCREV = "f0cd7067d950921427c91ade4ecf060e944f88eb"
+SRCREV = "23ce5c3b5d2e28160abe81a5cb9cc2741ca4f5f6"
 
 inherit autotools pkgconfig systemd update-rc.d ptest
 
