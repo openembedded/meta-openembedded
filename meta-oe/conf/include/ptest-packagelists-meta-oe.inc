@@ -88,6 +88,7 @@ PTESTS_SLOW_META_OE = "\
     libusb-compat \
     mariadb \
     pg-hint-plan \
+    pg-repack \
     postgresql \
     postgresql-hll \
     re2 \
