@@ -27,6 +27,7 @@ PTESTS_FAST_META_OE = "\
     hunspell \
     hypopg \
     imagemagick \
+    ip4r \
     jemalloc \
     jq \
     lcms \
