@@ -23,12 +23,9 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  configure.ac | 17 ++++-------------
  1 file changed, 4 insertions(+), 13 deletions(-)
-
-diff --git a/configure.ac b/configure.ac
-index a8509d7a..64fef76f 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -1105,7 +1105,7 @@ dnl By default, look for elfutils in the default system prefix.
+@@ -1123,7 +1123,7 @@
  if test x$ENABLE_MULTITHREADING != xno; then
     saved_CPPFLAGS="$CPPFLAGS"
     
@@ -37,7 +34,7 @@ index a8509d7a..64fef76f 100644
     AC_CHECK_HEADER([elfutils/version.h],
  		   [HAS_ELFUTILS_VERSION=yes],
  		   [AC_MSG_NOTICE([could not find elfutils/version.h])])
-@@ -1210,15 +1210,8 @@ AM_CONDITIONAL([CTF_READER],[test "x$ENABLE_CTF" = "xyes"])
+@@ -1265,15 +1265,8 @@
  AM_CONDITIONAL([BTF_READER],[test "x$ENABLE_BTF" = "xyes"])
  AM_CONDITIONAL([ENABLE_LIBABIGAIL_MULTITHREADING],[test "x$ENABLE_MULTITHREADING" = "xyes"])
  
@@ -53,9 +50,9 @@ index a8509d7a..64fef76f 100644
 +saved_CPPFLAGS="$CPPFLAGS"
 +CPPFLAGS="$ELF_CFLAGS $DW_CFLAGS $CPPFLAGS"
  
- dnl Check if several decls and constant are defined in dependant
- dnl libraries
-@@ -1796,9 +1789,7 @@ if test x$HAS_DW_FORM_strx1 = xyes -a \
+ dnl Define a macro signalling that thread/address sanitizer enabling
+ dnl
+@@ -1864,9 +1857,7 @@
  	     [Define to 1 if dwarf.h has the DW_FORM_strx enumerators])
  fi
  
