@@ -9,7 +9,7 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=5c9d769bd5f2f792b52518bcf6961f69"
 
 SRC_URI = "git://github.com/baresip/baresip.git;protocol=https;branch=main;tag=v${PV}"
-SRCREV = "8a4f18c1c1b5331daa026236dcdd108deff601e8"
+SRCREV = "96a5de241db5f6a57fab30e8b73f9f54bdf9be53"
 
 DEPENDS = "libre"
 
