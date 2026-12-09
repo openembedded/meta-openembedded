@@ -25,6 +25,7 @@ PTESTS_FAST_META_OE = "\
     gcab \
     googletest \
     hunspell \
+    hypopg \
     imagemagick \
     jemalloc \
     jq \
