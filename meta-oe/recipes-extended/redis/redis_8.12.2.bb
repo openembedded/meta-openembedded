@@ -6,7 +6,7 @@ LICENSE = "AGPL-3.0-only OR LicenseRef-RSAL-2 OR SSPL-1.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=9f1da87999fb281d8a9e3e3b2d0403b4"
 DEPENDS = "readline lua ncurses"
 
-SRC_URI = "http://download.redis.io/releases/${BP}.tar.gz \
+SRC_URI = "https://download.redis.io/releases/${BP}.tar.gz \
            file://redis.conf \
            file://init-redis-server \
            file://redis.service \

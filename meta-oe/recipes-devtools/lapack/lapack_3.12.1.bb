@@ -1,5 +1,5 @@
 SUMMARY = "Linear Algebra PACKage"
-URL = "http://www.netlib.org/lapack"
+URL = "https://www.netlib.org/lapack"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=d0e7a458f9fcbf0a3ba97cef3128b85d"
 

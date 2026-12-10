@@ -17,7 +17,7 @@ inherit meson pkgconfig upstream-version-is-even gobject-introspection features_
 
 EXTRA_OEMESON = "-Dvalidate=disabled"
 
-SRC_URI = "http://gstreamer.freedesktop.org/src/gst-editing-services/gst-editing-services-${PV}.tar.xz"
+SRC_URI = "https://gstreamer.freedesktop.org/src/gst-editing-services/gst-editing-services-${PV}.tar.xz"
 SRC_URI[sha256sum] = "23caf8439ba063091da226e7a1774915848105ff47ebdbe7773fffa21a094692"
 
 PACKAGES += "gst-validate-launcher libges"

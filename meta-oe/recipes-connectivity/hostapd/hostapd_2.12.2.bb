@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://hostapd/README;beginline=5;endline=47;md5=4d666937756
 DEPENDS = "libnl openssl"
 
 SRC_URI = " \
-    http://w1.fi/releases/hostapd-${PV}.tar.gz \
+    https://w1.fi/releases/hostapd-${PV}.tar.gz \
     file://defconfig \
     file://init \
     file://hostapd.service \

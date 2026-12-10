@@ -14,7 +14,7 @@ INHIBIT_DEFAULT_DEPS = "1"
 
 CMAP_RESOURCES_BASE = "https://github.com/adobe-type-tools/cmap-resources/raw/0561ebca035813ed04c3485bca636a0aa7abdc1d/cmapresources_identity-0/CMap"
 
-SRC_URI = "http://poppler.freedesktop.org/${BP}.tar.gz \
+SRC_URI = "https://poppler.freedesktop.org/${BP}.tar.gz \
            ${CMAP_RESOURCES_BASE}/Identity-H;name=idh \
            ${CMAP_RESOURCES_BASE}/Identity-V;name=idv"
 

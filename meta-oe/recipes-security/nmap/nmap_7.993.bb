@@ -5,7 +5,7 @@ LICENSE = "LicenseRef-NPSL"
 
 LIC_FILES_CHKSUM = "file://LICENSE;md5=895af8527fe4bcb72f271fd1841fd2f6"
 
-SRC_URI = "http://nmap.org/dist/${BP}.tar.bz2 \
+SRC_URI = "https://nmap.org/dist/${BP}.tar.bz2 \
            file://nmap-replace-shtool-mkdir-with-coreutils-mkdir-command.patch \
            file://0001-fix-racing-between-build-ncat-and-build-lua.patch \
            "

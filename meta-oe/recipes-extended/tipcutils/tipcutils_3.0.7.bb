@@ -2,7 +2,7 @@ SUMMARY = "Transparent Inter-Process Communication protocol"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=796417cb33987d462bc15155605a1861"
 
-SRC_URI = "git://git.code.sf.net/p/tipc/tipcutils;branch=master \
+SRC_URI = "git://git.code.sf.net/p/tipc/tipcutils;protocol=https;branch=master \
            file://tipcutils.conf \
            file://0001-include-sys-select.h-for-FD_-definitions.patch \
            file://0002-replace-non-standard-uint-with-unsigned-int.patch \

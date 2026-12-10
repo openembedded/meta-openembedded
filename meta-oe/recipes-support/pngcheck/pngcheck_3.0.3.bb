@@ -4,7 +4,7 @@ LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://gpl/COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 DEPENDS = "zlib libpng"
 
-SRC_URI = "http://www.libpng.org/pub/png/src/${BPN}-${PV}.tar.gz \
+SRC_URI = "https://www.libpng.org/pub/png/src/${BPN}-${PV}.tar.gz \
            file://10-pngsplit-format-strings.patch \
            file://0001-png-fix-IDAT-windowsize-Fix-format-string-errors-in-.patch \
            file://0001-make-Respect-variables-from-environement.patch \

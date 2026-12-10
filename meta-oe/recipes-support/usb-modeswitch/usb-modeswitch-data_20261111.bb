@@ -6,7 +6,7 @@ inherit allarch
 
 DEPENDS += "tcl-native"
 
-SRC_URI = "http://www.draisberghof.de/usb_modeswitch/${BP}.tar.bz2"
+SRC_URI = "https://www.draisberghof.de/usb_modeswitch/${BP}.tar.bz2"
 SRC_URI[sha256sum] = "221507574da7d11debdba94e40cf164b59fb8b19be1a3ecbec76e348b7a4fa73"
 
 do_install() {

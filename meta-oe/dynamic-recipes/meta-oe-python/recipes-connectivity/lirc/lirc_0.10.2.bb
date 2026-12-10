@@ -10,7 +10,7 @@ DEPENDS = "libxslt-native alsa-lib libftdi libusb1 libusb-compat jack portaudio-
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
-SRC_URI = "http://prdownloads.sourceforge.net/lirc/lirc-${PV}.tar.bz2 \
+SRC_URI = "https://prdownloads.sourceforge.net/lirc/lirc-${PV}.tar.bz2 \
            file://0001-Fix-build-on-32bit-arches-with-64bit-time_t.patch \
            file://fix_build_errors.patch \
            file://0001-mplay-Fix-build-with-musl.patch \
