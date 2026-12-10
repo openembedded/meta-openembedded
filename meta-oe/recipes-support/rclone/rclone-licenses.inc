@@ -19,7 +19,7 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/!azure/azure-sdk-for-go/sdk/storage/azfile@v1.7.1/LICENSE.txt;md5=261d8686a7cf1ce9570cdc99746659f8;spdx=MIT \
     file://pkg/mod/github.com/!azure/azure-sdk-for-go/sdk/storage/internal@v0.1.0/LICENSE.txt;md5=261d8686a7cf1ce9570cdc99746659f8;spdx=MIT \
     file://pkg/mod/github.com/!azure/go-ntlmssp@v0.1.1/LICENSE;md5=7f7cc56311d298677f304d0ffce374d8;spdx=MIT \
-    file://pkg/mod/github.com/!filen!cloud!dienste/filen-sdk-go@v0.0.39/LICENSE;md5=d8588c672c152b20b432865bd837f410;spdx=MIT \
+    file://pkg/mod/github.com/!filen!cloud!dienste/filen-sdk-go@v0.0.42/LICENSE;md5=d8588c672c152b20b432865bd837f410;spdx=MIT \
     file://pkg/mod/github.com/!files-com/files-sdk-go/v3@v3.3.194/LICENSE;md5=5b1e5439f3483c0b3e5af1d44889d0f7;spdx=MIT \
     file://pkg/mod/github.com/!i!b!m/go-sdk-core/v5@v5.25.1/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
     file://pkg/mod/github.com/!max-!sum/base32768@v0.0.0-20230304063302-18e6ce5945fd/LICENSE;md5=53a7faa559b046b1571765e974438d2c;spdx=MIT \
@@ -126,15 +126,15 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/hashicorp/go-uuid@v1.0.3/LICENSE;md5=1694f6ca1fdc81a15c1fd408542d47e6;spdx=MPL-2.0 \
     file://pkg/mod/github.com/hashicorp/golang-lru/v2@v2.0.7/LICENSE;md5=dc2f3ee49116a594755b22b853cc8b6b;spdx=MPL-2.0 \
     file://pkg/mod/github.com/hashicorp/golang-lru/v2@v2.0.7/simplelru/LICENSE_list;md5=36e7e1c318b6301bd0c13090ed16adb2;spdx=BSD-3-Clause \
-    file://pkg/mod/github.com/internxt/rclone-adapter@v0.1.0/LICENSE;md5=45a0b1e011b90edf3d8754f97c862926;spdx=MIT \
-    file://pkg/mod/github.com/internxt/rclone-adapter@v0.1.0/internal/bip39/LICENSE;md5=9380d72a13094f603bec718c10f56b4b;spdx=MIT \
+    file://pkg/mod/github.com/internxt/rclone-adapter@v0.2.0/LICENSE;md5=45a0b1e011b90edf3d8754f97c862926;spdx=MIT \
+    file://pkg/mod/github.com/internxt/rclone-adapter@v0.2.0/internal/bip39/LICENSE;md5=9380d72a13094f603bec718c10f56b4b;spdx=MIT \
     file://pkg/mod/github.com/jcmturner/aescts/v2@v2.0.0/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
     file://pkg/mod/github.com/jcmturner/dnsutils/v2@v2.0.0/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
     file://pkg/mod/github.com/jcmturner/gofork@v1.7.6/LICENSE;md5=5d4950ecb7b26d2c5e4e7b4e0dd74707;spdx=BSD-3-Clause \
     file://pkg/mod/github.com/jcmturner/goidentity/v6@v6.0.1/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
     file://pkg/mod/github.com/jcmturner/gokrb5/v8@v8.4.4/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
     file://pkg/mod/github.com/jcmturner/rpc/v2@v2.0.3/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
-    file://pkg/mod/github.com/jlaffaye/ftp@v0.2.4/LICENSE;md5=cfa6042baa2778b246a276734c00aa4d;spdx=ISC \
+    file://pkg/mod/github.com/jlaffaye/ftp@v0.2.5-0.20261123020948-2ec04ba41be0/LICENSE;md5=cfa6042baa2778b246a276734c00aa4d;spdx=ISC \
     file://pkg/mod/github.com/jtolio/noiseconn@v0.0.0-20231127013910-f6d9ecbf1de7/LICENSE;md5=2e448287a2cf31846927205ee5737298;spdx=MIT \
     file://pkg/mod/github.com/jzelinskie/whirlpool@v0.0.0-20201016144138-0675e54bb004/LICENSE;md5=56ba9a7139fb128d57668c048a3231dd;spdx=BSD-3-Clause \
     file://pkg/mod/github.com/klauspost/compress@v1.20.3/LICENSE;md5=d0fd9ebda39468b51ff4539c9fbb13a8;spdx=BSD-3-Clause \
@@ -173,7 +173,7 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/pierrec/lz4/v4@v4.1.28/LICENSE;md5=09ece85f3c312a63b522bfc6ebd44943;spdx=BSD-3-Clause \
     file://pkg/mod/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c/LICENSE;md5=2c6b03e6a9b13bd75b50a8dbeed074da;spdx=BSD-2-Clause \
     file://pkg/mod/github.com/pkg/errors@v0.9.1/LICENSE;md5=6fe682a02df52c6653f33bd0f7126b5a;spdx=BSD-2-Clause \
-    file://pkg/mod/github.com/pkg/sftp@v1.13.11/LICENSE;md5=452fc5cc5a9127a0e828d73423d45035;spdx=BSD-2-Clause \
+    file://pkg/mod/github.com/pkg/sftp@v1.13.13/LICENSE;md5=452fc5cc5a9127a0e828d73423d45035;spdx=BSD-2-Clause \
     file://pkg/mod/github.com/pkg/xattr@v0.4.12/LICENSE;md5=4efd8bdbab9cff00dcd75f2c3ee4e190;spdx=BSD-2-Clause \
     file://pkg/mod/github.com/pquerna/otp@v1.5.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
     file://pkg/mod/github.com/prometheus/client_golang@v1.25.0/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
@@ -209,8 +209,8 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/t3rm1n4l/go-mega@v0.0.0-20260717075258-c6acd6a5bd04/LICENSE;md5=297dcd2957399448294b4cfa17d4031f;spdx=MIT \
     file://pkg/mod/github.com/ulikunitz/xz@v0.5.15/LICENSE;md5=3c82255323cf3d48815acdbf9068b715;spdx=BSD-3-Clause \
     file://pkg/mod/github.com/unknwon/goconfig@v1.0.0/LICENSE;md5=554f1a8b845d7b28c73f36b711b506be;spdx=Apache-2.0 \
-    file://pkg/mod/github.com/willscott/go-nfs-client@v0.0.0-20251022144359-801f10d98886/LICENSE_BSD-2.txt;md5=862147293f339bce315b57b5953a1620;spdx=BSD-2-Clause \
-    file://pkg/mod/github.com/willscott/go-nfs@v0.0.4/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+    file://pkg/mod/github.com/willscott/go-nfs-client@v0.0.0-20261119163802-435f28074572/LICENSE_BSD-2.txt;md5=862147293f339bce315b57b5953a1620;spdx=BSD-2-Clause \
+    file://pkg/mod/github.com/willscott/go-nfs@v0.1.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
     file://pkg/mod/github.com/wk8/go-ordered-map/v2@v2.1.8/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
     file://pkg/mod/github.com/xanzy/ssh-agent@v0.3.3/LICENSE;md5=fa818a259cbed7ce8bc2a22d35a464fc;spdx=Apache-2.0 \
     file://pkg/mod/github.com/youmark/pkcs8@v0.0.0-20240726163527-a2c0da244d78/LICENSE;md5=7e949f736d1222f15e83233702459f41;spdx=MIT \
@@ -221,9 +221,10 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/go.etcd.io/bbolt@v1.5.0/LICENSE;md5=13b2a308eefa10d841e3bf2467dbe07a;spdx=MIT \
     file://pkg/mod/go.opentelemetry.io/auto/sdk@v1.2.1/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
     file://pkg/mod/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.70.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
-    file://pkg/mod/go.opentelemetry.io/otel/metric@v1.45.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
-    file://pkg/mod/go.opentelemetry.io/otel/trace@v1.45.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
-    file://pkg/mod/go.opentelemetry.io/otel@v1.45.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
+    file://pkg/mod/go.opentelemetry.io/otel/log@v1.47.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
+    file://pkg/mod/go.opentelemetry.io/otel/metric@v1.47.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
+    file://pkg/mod/go.opentelemetry.io/otel/trace@v1.47.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
+    file://pkg/mod/go.opentelemetry.io/otel@v1.47.0/LICENSE;md5=24dad3abbe7a8f390afc8ab967bfefa7;spdx=Apache-2.0 \
     file://pkg/mod/go.yaml.in/yaml/v2@v2.4.4/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e;spdx=Apache-2.0 \
     file://pkg/mod/go.yaml.in/yaml/v3@v3.0.5/LICENSE;md5=3c91c17266710e16afdbb2b6d15c761c;spdx=Apache-2.0 \
     file://pkg/mod/go4.org@v0.0.0-20260112195520-a5071408f32f/LICENSE;md5=fa818a259cbed7ce8bc2a22d35a464fc;spdx=Apache-2.0 \
