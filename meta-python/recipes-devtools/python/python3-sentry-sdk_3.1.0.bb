@@ -16,6 +16,6 @@ RDEPENDS:${PN} += " \
     python3-certifi \
 "
 
-SRC_URI[sha256sum] = "373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da"
+SRC_URI[sha256sum] = "f1c58b825e0399a75b79b624011ad68df74569c4da6b7095d938d5b04639668b"
 
 inherit pypi setuptools3
