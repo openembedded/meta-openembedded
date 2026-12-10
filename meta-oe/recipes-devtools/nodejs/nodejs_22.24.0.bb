@@ -39,7 +39,7 @@ SRC_URI:append:class-target = " \
 SRC_URI:append:toolchain-clang:powerpc64le = " \
            file://0001-ppc64-Do-not-use-mminimal-toc-with-clang.patch \
            "
-SRC_URI[sha256sum] = "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a"
+SRC_URI[sha256sum] = "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102"
 
 S = "${UNPACKDIR}/node-v${PV}"
 
