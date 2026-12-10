@@ -6,7 +6,7 @@ SRCREV = "51346b3cce8c5a8b60b1ad890fa8773b558d0369"
 SRCREV_unionmount = "f48a57d2a7db5f86ff3dbc4444c3c3041e182d7d"
 SRCREV_FORMAT = "default_unionmount"
 
-SRC_URI = "git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git;branch=for-next;tag=v${PV} \
+SRC_URI = "git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git;protocol=https;branch=for-next;tag=v${PV} \
            git://github.com/amir73il/unionmount-testsuite.git;branch=master;protocol=https;name=unionmount;destsuffix=unionmount-testsuite \
            file://0001-add-missing-FTW_-macros-when-not-available-in-libc.patch \
            file://0001-include-libgen.h-for-basename-API-prototype.patch \
