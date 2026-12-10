@@ -11,7 +11,7 @@ REQUIRED_DISTRO_FEATURES = "x11"
 RDEPENDS:${PN} += "iso-codes xkbcomp"
 
 SRC_URI = " \
-    http://pkgs.fedoraproject.org/repo/pkgs/${BPN}/${BPN}-${PV}.tar.bz2/13af74dcb6011ecedf1e3ed122bd31fa/${BPN}-${PV}.tar.bz2 \
+    https://pkgs.fedoraproject.org/repo/pkgs/${BPN}/${BPN}-${PV}.tar.bz2/13af74dcb6011ecedf1e3ed122bd31fa/${BPN}-${PV}.tar.bz2 \
     file://fix-do_installe-failure.patch \
     file://0001-xklavier_config_xkb.c-Fix-keyboard-layout-settings-f.patch \
     file://0001-Drop-nonexistent-symbol-from-the-export-list.patch \
