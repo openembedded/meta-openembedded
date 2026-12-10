@@ -11,7 +11,7 @@ SRC_URI = "${SOURCEFORGE_MIRROR}/project/ser2net/ser2net/ser2net-${PV}.tar.gz \
     file://ser2net.service \
 "
 
-SRC_URI[sha256sum] = "b6b6128be60a789900d6918c32dcad422a3f111b15cd6d268873991e4e3d131a"
+SRC_URI[sha256sum] = "0d941b70b1f52e51f0bf32c346acb211feb4bdbee9bf55001371779a16266539"
 
 UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/ser2net/files/ser2net/"
 UPSTREAM_CHECK_REGEX = "ser2net-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
