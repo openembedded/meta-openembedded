@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=3000208d539ec061b899bce1d9ce9404"
 
 inherit pypi python_hatchling ptest-python-pytest
 
-SRC_URI[sha256sum] = "4dd6a68bb1cd7a553d9b1f556818708b973c4a8855244e0af79e2586bba5794e"
+SRC_URI[sha256sum] = "410996f1f09e80c02e5e8105d0753d5d65e787b4fd6b827f6950dcd05ea94908"
 
 RDEPENDS:${PN} += "\
 	python3-sortedcontainers \
