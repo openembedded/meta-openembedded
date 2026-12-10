@@ -17,7 +17,7 @@ SRC_URI = "https://www.pgpool.net/source/pgpool-II-${PV}.tar.gz \
 	   file://pgpool.sysconfig \
 	   file://pgpool.service \
            "
-SRC_URI[sha256sum] = "4bf9df3e13feb8e64bee486b4ea54c9076296c2d9406165b0b68d32086fce250"
+SRC_URI[sha256sum] = "72de1c034332c70de29a10c43100031798864c418f5a33160919cb65e2695d9e"
 
 S = "${UNPACKDIR}/pgpool-II-${PV}"
 
