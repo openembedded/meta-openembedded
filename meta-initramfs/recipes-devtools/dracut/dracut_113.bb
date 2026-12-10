@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 PE = "1"
 
 SRCREV = "091b134733d685677745dd36b4acbe1a52a2c50c"
-SRC_URI = "git://github.com/dracut-ng/dracut-ng.git;protocol=http;branch=main;tag=${PV}"
+SRC_URI = "git://github.com/dracut-ng/dracut-ng.git;protocol=https;branch=main;tag=${PV}"
 
 DEPENDS += "kmod"
 DEPENDS:append:libc-musl = " fts"
