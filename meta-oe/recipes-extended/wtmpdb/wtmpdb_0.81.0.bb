@@ -5,7 +5,7 @@ LICENSE = "BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=020090a00b69dd2af9ab82eb0003ea2c"
 SECTION = "libs"
 
-SRCREV = "33fe03bad30243f588f588416e81acea9ca669db"
+SRCREV = "2f89826a697814cb3349755e2d1adcd6cfe1d223"
 
 SRC_URI = "git://github.com/thkukuk/wtmpdb.git;branch=main;protocol=https;tag=v${PV} \
            file://0001-pam_wtmpdb-Drop-pam_sm_chauthtok-from-the-version-sc.patch \
