@@ -4,7 +4,7 @@ LICENSE = "LicenseRef-DMTF"
 
 RCONFLICTS:${PN} = "cim-schema-exper"
 
-SRC_URI = "http://dmtf.org/sites/default/files/cim/cim_schema_v${@d.getVar('PV').replace('.', '')}/cim_schema_${PV}Final-MOFs.zip;subdir=${BP} \
+SRC_URI = "https://dmtf.org/sites/default/files/cim/cim_schema_v${@d.getVar('PV').replace('.', '')}/cim_schema_${PV}Final-MOFs.zip;subdir=${BP} \
     file://LICENSE \
 "
 SRC_URI[sha256sum] = "d9404fb8204e718da4b7e6a9216127b0f213b6caaed6d617e8f1cf3134c098ec"

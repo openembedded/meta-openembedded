@@ -4,7 +4,7 @@ SECTION = "doc"
 
 LICENSE = "LicenseRef-DMTF"
 
-SRC_URI = "http://dmtf.org/sites/default/files/cim/cim_schema_v${@d.getVar('PV').replace('.', '')}/cim_schema_${PV}Final-Doc.zip;subdir=${BP} \
+SRC_URI = "https://dmtf.org/sites/default/files/cim/cim_schema_v${@d.getVar('PV').replace('.', '')}/cim_schema_${PV}Final-Doc.zip;subdir=${BP} \
            file://LICENSE \
           "
 SRC_URI[sha256sum] = "1ed1ffee8e131dc06914b302c7d6753abc3205bb4d2047d428f1a1a2aeee7347"

@@ -6,7 +6,7 @@ SECTION = "net"
 LICENSE = "BSD-4-Clause-Shortened"
 LIC_FILES_CHKSUM = "file://tcpslice.c;endline=8;md5=581f80110b7551334693070de9a1f9a8"
 
-SRC_URI = "http://www.tcpdump.org/release/${BP}.tar.gz \
+SRC_URI = "https://www.tcpdump.org/release/${BP}.tar.gz \
            "
 SRC_URI[sha256sum] = "3d8c9964ecd3cf98310584f67de5530eb449e7a6bf4613599170ee102bbdd29f"
 
