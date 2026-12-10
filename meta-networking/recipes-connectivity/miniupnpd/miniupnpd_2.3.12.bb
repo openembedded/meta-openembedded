@@ -11,11 +11,11 @@ inherit gettext pkgconfig systemd
 
 DEPENDS += "iptables net-tools util-linux libmnl libnetfilter-conntrack openssl"
 
-SRC_URI = "http://miniupnp.tuxfamily.org/files/download.php?file=${BP}.tar.gz;downloadfilename=${BP}.tar.gz \
+SRC_URI = "https://miniupnp.tuxfamily.org/files/download.php?file=${BP}.tar.gz;downloadfilename=${BP}.tar.gz \
            file://miniupnpd.service \
-           file://CVE-2026-107159.patch \
+           file://0001-natpmp-Fall-back-to-random-where-arc4random_uniform-.patch \
            "
-SRC_URI[sha256sum] = "91994b127da735b2c97f19992e34420648c0e8c4ace8a4bcb0596e7685c48678"
+SRC_URI[sha256sum] = "7fefe64e8a2135230b8ec85a6dae89852de9f97265014c284bb41edadab4d895"
 
 UPSTREAM_CHECK_URI = "https://miniupnp.tuxfamily.org/files/"
 UPSTREAM_CHECK_REGEX = "${BPN}-(?P<pver>\d+(\.\d+)+)\.tar"

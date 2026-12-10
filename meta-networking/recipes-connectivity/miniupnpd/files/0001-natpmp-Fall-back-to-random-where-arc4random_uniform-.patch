@@ -1,0 +1,40 @@
+From d1686fcd3c5181ecfe38290311075ad719d3b5fa Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:18:13 -0800
+Subject: [PATCH] natpmp: Fall back to random() where arc4random_uniform() is
+ missing
+
+Commit 349e0953 ("natpmp: use a high-numbered external port if the
+suggested one is zero") calls arc4random_uniform(), which musl does
+not provide, so miniupnpd 2.3.12 fails to build there:
+
+  natpmp.c:358:22: error: call to undeclared function 'arc4random_uniform'
+
+Use random(), which miniupnpd already seeds with srandom() at startup,
+on Linux C libraries other than glibc.
+
+Fixes #999
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ natpmp.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/natpmp.c b/natpmp.c
+index 358296b..1cc2ab6 100644
+--- a/natpmp.c
++++ b/natpmp.c
+@@ -355,7 +355,12 @@ void ProcessIncomingNATPMPPacket(int s, unsigned char *msg_buff, int len,
+ 					 * then it should set the Suggested External Port to zero,
+ 					 * which indicates to the gateway that it should allocate
+ 					 * a high-numbered port of its choosing. */
++#if defined(__linux__) && !defined(__GLIBC__)
++					/* musl and other non-glibc Linux libcs lack arc4random_uniform() */
++					eport = 49152 + (unsigned short)(random() % 16384);
++#else
+ 					eport = 49152 + arc4random_uniform(16384);
++#endif
+ 				}
+ 				while(resp[3] == 0) {
+ 					if(eport_first == 0) { /* first time in loop */
