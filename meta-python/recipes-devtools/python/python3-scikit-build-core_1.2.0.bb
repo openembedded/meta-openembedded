@@ -11,6 +11,6 @@ SRC_URI += " \
 	file://0001-Find-cmake-from-PATH-instead-of-CMAKE_BIN_DIR.patch \
 	file://0001-src-scikit_build_core-Don-t-use-module.patch \
 "
-SRC_URI[sha256sum] = "7893709119c5ab1be75cd10442383132c9433b9f104dacef5185949efbea7974"
+SRC_URI[sha256sum] = "03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826"
 
 BBCLASSEXTEND = "native nativesdk"
