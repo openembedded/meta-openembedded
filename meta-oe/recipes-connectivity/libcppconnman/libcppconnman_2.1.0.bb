@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=a87a7059d580c45495c1218f53e3610d"
 SECTION = "libs"
 
 SRC_URI = "git://github.com/amarula/libcppconnman.git;protocol=https;branch=main;tag=v${PV}"
-SRCREV = "7452cf8859a4eee59da1fd8f8b1aa6177073c009"
+SRCREV = "2abe9b758c7ec5ff9396259dfa5520aef0656e6f"
 
 inherit cmake pkgconfig
 
