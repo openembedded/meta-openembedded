@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/monkey/monkey;branch=master;protocol=https;tag=v${PV
            file://monkey.init \
            "
 
-SRCREV = "e257e6383585ac281ab7de2797fbc5eca64f804f"
+SRCREV = "82da3d5fc16f6239f982c8850531e5891913c07d"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
