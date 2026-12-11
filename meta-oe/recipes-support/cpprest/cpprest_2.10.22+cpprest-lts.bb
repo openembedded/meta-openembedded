@@ -10,6 +10,6 @@ EXTRA_OECMAKE = "-DCPPREST_EXPORT_DIR=cmake/cpprestsdk -DCPPREST_EXCLUDE_BROTLI=
 SRC_URI = "git://github.com/cpprest-lts/cpprestsdk.git;protocol=https;branch=cpprest-lts"
 
 # tag 2.10.21+cpprest-lts
-SRCREV = "53a4b06ac33b67703ca62305dcb36083f93bbd1c"
+SRCREV = "07aef07978b59f2e74a139b3707dddb6b047c820"
 
 inherit cmake pkgconfig
