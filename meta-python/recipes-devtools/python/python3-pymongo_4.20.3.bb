@@ -8,7 +8,7 @@ HOMEPAGE = "https://github.com/mongodb/mongo-python-driver"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
-SRC_URI[sha256sum] = "b6407c115176d9aef64594630b8f79ea10d8a272dc2df586b158534d7e152e16"
+SRC_URI[sha256sum] = "2dc2e0ac5a1ee464889d22673c63942dcd5bc41ce231c7d5e29208efcc9ea450"
 
 CVE_PRODUCT = "mongodb:python_driver mongodb:pymongo"
 
