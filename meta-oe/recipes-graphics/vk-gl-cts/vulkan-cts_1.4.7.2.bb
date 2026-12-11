@@ -2,7 +2,7 @@ DESCRIPTION = "Vulkan CTS"
 
 require khronos-cts.inc
 
-SRCREV_vk-gl-cts = "0d18b347943e5e843529a05c95220e27fe30c538"
+SRCREV_vk-gl-cts = "bd3cef040530c66b56a7ad0dbb4d853e44588d5b"
 
 require vulkan-cts-sources.inc
 
