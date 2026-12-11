@@ -8,6 +8,6 @@ LICENSE = "PostgreSQL"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=fd5e330374c6705d84fcf650c9daaa1b"
 
 SRC_URI = "git://github.com/HypoPG/hypopg.git;protocol=https;branch=REL1_STABLE;tag=${PV}"
-SRCREV = "9ab5c4fd3701b14ca3c996da360bba9fa5e9b970"
+SRCREV = "32e0f751ef2bda3fa94ad1385604bf50b968d6f0"
 
 inherit ptest-pgxs
