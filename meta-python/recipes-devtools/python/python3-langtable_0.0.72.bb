@@ -6,7 +6,7 @@ SECTION = "devel/python"
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
 
-SRC_URI[sha256sum] = "f9d39c06d5182ea14eb4576bf1da8875af1d44efb166e55d6865b3b59b8ac617"
+SRC_URI[sha256sum] = "c6ab718ed8d0d04cc49c0c87e56d07ce95ff08080c38f502a9fe278701287761"
 
 inherit pypi setuptools3 python3native
 
