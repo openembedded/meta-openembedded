@@ -4,7 +4,7 @@ HOMEPAGE = "https://fastapi.tiangolo.com/"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
 
-SRC_URI[sha256sum] = "187beb3fa5a749e0644fe90fd4b4cd9f0569e67dc04901b04da9a941a19c2db7"
+SRC_URI[sha256sum] = "824ab1a0aaed21e2bfea98c9e4b77e673d5d75a26e7e2d61c599319b822cd432"
 
 SRC_URI += "file://run-ptest"
 
@@ -33,6 +33,7 @@ RDEPENDS:${PN}-ptest += "\
                         git \
                         python3-coverage \
                         python3-httpx \
+                        python3-httpx2 \
                         python3-opentelemetry-sdk \
                         python3-orjson \
                         python3-dirty-equals \
