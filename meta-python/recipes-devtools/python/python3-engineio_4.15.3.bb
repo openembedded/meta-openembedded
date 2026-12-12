@@ -20,4 +20,4 @@ RDEPENDS:${PN} += " \
 	python3-threading \
 "
 
-SRC_URI[sha256sum] = "e0e3e5229cc0caa586a97099c30ee9a547458b4ebae4635f72a6e171c82ab491"
+SRC_URI[sha256sum] = "c68ffc88051cefa525ba86a075397c58d49c3a447fc776ff4cd46ab54669b4e1"
