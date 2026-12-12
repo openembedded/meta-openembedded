@@ -7,6 +7,7 @@ inherit meson pkgconfig
 
 DEPENDS += "libmpdclient"
 
-SRC_URI = "git://github.com/MusicPlayerDaemon/mpc;branch=master;protocol=https"
-SRCREV = "31c900b79b3a1cd7f2944e92f24223d12589fdaa"
+SRC_URI = "git://github.com/MusicPlayerDaemon/mpc;branch=master;protocol=https;tag=v${PV}"
+SRCREV = "dfe8a40095e576eae6bfc2bc81d4680ffb88fc6a"
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
