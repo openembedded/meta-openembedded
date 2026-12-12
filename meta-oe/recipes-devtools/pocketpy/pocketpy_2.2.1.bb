@@ -13,10 +13,9 @@ BUGTRACKER = "https://github.com/pocketpy/pocketpy/issues"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=224889df377610675315e194ac59276c"
 
-SRC_URI = "git://github.com/pocketpy/pocketpy.git;protocol=https;branch=main;tag=v${PV} \
-           file://0001-time-include-threads.h-for-c11_thrd__yield.patch \
-           "
-SRCREV = "6cbece9ebc98c19fa2c189dc6963b421c22c40ae"
+SRC_URI = "git://github.com/pocketpy/pocketpy.git;protocol=https;branch=main;tag=v${PV}"
+SRCREV = "1f8d1cc1e31dd06d77884bfe4dba29e183a8fdf9"
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 
 inherit cmake
