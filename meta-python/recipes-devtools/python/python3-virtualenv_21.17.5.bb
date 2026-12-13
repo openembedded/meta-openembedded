@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/pypa/virtualenv"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=36ef9437b761b314fa717c786c5ca460"
 
-SRC_URI[sha256sum] = "85c4373f108e9bca4e7e4f4e02de9fc1cf03aedfbc848c5b741a59914451c6a6"
+SRC_URI[sha256sum] = "b72bad7321b6ef64c933d54c6249b6f1b33b5e69739a70426046f01dcc102622"
 
 BBCLASSEXTEND = "native nativesdk"
 inherit pypi python_hatchling
