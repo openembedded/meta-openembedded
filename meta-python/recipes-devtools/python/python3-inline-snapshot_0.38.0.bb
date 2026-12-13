@@ -4,7 +4,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=7a35eb90dfdf03953dd2074d0fdba1d4"
 
 DEPENDS = "python3-hatchling-native"
-SRC_URI[sha256sum] = "3d6100f967b5004d7969ca455abeeb1e86c24cded1aa3767a01537e4df1b75e0"
+SRC_URI[sha256sum] = "0bc97da311335762c6d32796244c989a7fa52a4ae243dba406a2b50138759586"
 
 inherit pypi python_hatchling
 
