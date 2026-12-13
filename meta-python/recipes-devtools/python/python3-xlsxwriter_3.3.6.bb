@@ -15,6 +15,6 @@ RDEPENDS:${PN} += " \
 	python3-io \
 "
 
-SRC_URI[sha256sum] = "428f41ab403564b0c4572112aa1f6ff92bbe2a4a75eb2f18e4e631b8d3645808"
+SRC_URI[sha256sum] = "eca2c42e07de1b00a7c32154661c7b52b198cb0efa37774e3d2c4b5d79125593"
 
 BBCLASSEXTEND = "native nativesdk"
