@@ -8,7 +8,7 @@ DEPENDS = "zlib libgcrypt gnutls curl aspell zstd cjson gettext-native"
 
 SRC_URI = "https://weechat.org/files/src/weechat-${PV}.tar.xz"
 
-SRC_URI[sha256sum] = "1ad22c0ede147d952cf9eaa35a61c2327b05fb3d90b295234392559cb2f866ad"
+SRC_URI[sha256sum] = "914263792e669252e0c0be0f4d671a182934efc2be4ab71576e5ad753cbc4a09"
 
 inherit cmake pkgconfig python3targetconfig
 
