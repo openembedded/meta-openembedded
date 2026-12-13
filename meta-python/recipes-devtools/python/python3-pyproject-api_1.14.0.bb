@@ -6,7 +6,7 @@ HOMEPAGE = "https://pyproject-api.readthedocs.io"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
 
-SRC_URI[sha256sum] = "8e6b10ef8cd3282528e72a43174b28058e5a2e518021590e8efd37c14880c5e4"
+SRC_URI[sha256sum] = "0e7e323dcb69cb06550bc67345deb4ff4fab7f044919cf57d116bd56e5bc2102"
 
 BBCLASSEXTEND = "native nativesdk"
 inherit pypi python_hatchling
