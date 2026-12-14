@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2a2b05e6331064556e971cfa0efca0bf"
 
 SRC_URI += "file://run-ptest"
 
-SRC_URI[sha256sum] = "0ecec0f972cb82128a0d2918b9fcc1d1bce04d5b54f590839943df31e55e5274"
+SRC_URI[sha256sum] = "97de7565a8c37a89829925092af74d7b39ed18c098455db82ba58573a50422b1"
 
 inherit pypi python_setuptools_build_meta ptest
 
