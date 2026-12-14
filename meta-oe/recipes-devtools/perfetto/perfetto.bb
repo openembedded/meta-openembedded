@@ -58,7 +58,7 @@ DEPENDS += " ninja-native gn-native"
 TOOLCHAIN = "clang"
 COMPATIBLE_HOST = "(i.86|x86_64|aarch64|arm).*-linux*"
 
-CCACHE_DISABLE = "1"
+CCACHE_DISABLE = True
 
 # Some musl hacks gets through compiling it for musl
 # Nullifying -DTEMP_FAILURE_RETRY might be grossest of them

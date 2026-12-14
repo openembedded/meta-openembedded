@@ -28,7 +28,7 @@ EXTRA_OECONF:append:libc-musl = " --with-jemalloc-prefix=je_"
 # Adding jemalloc version since this recipe is using source code from git tag
 EXTRA_OECONF:append = " --with-version=${PV_LONG} --enable-xmalloc"
 # Enable jemalloc debug build flag if DEBUG_BUILD is enabled
-EXTRA_OECONF:append = " ${@oe.utils.vartrue('DEBUG_BUILD', '--enable-debug=yes', '', d)}"
+EXTRA_OECONF:append = " ${@'--enable-debug=yes' if d.getBool('DEBUG_BUILD') else ''}"
 
 do_install:append() {
 	sed -i -e 's@${STAGING_DIR_HOST}@@g' \

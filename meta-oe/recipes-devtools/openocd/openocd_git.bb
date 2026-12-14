@@ -65,4 +65,4 @@ PACKAGECONFIG[remote-bitbang] = "--enable-remote-bitbang,--disable-remote-bitban
 PACKAGECONFIG ??= "sysfsgpio remote-bitbang"
 
 # Can't be built with ccache
-CCACHE_DISABLE = "1"
+CCACHE_DISABLE = True

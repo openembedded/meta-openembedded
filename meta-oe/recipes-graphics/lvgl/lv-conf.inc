@@ -5,7 +5,7 @@ DEPENDS += "python3-kconfiglib-native python3-pcpp-native"
 
 SRC_URI += " \
     file://defconfig \
-    ${@oe.utils.vartrue('DEBUG_BUILD', 'file://debug.cfg', '', d)} \
+    ${@'file://debug.cfg' if d.getBool('DEBUG_BUILD') else ''} \
     ${@bb.utils.contains('PACKAGECONFIG', 'drm', 'file://drm.cfg', '', d)} \
     ${@bb.utils.contains('PACKAGECONFIG', 'fbdev', 'file://fbdev.cfg', '', d)} \
     ${@bb.utils.contains('PACKAGECONFIG', 'freetype', 'file://freetype.cfg', '', d)} \
@@ -51,7 +51,7 @@ do_configure() {
 python do_menuconfig() {
     import shutil
 
-    if not bb.utils.to_boolean(d.getVar("KCONFIG_CONFIG_ENABLE_MENUCONFIG")):
+    if not d.getBool("KCONFIG_CONFIG_ENABLE_MENUCONFIG"):
         bb.fatal("do_menuconfig is disabled, please check KCONFIG_CONFIG_ENABLE_MENUCONFIG variable.")
         return
 

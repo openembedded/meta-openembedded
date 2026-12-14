@@ -50,4 +50,4 @@ FILES:${PN}-dev += "${bindir}/sdbus-c++-xml2cpp"
 
 RDEPENDS:${PN}-ptest += "${VIRTUAL-RUNTIME_dbus}"
 # It adds -isystem which is spurious, no idea where it gets it from
-CCACHE_DISABLE = "1"
+CCACHE_DISABLE = True
