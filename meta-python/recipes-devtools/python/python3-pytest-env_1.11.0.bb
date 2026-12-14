@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b70ef84b3d8d608b13b0287ed49df651"
 RECIPE_MAINTAINER = "Tom Geelen <t.f.g.geelen@gmail.com>"
 
 DEPENDS = "python3-hatch-fancy-pypi-readme-native python3-hatch-vcs-native python3-hatchling-native python3-python-sbom-native"
-SRC_URI[sha256sum] = "2f069bf77b6924ba7c70b2f9bccf51d76220b924daabde09b2e836bae0befa53"
+SRC_URI[sha256sum] = "b81ca08112684f94f2220638ed1c3799164c352acb6b4c6e22005390e164fc7f"
 
 inherit pypi python_hatchling ptest-python-pytest
 
