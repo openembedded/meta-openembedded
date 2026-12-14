@@ -22,24 +22,25 @@ SRC_URI = " \
 "
 
 SRCREV_FORMAT = "fex"
-SRCREV_fex = "1cc4b93e7a71c883ec021b71359f136394dc1f3c"
+SRCREV_fex = "89de358992ff7d14a789010f320d067866d9697d"
 SRCREV_cpp-optparse = "9f94388a339fcbb0bc95c17768eb786c85988f6e"
 SRCREV_fex-drm = "3e49836995c1dcb3df709440ad2f270b569c6a5f"
 SRCREV_xxhash = "e626a72bc2321cd320e953a0ccf1584cad60f363"
-SRCREV_fmt = "407c905e45ad75fc29bf0f9bb7c5c2fd3475976f"
+SRCREV_fmt = "c07e2aa4b130b4fd359a1c6455a5201b17af01fa"
 SRCREV_jemalloc-glibc = "8436195ad5e1bc347d9b39743af3d29abee59f06"
-SRCREV_rpmalloc = "1d85c246cd827ead6865f4f880d4fef53f2b1864"
+SRCREV_rpmalloc = "ed227446afce6ff505b312bae1e10a3daaeeea39"
 SRCREV_unordered-dense = "3234af2c03549bc85656bfd3a86993bf1cd8aef1"
 SRCREV_range-v3 = "ca1388fb9da8e69314dda222dc7b139ca84e092f"
 
 # fmt is built from the bundled External/fmt submodule rather than the system
-# copy: FEX-2607 formats std::byte spans via fmt::join, which its pinned fmt
+# copy: FEX formats std::byte spans via fmt::join, which its pinned fmt
 # 12.1.0 supports but oe-core's newer fmt (12.2.0) rejects. FEX only falls
 # back to the bundled copy when find_package(fmt) fails, so
 # CMAKE_DISABLE_FIND_PACKAGE_fmt is set below to stop it from picking up
 # fmt-native (a transitive native dependency) from the native sysroot.
 DEPENDS = " \
     catch2 \
+    lld-native \
     libdrm  \
     nasm-native \
     vulkan-headers \
@@ -51,14 +52,18 @@ PACKAGECONFIG[qt] = "-DBUILD_FEXCONFIG=ON,-DBUILD_FEXCONFIG=OFF,qtbase qttools-n
 EXTRA_OECMAKE += " \
 	-DBUILD_TESTING=OFF \
 	-DENABLE_CCACHE=OFF \
+	-DTUNE_CPU=none \
 	-DENABLE_VIXL_DISASSEMBLER=OFF \
 	-DENABLE_VIXL_SIMULATOR=OFF \
 	-DCMAKE_DISABLE_FIND_PACKAGE_fmt=ON \
+	-DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
 	-DDATA_DIRECTORY=${datadir} \
 	-DQT_HOST_PATH:PATH=${RECIPE_SYSROOT_NATIVE}${prefix_native} \
 "
 
 inherit cmake ccache pkgconfig
+
+TOOLCHAIN = "clang"
 
 LDFLAGS += "-fuse-ld=lld"
 
