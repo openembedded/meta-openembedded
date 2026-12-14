@@ -67,7 +67,7 @@ CFLAGS += "${@bb.utils.contains('PACKAGECONFIG', 'go', \
 INSANE_SKIP:${PN} = "${@bb.utils.contains('PACKAGECONFIG', 'go', 'already-stripped buildpaths', '', d)}"
 
 # network is required by go to get dependent packages
-do_compile[network] = "${@bb.utils.contains('PACKAGECONFIG', 'go', '1', '0', d)}"
+do_compile[network] = "${@bb.utils.contains('PACKAGECONFIG', 'go', 'True', 'False', d)}"
 
 #systemd
 SYSTEMD_PACKAGES = "${PN}"
