@@ -14,7 +14,8 @@ SRC_URI = " \
     git://github.com/eclipse/paho.mqtt.c;protocol=https;branch=master;tag=v${PV} \
 "
 
-SRCREV = "4a939ddb01eea581a32fd6f0adcfee51b91d2601"
+SRCREV = "3d4c01fa50d96e62f13e8a3634105d90379e79a5"
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 DEPENDS = "openssl"
 
