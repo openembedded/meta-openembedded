@@ -20,7 +20,7 @@ inherit pkgconfig
 
 EXTRA_OEMAKE += "'LDFLAGS=${LDFLAGS}'"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 netcat_do_patch() {
     cd ${S}
