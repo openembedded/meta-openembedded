@@ -76,9 +76,9 @@ LICENSE ?= "MIT"
 
 inherit deploy kernel-artifact-names image-artifact-names kernel-arch nopackages
 
-do_patch[noexec] = "1"
-do_compile[noexec] = "1"
-do_install[noexec] = "1"
+do_patch[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
 deltask do_populate_sysroot
 
 INHIBIT_DEFAULT_DEPS = "1"

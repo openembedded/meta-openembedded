@@ -69,5 +69,5 @@ do_refresh_srcuri() {
 }
 
 addtask refresh_srcuri after do_patch
-do_refresh_srcuri[network] = "1"
-do_refresh_srcuri[nostamp] = "1"
+do_refresh_srcuri[network] = True
+do_refresh_srcuri[nostamp] = True

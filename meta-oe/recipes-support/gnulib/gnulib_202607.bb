@@ -25,11 +25,11 @@ do_install () {
     cp --no-preserve=ownership --recursive ${S}/.git ${D}/${datadir}/gnulib/
 }
 
-do_patch[noexec] = "1"
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
-do_package[noexec] = "1"
-do_packagedata[noexec] = "1"
+do_patch[noexec] = True
+do_configure[noexec] = True
+do_compile[noexec] = True
+do_package[noexec] = True
+do_packagedata[noexec] = True
 deltask package_write_ipk
 deltask package_write_deb
 deltask package_write_rpm

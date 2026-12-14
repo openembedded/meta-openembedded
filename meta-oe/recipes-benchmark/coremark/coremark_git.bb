@@ -13,7 +13,7 @@ UPSTREAM_CHECK_COMMITS = "1"
 
 inherit pkgconfig
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 TARGET_CC_ARCH += "${LDFLAGS}"
 

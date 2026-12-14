@@ -69,8 +69,8 @@ python () {
     d.setVar('RDEPENDS:' + pn, ' '.join(pkgs))
 }
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     for m in ${WHISPER_MODELS}; do

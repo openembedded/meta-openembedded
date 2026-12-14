@@ -64,7 +64,7 @@ do_configure:append() {
 }
 
 OE_LT_RPATH_ALLOW = ":${libdir}/purple-2:"
-OE_LT_RPATH_ALLOW[export] = "1"
+OE_LT_RPATH_ALLOW[export] = True
 
 PACKAGES =+ "libpurple-dev libpurple finch finch-dev ${PN}-data"
 

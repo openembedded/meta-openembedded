@@ -7,7 +7,7 @@ TS_PARSERS ?= "${TS_LANG}:."
 
 DEPENDS = "libtreesitter"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
     for entry in ${TS_PARSERS}; do

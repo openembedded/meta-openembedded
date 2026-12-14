@@ -10,8 +10,8 @@ SRCREV = "59b2a2725fcd39c18e5680df419e862e7c699967"
 UPSTREAM_CHECK_URI = "https://github.com/AlDanial/${BPN}/releases"
 UPSTREAM_CHECK_REGEX = "(?P<pver>\d+(\.\d+)+)"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     install -D -m 0755 ${S}/cloc ${D}${bindir}/cloc

@@ -20,8 +20,8 @@ INHIBIT_DEFAULT_DEPS = "1"
 # `make clean` removes files, they can't be rebuild with `make all`
 CLEANBROKEN = "1"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
         install -d ${D}${datadir}/php/smarty3/libs/

@@ -24,7 +24,7 @@ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 # The sources use CRLF line endings; convert them so patches stay plain
 inherit dos2unix
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile() {
     cd ${S}/dev

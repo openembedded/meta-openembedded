@@ -18,7 +18,7 @@ UPSTREAM_CHECK_COMMITS = "1"
 RDEPENDS:${PN}-dev = ""
 
 # The upstream Makefile only builds the unit test, against the removed Catch
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 BBCLASSEXTEND = "native nativesdk"
 

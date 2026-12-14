@@ -16,6 +16,6 @@ UPSTREAM_CHECK_COMMITS = "1"
 
 inherit autotools-brokensep
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 FILES:${PN} = "/usr/blktests/*"

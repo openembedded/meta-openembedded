@@ -20,7 +20,7 @@ inherit pkgconfig
 INSANE_SKIP:${PN} += "buildpaths"
 INSANE_SKIP:${PN}-dbg += "buildpaths"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 TARGET_CC_ARCH += "${LDFLAGS}"
 
