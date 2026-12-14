@@ -4,14 +4,15 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
 GNOMEBASEBUILDCLASS = "meson"
 
-inherit gnomebase pkgconfig gettext gsettings features_check useradd
+inherit gnomebase gettext gsettings features_check manpages useradd
 
-REQUIRED_DISTRO_FEATURES = "opengl polkit"
+REQUIRED_DISTRO_FEATURES = "opengl ${@bb.utils.contains('PACKAGECONFIG', 'rdp', 'polkit vulkan', '', d)}"
+
+SRC_URI += "file://enums.patch"
 
 SRC_URI[archive.sha256sum] = "c7954b34da5766288ea19b56026421c9c1fe2c23ef379e57ec209dc0cf13df2b"
 
 DEPENDS = " \
-    asciidoc-native \
     libdrm \
     libei \
     libepoxy \
@@ -19,11 +20,9 @@ DEPENDS = " \
     glib-2.0 \
     krb5 \
     pipewire \
-    polkit \
     libnotify \
-    libopus \
     libsecret \
-    nv-codec-headers \
+    libxkbcommon \
     tpm2-tss \
 "
 
@@ -32,8 +31,9 @@ PACKAGECONFIG ??= " \
     ${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)} \
 "
 
+PACKAGECONFIG[rdp] = "-Drdp=true,-Drdp=false,shaderc-native nv-codec-headers fdk-aac freerdp3 fuse3 libva libopus polkit"
 PACKAGECONFIG[vnc] = "-Dvnc=true,-Dvnc=false,libvncserver"
-PACKAGECONFIG[rdp] = "-Drdp=true,-Drdp=false,freerdp3 fuse3 libxkbcommon shaderc-native"
+PACKAGECONFIG[manpages] = "-Dman=true,-Dman=false,asciidoc-native"
 PACKAGECONFIG[systemd] = "-Dsystemd=true,-Dsystemd=false,systemd"
 
 EXTRA_OEMESON = "-Dtests=false"
@@ -53,5 +53,4 @@ USERADD_PARAM:${PN} = " \
 	gnome-remote-desktop \
 "
 
-PACKAGE_DEBUG_SPLIT_STYLE = "debug-without-src"
 FILES:${PN} += "${systemd_user_unitdir} ${systemd_system_unitdir} ${datadir} ${libdir}/sysusers.d ${libdir}/tmpfiles.d"
