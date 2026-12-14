@@ -14,7 +14,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=cf96fa0d649f7c7b16616d95e7880a73 \
 SRC_URI = "git://github.com/jmacd/xdelta.git;branch=main;protocol=https;tag=v${PV};name=xdelta \
            git://github.com/BLAKE3-team/BLAKE3.git;branch=master;protocol=https;tag=1.8.5;name=blake3;destsuffix=${BP}/xdelta3/blake3 \
            "
-SRCREV_xdelta = "5f8f5a553181c139d91b0289c009e5c276c5318c"
+SRCREV_xdelta = "ea1ecfb50afc333a5f446ee7cf1cf697fd03ff2a"
 SRCREV_blake3 = "93a431c78a52d7ccf0f366f106467f5070e6075e"
 SRCREV_FORMAT = "xdelta_blake3"
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>3(\.\d+)+)$"
