@@ -17,7 +17,7 @@ SRC_URI = "git://github.com/ImageMagick/ImageMagick.git;branch=main;protocol=htt
            file://imagemagick-ptest.sh \
 "
 
-SRCREV = "7f2697b5372ddd9ee47a8ee9ddedfa996090b07f"
+SRCREV = "66f4398441a0cdc08324962a98b0c472f7df0cee"
 
 inherit autotools pkgconfig update-alternatives ptest
 export ac_cv_sys_file_offset_bits = "64"
