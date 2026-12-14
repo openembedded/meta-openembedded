@@ -19,7 +19,7 @@ DEPENDS = "glib-2.0 python3-pygobject-native"
 export GI_TYPELIB_PATH = "${STAGING_LIBDIR}/girepository-1.0"
 
 python __anonymous() {
-    if d.getVar('GI_DATA_ENABLED') != 'True':
+    if not d.getBool('GI_DATA_ENABLED'):
         raise bb.parse.SkipRecipe("needs the GLib introspection typelib (GI_DATA_ENABLED)")
 }
 

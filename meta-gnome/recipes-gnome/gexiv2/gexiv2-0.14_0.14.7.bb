@@ -27,7 +27,7 @@ UPSTREAM_CHECK_REGEX = "gexiv2-(?P<pver>0\.14(\.\d+)+)\.tar"
 EXTRA_OEMESON = " \
     -Dpython3=false \
     -Dtools=false \
-    ${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dvapi=true', '-Dvapi=false', d)} \
+    ${@'-Dvapi=true' if d.getBool('GI_DATA_ENABLED') else '-Dvapi=false'} \
 "
 
 PACKAGE_PREPROCESS_FUNCS += "src_package_preprocess"

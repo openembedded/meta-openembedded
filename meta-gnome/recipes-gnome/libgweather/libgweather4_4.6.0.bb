@@ -30,7 +30,7 @@ DEPENDS = " \
 RDEPENDS:${PN} += "gweather-locations"
 
 python __anonymous() {
-    if d.getVar('GI_DATA_ENABLED') != 'True':
+    if not d.getBool('GI_DATA_ENABLED'):
         raise bb.parse.SkipRecipe("depends on gweather-locations, which needs GI_DATA_ENABLED")
 }
 

@@ -31,7 +31,7 @@ DEPENDS = " \
     tecla \
     udisks2 \
     upower \
-    ${@' libxslt-native docbook-xsl-stylesheets-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''} \
+    ${@' libxslt-native docbook-xsl-stylesheets-native' if d.getBool('GIDOCGEN_ENABLED') else ''} \
     blueprint-compiler-native \
 "
 
