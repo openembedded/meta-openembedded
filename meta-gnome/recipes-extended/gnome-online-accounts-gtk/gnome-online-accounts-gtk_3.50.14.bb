@@ -20,7 +20,7 @@ SRC_URI = " \
     git://github.com/xapp-project/gnome-online-accounts-gtk.git;protocol=https;branch=master;tag=${PV} \
     file://0001-Provide-the-org.gnome.Settings-launch-panel-interface.patch \
 "
-SRCREV = "4e10e28d7d57bdfd9e5324f9de9536f0101bc4a6"
+SRCREV = "a418356c6bdba44fd5e9ae4bf1aa1307c985b1c2"
 UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 inherit meson pkgconfig gettext gtk-icon-cache
