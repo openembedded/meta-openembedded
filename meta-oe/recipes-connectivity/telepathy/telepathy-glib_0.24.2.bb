@@ -18,7 +18,7 @@ CFLAGS += "-Wno-error=incompatible-pointer-types"
 
 # Respect GI_DATA_ENABLED value when enabling vala-bindings:
 # configure: error: GObject-Introspection must be enabled for Vala bindings
-EXTRA_OECONF = "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '--enable-vala-bindings', '--disable-vala-bindings', d)}"
+EXTRA_OECONF = "${@'--enable-vala-bindings' if d.getBool('GI_DATA_ENABLED') else '--disable-vala-bindings'}"
 
 FILES:${PN} += "${datadir}/telepathy \
                 ${datadir}/dbus-1"

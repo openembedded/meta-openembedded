@@ -104,7 +104,7 @@ python __anonymous() {
 
     # Disable gobject introspection set by the bbclass if we don't want it.
     if not any(cfg in ["glib", "dbus", "ptest"] for cfg in packageconfig):
-        d.setVar("GI_DATA_ENABLED", "False")
+        d.setVar("GI_DATA_ENABLED", False)
 }
 
 UPDATERCPN = "${PN}-manager"
