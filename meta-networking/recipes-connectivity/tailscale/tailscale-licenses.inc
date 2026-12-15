@@ -33,7 +33,7 @@ LIC_FILES_CHKSUM += "\
     file://pkg/mod/github.com/coder/websocket@v1.8.15/LICENSE.txt;md5=6be4dff96499e563e8b776f92bf18876;spdx=ISC \
     file://pkg/mod/github.com/coreos/go-iptables@v0.8.0/LICENSE;md5=19cbd64715b51267a47bf3750cc6a8a5;spdx=Apache-2.0 \
     file://pkg/mod/github.com/creachadair/msync@v0.10.1/LICENSE;md5=b8be277519c5ee121454d43de171668a;spdx=BSD-3-Clause \
-    file://pkg/mod/github.com/creack/pty@v1.1.24/LICENSE;md5=93958070863d769117fa33b129020050;spdx=MIT \
+    file://pkg/mod/github.com/creack/pty@v1.1.25-0.20260601142114-9246436fffe8/LICENSE;md5=93958070863d769117fa33b129020050;spdx=MIT \
     file://pkg/mod/github.com/digitalocean/go-smbios@v0.0.0-20180907143718-390a4f403a8e/LICENSE.md;md5=c1653934903ab2785c09c2bdd7344526;spdx=Apache-2.0 \
     file://pkg/mod/github.com/diskfs/go-diskfs@v1.9.4/LICENSE;md5=a346cc99f8bdb4f2cb18021ef39dedba;spdx=MIT \
     file://pkg/mod/github.com/djherbis/times@v1.6.0/LICENSE;md5=3cafd141825e7a44b1c6a047b2320012;spdx=MIT \

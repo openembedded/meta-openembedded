@@ -29,7 +29,7 @@ SRC_URI += "\
     gomod://github.com/coder/websocket;version=v1.8.15;sha256sum=4f1d890bc5131f335737bbb6241e3958758c8774b3e6d1c905f713f604af6209 \
     gomod://github.com/coreos/go-iptables;version=v0.8.0;sha256sum=48d679f4287e901385f1707d83e8e766089feee5ec36d0810b23d3b7ddeec4d1 \
     gomod://github.com/creachadair/msync;version=v0.10.1;sha256sum=c76cc2c7d9a4b3e1c4add97584291961e438d8ae4d238cb09ffd59fd6664f16f \
-    gomod://github.com/creack/pty;version=v1.1.24;sha256sum=754e25253e76a5583b80d57d3add3afe68fc4d9f2a490968a9d1eda8c8fd8815 \
+    gomod://github.com/creack/pty;version=v1.1.25-0.20260601142114-9246436fffe8;sha256sum=7e0c6772ba6d48cf5ba971807dbf1795de8c92bc0d03bd2612b527331d83fccc \
     gomod://github.com/digitalocean/go-smbios;version=v0.0.0-20180907143718-390a4f403a8e;sha256sum=2bc498a09aa55b3417bebacce448b2d2ab757981e59b6b016d08cf97e4a7bdde \
     gomod://github.com/diskfs/go-diskfs;version=v1.9.4;sha256sum=4f8acbe8da9b3fb057bcaff97ea2e2906a4c5e588d5c112420be6ced0b106934 \
     gomod://github.com/djherbis/times;version=v1.6.0;sha256sum=21d69060967bc03ea3c39ff8c0b1a95511e96eccd3749a2daef1a02af1bc0a85 \
