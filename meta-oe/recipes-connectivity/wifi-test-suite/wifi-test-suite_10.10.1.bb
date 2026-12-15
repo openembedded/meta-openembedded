@@ -10,7 +10,7 @@ SECTION = "test"
 # Releases are not tagged (the only tag is v9.2.0); the version lives in
 # inc/wfa_ver.h. Upstream rewrote master in 2024 (now 10.22.0), so SRCREV is
 # no longer on it (nobranch=1); track new commits on master.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 SRCREV = "12e85fbeca8ca21a632d18e55089a8a7606d64aa"
 SRC_URI = "git://github.com/Wi-FiTestSuite/Wi-FiTestSuite-Linux-DUT.git;branch=master;nobranch=1;protocol=https \

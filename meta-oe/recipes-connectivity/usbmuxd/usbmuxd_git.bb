@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/libimobiledevice/usbmuxd;protocol=https;branch=maste
 
 # The recipe deliberately tracks master ahead of the last release (1.1.1), so
 # tag-based checks always report a regression; track new commits instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 EXTRA_OECONF += "--without-preflight"

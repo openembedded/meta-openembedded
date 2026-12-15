@@ -201,7 +201,7 @@ SRCREV = "8cfea406b505e4d7df52d5a19bce525df98c54ab"
 SRC_URI = "git://github.com/wooorm/dictionaries.git;branch=main;protocol=https"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 do_install() {

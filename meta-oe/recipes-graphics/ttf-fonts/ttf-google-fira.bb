@@ -27,7 +27,7 @@ S = "${UNPACKDIR}"
 
 # google/fonts is a rolling monorepo; its v0.x.y tags version the tooling, not
 # the fonts, so track new commits instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 do_install:append() {
     install -d ${D}${datadir}/fonts/truetype/

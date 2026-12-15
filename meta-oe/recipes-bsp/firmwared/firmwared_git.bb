@@ -14,7 +14,7 @@ PV = "0+git"
 SRCREV = "9ce5eaa216ad1fe9fab3af7c3b51fd48f4e33c6b"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 DEPENDS = "glib-2.0 systemd"

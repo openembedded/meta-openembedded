@@ -14,7 +14,7 @@ SRC_URI = "git://git.musl-libc.org/git/libc-bench;protocol=https;branch=master \
            "
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 # i686-yoe-linux-ld.lld: error: undefined symbol: __addtf3
 LDFLAGS:append:libc-glibc:toolchain-clang:x86 = " --rtlib=libgcc --unwindlib=libgcc"

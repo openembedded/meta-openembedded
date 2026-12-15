@@ -10,7 +10,7 @@ SRCREV = "c45f1c0231446f7634a6c521461a6585fa9959fe"
 
 # Upstream stopped tagging after cppgenerate-0.2; PV 0.3 comes from the version
 # in master's CMakeLists.txt, so tags can only ever look like a downgrade.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit cmake
 

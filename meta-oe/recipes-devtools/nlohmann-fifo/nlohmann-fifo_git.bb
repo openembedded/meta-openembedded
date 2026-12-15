@@ -10,7 +10,7 @@ PV = "1.0.0+git"
 
 SRCREV = "6700631826d854881a946be7e7fb29cdc14f23eb"
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 # nlohmann-fifo is a header only C++ library, so the main package will be empty.

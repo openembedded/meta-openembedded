@@ -36,4 +36,4 @@ PACKAGECONFIG[manpages] = ",,python3-docutils-native"
 BBCLASSEXTEND = "native"
 
 # calls sphinx-build during clean
-CLEANBROKEN = "1"
+CLEANBROKEN = True

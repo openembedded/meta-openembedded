@@ -242,4 +242,4 @@ FILES:${PN} += "${libdir}/libcore-minifi.so \
 
 INSANE_SKIP:${PN} += "dev-deps"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True

@@ -20,7 +20,7 @@ SRC_URI = "git://github.com/InfrastructureServices/mailcap.git;protocol=https;br
 SRCREV = "9699055a1b4dfb90f7594ee2e8dda705fa56d3b8"
 
 # Release tags are r2-1-54, which the git tag check cannot map to PV
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 
 inherit update-alternatives
 

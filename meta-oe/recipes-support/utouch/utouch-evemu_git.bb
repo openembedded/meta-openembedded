@@ -18,7 +18,7 @@ PV = "1.0.6+git"
 # development head, so tag comparison always looks like a regression. Upstream
 # development moved to gitlab.freedesktop.org/libevdev/evemu (2.x), which is a
 # different source; track new commits on the current remote instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 PARALLEL_MAKE = ""

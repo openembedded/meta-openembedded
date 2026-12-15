@@ -13,7 +13,7 @@ SRC_URI = "git://github.com/tomba/kmsxx.git;protocol=https;branch=${BRANCH}"
 SRCREV = "e0d593d298a3590d306bdf850cf0295d078fbf73"
 
 # Upstream repo does not tag and publishes no releases
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 PACKAGES =+ "${PN}-python"
 

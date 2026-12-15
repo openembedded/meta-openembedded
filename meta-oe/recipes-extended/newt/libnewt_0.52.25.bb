@@ -32,7 +32,7 @@ EXTRA_OECONF = "--without-tcl --with-python"
 
 EXTRA_OEMAKE += "PYTHONVERS=${PYTHON_DIR}"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 export CPPFLAGS
 

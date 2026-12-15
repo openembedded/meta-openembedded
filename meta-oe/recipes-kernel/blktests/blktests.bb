@@ -11,7 +11,7 @@ SRC_URI = " \
 	"
 
 # Upstream has no release tags, so check master for new commits
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit autotools-brokensep

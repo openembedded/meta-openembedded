@@ -17,7 +17,7 @@ include spdm-utils-crates.inc
 
 SRCREV = "8805327c9ac0d354c6ef891ccdd0527bbecf80e0"
 # PV 0.7.2 is a snapshot after v0.7.1 on master; track master commits
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 PV .= "+git"
 

@@ -24,7 +24,7 @@ SRCREV = "184418767364cacbab01525b533a8717d5e117e1"
 PV = "1.0.1+git"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit cmake pkgconfig

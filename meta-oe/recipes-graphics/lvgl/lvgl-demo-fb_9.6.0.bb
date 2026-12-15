@@ -17,7 +17,7 @@ SRC_URI = "\
 SRCREV_demo = "ccc86c5afd83797a8ab112d68471076d4877d13e"
 SRCREV_lvgl = "80ca777e37a2b176770726a02e07a6fb79ef0b39"
 SRCREV_FORMAT = "demo_lvgl"
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit cmake pkgconfig
 

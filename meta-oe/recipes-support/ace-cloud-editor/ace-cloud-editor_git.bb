@@ -11,7 +11,7 @@ SRCREV = "c9ea63c0a0a436fbb477c918d6736644f77cab9f"
 
 # Upstream tags are v<major>.<minor>.<micro> (currently v1.44.0), which cannot be
 # compared with this recipe's zero-padded date-like PV, so track commits instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 FILES:${PN} = "${datadir}/ace-builds"
 

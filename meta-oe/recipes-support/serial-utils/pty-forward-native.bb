@@ -9,7 +9,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/serial-forward:"
 SRC_URI = "git://github.com/freesmartphone/cornucopia.git;protocol=https;branch=master \
            file://0001-correct-the-typo-in-include-file-name-string.h.patch;striplevel=3 \
           "
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 S = "${UNPACKDIR}/${BP}/tools/serial_forward"
 
 inherit autotools native

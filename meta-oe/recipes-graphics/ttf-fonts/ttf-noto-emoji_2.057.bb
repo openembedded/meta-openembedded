@@ -10,7 +10,7 @@ SRCREV = "e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e"
 PE = "1"
 
 # Releases are tagged by date (vYYYY-MM-DD-unicodeNN_N) without the font version
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d{4}-\d{2}-\d{2})-unicode"
 
 PACKAGES =+ "${PN}-color ${PN}-color-noflags ${PN}-colrv1 ${PN}-colrv1-noflags"

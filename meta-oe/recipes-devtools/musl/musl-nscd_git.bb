@@ -17,7 +17,7 @@ SRC_URI = "git://github.com/pikhq/musl-nscd;branch=master;protocol=https \
            file://0001-Makefile-Create-object-directories-before-generating.patch \
           "
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit autotools-brokensep
 

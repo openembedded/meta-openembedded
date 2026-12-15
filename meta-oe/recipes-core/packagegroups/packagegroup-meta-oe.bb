@@ -980,4 +980,4 @@ RDEPENDS:packagegroup-meta-oe-fortran-packages = "\
 
 # rsyslog conflicts with syslog-ng so its not included here
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

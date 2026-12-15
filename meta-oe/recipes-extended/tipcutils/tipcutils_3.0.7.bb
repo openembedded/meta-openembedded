@@ -10,7 +10,7 @@ SRC_URI = "git://git.code.sf.net/p/tipc/tipcutils;protocol=https;branch=master \
            "
 # 3.0.7 is untagged, README names this commit's version
 SRCREV = "103c971228a6ec05e40ea757c7283f961df66f71"
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit autotools-brokensep pkgconfig systemd
 

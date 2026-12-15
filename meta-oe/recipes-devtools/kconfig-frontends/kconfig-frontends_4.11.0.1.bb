@@ -20,7 +20,7 @@ SRC_URI = "git://gitlab.com/ymorin/kconfig-frontends.git;protocol=https;branch=4
 SRCREV = "cc2bad430e271f036afb0c13d68190cf9b96ac54"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit autotools pkgconfig

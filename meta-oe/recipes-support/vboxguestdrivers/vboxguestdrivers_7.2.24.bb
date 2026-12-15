@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://${UNPACKDIR}/${VBOX_NAME}/COPYING;md5=217590d3a513571
 
 DEPENDS = "virtual/kernel"
 # Besides the kernel modules, this recipe also builds a userspace utility
-# (utils/mount.vboxsf). module.bbclass sets INHIBIT_DEFAULT_DEPS=1, which drops
+# (utils/mount.vboxsf). module.bbclass sets INHIBIT_DEFAULT_DEPS = True, which drops
 # BASE_DEFAULT_DEPS ("virtual/cross-cc virtual/compilerlibs virtual/libc") and
 # only re-adds virtual/cross-cc + virtual/cross-binutils. As a result the target
 # libc headers/crt objects are never staged into recipe-sysroot, so the userspace

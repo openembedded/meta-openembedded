@@ -9,7 +9,7 @@ SRC_URI = "git://github.com/coz-m/MPLUS_FONTS.git;protocol=https;branch=master"
 SRCREV = "30f3f37e5291142fc55e94e7a9597237c118f0f0"
 
 # Upstream publishes no tags or GitHub releases, so track new commits instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 PACKAGESPLITFUNCS:prepend = "split_ttf_mplus_packages "
 

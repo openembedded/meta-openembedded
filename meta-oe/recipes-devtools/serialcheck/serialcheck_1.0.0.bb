@@ -9,7 +9,7 @@ SRC_URI = " \
 
 SRCREV = "ebc86844b2db5fcc6a07958b6192650f989d0cd5"
 # Upstream repo has no tags/releases; track commits.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit autotools

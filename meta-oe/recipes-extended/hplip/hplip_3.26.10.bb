@@ -87,4 +87,4 @@ FILES:${PN}-hal = "${datadir}/hal"
 
 FILES:${PN} += "${PYTHON_SITEPACKAGES_DIR}/*.so"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True

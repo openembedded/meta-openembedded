@@ -15,6 +15,6 @@ SRC_URI = "git://github.com/libimobiledevice/idevicerestore;protocol=https;branc
 
 # PV tracks master, which is ahead of the only release tag (1.0.0), so a
 # tag-based check can never resolve >= PV.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit autotools pkgconfig

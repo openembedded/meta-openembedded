@@ -13,7 +13,7 @@ SRC_URI = "git://github.com/EionRobb/icyque;branch=master;protocol=https"
 SRCREV = "4d52dbec871b1857653335c0c4173f51806e6b72"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 do_compile() {

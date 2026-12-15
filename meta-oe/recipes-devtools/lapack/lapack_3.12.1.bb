@@ -31,7 +31,7 @@ EXTRA_OECMAKE = " -DBUILD_SHARED_LIBS=ON \
 OECMAKE_GENERATOR = "Unix Makefiles"
 
 inherit cmake pkgconfig ptest
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
 # The `xerbla.o` file contains an absolute path in `xerbla.f.o`, but the options
 # `-fdebug-prefix-map` and `-ffile-prefix-map` cannot be used because gfortran does

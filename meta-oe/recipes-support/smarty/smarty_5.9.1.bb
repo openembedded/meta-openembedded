@@ -15,10 +15,10 @@ SRC_URI = "git://github.com/smarty-php/smarty.git;protocol=https;branch=master;t
 SRCREV = "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e"
 
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 # `make clean` removes files, they can't be rebuild with `make all`
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 do_configure[noexec] = True
 do_compile[noexec] = True

@@ -21,7 +21,7 @@ RDEPENDS:${PN}-dev = ""
 SRCREV = "c011de4608e8221412f2ea9be5d755a68a4e5e29"
 
 # The fork has no release tags to compare PV with, so check for new commits
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit cmake

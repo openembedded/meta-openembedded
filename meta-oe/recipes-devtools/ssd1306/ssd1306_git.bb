@@ -11,7 +11,7 @@ SRC_URI = " \
 "
 SRCREV = "7ea348e41accda62c9d5febb74812ac90e5e44cf"
 # Upstream repo has no tags/releases; track commits.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 # coreutils provides fmt which is used in the Makefile

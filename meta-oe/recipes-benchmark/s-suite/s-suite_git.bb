@@ -8,7 +8,7 @@ SRC_URI = "git://github.com/Algodev-github/S.git;protocol=https;branch=master"
 
 # Current PV is not a git tag but a Readme content, track commits to detect
 # upstream updates
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 # installing in /opt/S-suite since the package has

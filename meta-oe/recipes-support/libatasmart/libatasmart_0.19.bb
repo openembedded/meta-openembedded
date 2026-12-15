@@ -12,7 +12,7 @@ SRC_URI[sha256sum] = "61f0ea345f63d28ab2ff0dc352c22271661b66bf09642db3a4049ac9db
 # Upstream defunct: 0.19 (2012) is the last release. git.0pointer.net no longer
 # serves the repo and the 0pointer.de/public/ listing returns 403, so there is
 # nothing to check against.
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 
 inherit autotools lib_package pkgconfig
 

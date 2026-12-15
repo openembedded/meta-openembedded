@@ -8,7 +8,7 @@ SRCREV = "79ee4bec82a910a29967b8608ab6750bcb0736ad"
 
 
 # Upstream repo has not made releases/tags after 1.0.0
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 do_compile() {
     ${CC} ${CFLAGS} ${LDFLAGS} ${S}/reboot-mode.c -o ${B}/reboot-mode

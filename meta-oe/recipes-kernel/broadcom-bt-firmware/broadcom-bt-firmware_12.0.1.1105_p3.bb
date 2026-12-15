@@ -18,7 +18,7 @@ PE = "1"
 
 inherit allarch
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 do_compile() {
     :

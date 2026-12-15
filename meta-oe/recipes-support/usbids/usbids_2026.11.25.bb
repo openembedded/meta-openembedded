@@ -11,7 +11,7 @@ SRCREV = "ccc5a57d84913b05486abf86696d36f7574ba483"
 
 # The database is published as a rolling git repo with no tags or releases, so
 # track new commits instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 do_install() {

@@ -15,7 +15,7 @@ SRCREV = "bad518fc4268ca1cdae0a9f5385b2bfd8a0486c8"
 
 SRC_URI = "git://git.savannah.gnu.org/git/gnulib.git;branch=stable-${PV};protocol=https \
 "
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 do_install () {

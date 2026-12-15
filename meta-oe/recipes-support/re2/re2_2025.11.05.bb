@@ -17,7 +17,7 @@ UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(-\d+)+)"
 # parses "2025-11-05" as version "2025-11" + revision "05", so the two can never
 # compare equal. Flag the version as unknown rather than permanently broken: a
 # genuinely newer upstream tag still shows up as KNOWN_BROKEN.
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 
 DEPENDS = "abseil-cpp ${@bb.utils.contains('PTEST_ENABLED', '1', 'gtest googlebenchmark', '', d)}"
 

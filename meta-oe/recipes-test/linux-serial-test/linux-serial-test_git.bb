@@ -8,7 +8,7 @@ PV = "0+git"
 SRCREV = "6a28493a29f7b941172bc58cf4fdabbf8109022f"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit cmake

@@ -156,7 +156,7 @@ EXTRA_OEMAKE:append:toolchain-clang = "\
     HOSTLD="clang ${BUILD_LDFLAGS} -unwindlib=libgcc -rtlib=libgcc -stdlib=libstdc++" \
 "
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 KERNEL_SELFTEST_SRC ?= "Makefile \
                         Documentation/netlink \
@@ -252,7 +252,7 @@ do_configure[dirs] = "${S}"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 FILES:${PN} += "/usr/kernel-selftest"
 
 # coreutils provides timeout(1) with --foreground, which the kselftest runner

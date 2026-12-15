@@ -81,7 +81,7 @@ do_compile[noexec] = True
 do_install[noexec] = True
 deltask do_populate_sysroot
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 DEPENDS = "u-boot-mkimage-native dtc-native"
 
@@ -551,7 +551,7 @@ ITS_LINK_NAME ?= "${PN}-${KERNEL_ARTIFACT_LINK_NAME}"
 FITIMAGE_IMAGE_NAME ?= "fitImage-${PN}-${KERNEL_FIT_NAME}${KERNEL_FIT_BIN_EXT}"
 FITIMAGE_IMAGE_LINK_NAME ?= "fitImage-${PN}-${KERNEL_FIT_LINK_NAME}"
 
-SSTATE_SKIP_CREATION:task-deploy = '1'
+SSTATE_SKIP_CREATION:task-deploy = True
 
 do_deploy() {
     bbnote 'Copying fit-image.its source file...'

@@ -18,7 +18,7 @@ PV = "20230601+git"
 
 # Upstream has a single ancient tag (v1.0) which is older than the snapshot
 # date used as PV, so tag-based checking cannot work; track commits instead.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 RDEPENDS:${PN} = "mcelog mce-inject dialog bash"
 

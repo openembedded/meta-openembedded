@@ -9,7 +9,7 @@ SRCREV = "1f483d5b8316753a742cbf5590caf5bd0a4e4777"
 
 # PV is just "git", so it can never be compared against the single upstream
 # release tag (v1.01). SRCREV is pinned to main HEAD, so track commits.
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit pkgconfig
 

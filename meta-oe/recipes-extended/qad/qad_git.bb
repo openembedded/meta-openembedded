@@ -24,7 +24,7 @@ SRCREV_ivi = "469400ad40a3b4fbd2b61c9a092d8f30ed3fcb33"
 SRCREV_FORMAT = "qad"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 PV = "0.0+git"
 

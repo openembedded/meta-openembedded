@@ -9,6 +9,6 @@ SRCREV = "a6bb840d777a9a5aacce98112251aebd1b3e11f2"
 PV = "0.0"
 
 # Upstream repo does not tag
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit meson
