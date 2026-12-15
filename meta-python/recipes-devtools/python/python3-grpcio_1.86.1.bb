@@ -15,7 +15,7 @@ SRC_URI += "file://0001-python-enable-unbundled-cross-compilation.patch \
            file://0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch \
            file://0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch \
            "
-SRC_URI[sha256sum] = "2abff0d9fc4ddf18b9cc5ad9c6464065eadd8166dbf752ca8321f69932173975"
+SRC_URI[sha256sum] = "46458eb6eb1e12552f14fd6ef2d69cab1829828072553d41feb0ba4ec0128ce8"
 
 RDEPENDS:${PN} = "python3-protobuf python3-typing-extensions"
 

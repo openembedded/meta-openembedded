@@ -1,4 +1,4 @@
-From 4b5c47f16a89c16cac1b6f5ee6259ea4ca428409 Mon Sep 17 00:00:00 2001
+From c99561142f8459a324063569dee9c82cfa614a32 Mon Sep 17 00:00:00 2001
 From: Khem Raj <raj.khem@gmail.com>
 Date: Wed, 24 Jun 2026 00:00:00 +0000
 Subject: [PATCH] abseil: raw_hash_set: include <immintrin.h> instead of
