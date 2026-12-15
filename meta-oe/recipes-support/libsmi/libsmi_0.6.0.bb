@@ -15,6 +15,7 @@ NO_GENERIC_LICENSE[shhopt] = "LICENSES/LicenseRef-shhopt.txt"
 
 SRC_URI = "git://gitlab.ibr.cs.tu-bs.de/nm/libsmi.git;protocol=https;branch=main;tag=v${PV} \
            file://smi.conf \
+           file://0001-scanner-Rename-yybuffer-to-avoid-a-clash-with-flex-2.patch \
           "
 SRCREV = "5e88c72eb68924263ccb180ba89e5ed66feb86a6"
 
