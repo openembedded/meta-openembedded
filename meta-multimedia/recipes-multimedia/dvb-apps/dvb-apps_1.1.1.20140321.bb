@@ -16,7 +16,7 @@ SRC_URI[sha256sum] = "f39e2f0ebed7e32bce83522062ad4d414f67fccd5df1b647618524497e
 S = "${UNPACKDIR}/${BPN}-3d43b280298c"
 
 # The linuxtv hg server is gone and dvb-apps is no longer developed
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 
 inherit perlnative
 

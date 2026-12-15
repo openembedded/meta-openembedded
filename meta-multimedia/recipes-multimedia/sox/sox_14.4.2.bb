@@ -57,4 +57,4 @@ inherit autotools pkgconfig
 # Enable largefile support
 CFLAGS += "-D_FILE_OFFSET_BITS=64"
 
-EXCLUDE_FROM_WORLD = "${@bb.utils.contains("LICENSE_FLAGS_ACCEPTED", "commercial", "0", "1", d)}"
+EXCLUDE_FROM_WORLD = "${@bb.utils.contains("LICENSE_FLAGS_ACCEPTED", "commercial", "False", "True", d)}"

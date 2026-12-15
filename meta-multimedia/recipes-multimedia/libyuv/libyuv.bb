@@ -10,7 +10,7 @@ SRC_URI = "git://chromium.googlesource.com/libyuv/libyuv;protocol=https;branch=m
 SRCREV = "a149f27525784c9f820a2ff0a536a72cec24e73c"
 PV = "0.1+git"
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit cmake
 

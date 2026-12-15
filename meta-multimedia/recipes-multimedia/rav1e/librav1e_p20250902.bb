@@ -19,4 +19,4 @@ DEPENDS:append:x86 = " nasm-native"
 DEPENDS:append:x86-64 = " nasm-native"
 
 # TODO we need to pass -fdebug-prefix-map to the nasm calls
-INHIBIT_PACKAGE_DEBUG_SPLIT:x86-64 = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT:x86-64 = True
