@@ -53,4 +53,4 @@ RDEPENDS:packagegroup-meta-filesystems-utils = "\
     xorriso \
 "
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
