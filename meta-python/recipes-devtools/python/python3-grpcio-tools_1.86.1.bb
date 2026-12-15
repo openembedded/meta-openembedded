@@ -10,7 +10,7 @@ inherit pypi python_setuptools_build_meta cython
 DEPENDS += "python3-grpcio python3-wheel-native"
 
 SRC_URI += "file://0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch"
-SRC_URI[sha256sum] = "2f02a2256a659558f76dd04217a810669683d1565f4704d2694599a3a6a23464"
+SRC_URI[sha256sum] = "7f906d4faa0e2063a9e7fa08fc7d16c35b756a23474fd735fe14641d0332684f"
 
 RDEPENDS:${PN} = "python3-grpcio"
 
