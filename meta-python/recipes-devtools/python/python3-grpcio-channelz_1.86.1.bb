@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=fe8c552b7748e45c00ac55ac0257f6c9"
 
 inherit pypi python_setuptools_build_meta
 
-SRC_URI[sha256sum] = "c7342a2ca5ab821051b04ec23e82d4e384a36b2fc2c6f5f0f8fca662268645fa"
+SRC_URI[sha256sum] = "7cc421333deec393f4773bd2d511b62bb20b2ecc8a7ec69388cfd2a221a633c2"
 
 DEPENDS += "python3-grpcio python3-wheel-native"
 
