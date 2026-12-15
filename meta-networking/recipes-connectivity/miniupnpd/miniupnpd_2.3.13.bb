@@ -13,9 +13,8 @@ DEPENDS += "iptables net-tools util-linux libmnl libnetfilter-conntrack openssl"
 
 SRC_URI = "https://miniupnp.tuxfamily.org/files/download.php?file=${BP}.tar.gz;downloadfilename=${BP}.tar.gz \
            file://miniupnpd.service \
-           file://0001-natpmp-Fall-back-to-random-where-arc4random_uniform-.patch \
            "
-SRC_URI[sha256sum] = "7fefe64e8a2135230b8ec85a6dae89852de9f97265014c284bb41edadab4d895"
+SRC_URI[sha256sum] = "59d9a9437dd2188993b40bd1c26e913930b9ff10056acd66d7293842b68250fe"
 
 UPSTREAM_CHECK_URI = "https://miniupnp.tuxfamily.org/files/"
 UPSTREAM_CHECK_REGEX = "${BPN}-(?P<pver>\d+(\.\d+)+)\.tar"
