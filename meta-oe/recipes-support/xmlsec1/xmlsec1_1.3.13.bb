@@ -8,7 +8,7 @@ HOMEPAGE = "http://www.aleksey.com/xmlsec/"
 DEPENDS = "libtool libxml2 libxslt zlib"
 
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://COPYING;md5=9d595462ce402837a45beefc1ef6c70a"
+LIC_FILES_CHKSUM = "file://Copyright;md5=8d568fb1943269cc991fb280de97eca5"
 
 SECTION = "libs"
 
