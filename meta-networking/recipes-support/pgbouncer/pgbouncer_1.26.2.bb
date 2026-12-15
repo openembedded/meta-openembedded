@@ -12,7 +12,7 @@ SRC_URI = "https://www.pgbouncer.org/downloads/files/${PV}/${BP}.tar.gz \
            file://pgbouncer.init \
            file://pgbouncer.service \
            "
-SRC_URI[sha256sum] = "00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3f42d9"
+SRC_URI[sha256sum] = "bc3c7241160cda1648d34a89bea317b2a0be5db0a276b4232b4a880d603956d7"
 
 UPSTREAM_CHECK_URI = "https://www.pgbouncer.org/downloads/"
 UPSTREAM_CHECK_REGEX = "pgbouncer-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
