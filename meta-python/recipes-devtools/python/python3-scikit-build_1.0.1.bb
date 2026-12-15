@@ -6,15 +6,16 @@ DEPENDS = "python3-hatch-vcs-native python3-hatch-fancy-pypi-readme-native"
 
 inherit pypi python_hatchling
 
-SRC_URI[sha256sum] = "b9a8d07fca2d5d10d93220bc57a685161d72af1fc76285d55c564ddaa862e584"
+SRC_URI[sha256sum] = "5c89d4ee1ee66af27b4a97b1abc302e773923d2e2ff44287074135d3e617e438"
 
 RDEPENDS:${PN} = " \
-	python3-distro \
-	python3-packaging \
-	python3-setuptools \
-	python3-typing-extensions \
-	python3-wheel \
-	cmake \
+    python3-distro \
+    python3-packaging \
+    python3-setuptools \
+    python3-typing-extensions \
+    python3-wheel \
+    cmake \
+    python3-scikit-build-core \
 "
 
 BBCLASSEXTEND = "native nativesdk"
