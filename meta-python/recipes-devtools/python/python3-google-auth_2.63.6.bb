@@ -9,7 +9,7 @@ SRC_URI += " \
         file://0001-python3-google-auth-Skip-mTLS-tests-in-ptest-environ.patch \
         file://run-ptest \
 "
-SRC_URI[sha256sum] = "bfe8f0e09f8e58e8e4c84cb05852a6ec7cfc41f843700b5ff79f3fd77e06914f"
+SRC_URI[sha256sum] = "726e51026e783101621746efabc8331ab2bf5551dd752e18f9f3af5f7e1a694f"
 
 RDEPENDS:${PN}-ptest += " \
         python3-aioresponses \
