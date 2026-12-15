@@ -6,7 +6,7 @@ HOMEPAGE = "https://github.com/py-pdf/pypdf"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=15692a75ec5daafc92ff9e5505a17cc5"
 
-SRC_URI[sha256sum] = "b4ff1c72c540a8491e7bab197e34eb4f21db5d92e4c962a66b1cf4abf336e234"
+SRC_URI[sha256sum] = "dc7965d25055a11ede1fc1ea5c2a737505c46eb747f702f45b2c696eeaa524ec"
 
 inherit pypi python_flit_core
 
