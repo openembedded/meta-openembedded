@@ -24,9 +24,10 @@ SRC_URI = "\
     git://github.com/bstansell/conserver;protocol=https;branch=master;tag=v${PV} \
     file://conserver.service \
     file://run-ptest \
-    file://0001-test-don-t-let-reinitcheck-race-the-console-down-tes.patch \
+    file://0001-test-Use-head-n-1-instead-of-head-1.patch \
 "
-SRCREV = "fe9aac337554f95721dc9f3da721092a81092089"
+SRCREV = "b20d802b3eb0a0f2c2ce5b8d7b62d27870d0fd87"
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 # In 8.3.0, conserver fails to build with uds and ipv6
 # https://github.com/bstansell/conserver/issues/112
@@ -77,8 +78,8 @@ PACKAGE_BEFORE_PN += "${PN}-convert"
 SUMMARY:${PN}-convert = "Converter for old config files of conserver"
 FILES:${PN}-convert += "${libdir}/${PN}"
 
-# tests fail with ash
-RDEPENDS:${PN}-ptest += "bash"
+# tests fail with ash, and they run the console client
+RDEPENDS:${PN}-ptest += "bash ${PN}-client"
 
 SYSTEMD_SERVICE:${PN} = "${PN}.service"
 
@@ -104,8 +105,5 @@ do_install:append() {
 }
 
 do_install_ptest() {
-    install -d ${D}${PTEST_PATH}/conserver ${D}${PTEST_PATH}/console
-    ln -s ${sbindir}/conserver ${D}${PTEST_PATH}/conserver
-    ln -s ${bindir}/console ${D}${PTEST_PATH}/console
-    cp -a ${S}/test ${D}${PTEST_PATH}
+    oe_runmake install-tests DESTDIR=${D} testsdir=${PTEST_PATH}/test
 }
