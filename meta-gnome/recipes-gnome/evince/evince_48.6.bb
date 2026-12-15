@@ -33,7 +33,8 @@ REQUIRED_DISTRO_FEATURES = "${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'open
 def gnome_verdir(v):
     return oe.utils.trim_version(v, 1)
 
-SRC_URI[archive.sha256sum] = "0c7aba9485d0b6fb9f3e0ee75be916544744dc2ed9d58a2f9936a2e0434ac4a6"
+SRC_URI += "file://0001-test-Do-not-use-__GLIBC_PREREQ-unless-__GLIBC__-is-d.patch"
+SRC_URI[archive.sha256sum] = "94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f"
 
 GTKDOC_MESON_OPTION = "gtk_doc"
 
