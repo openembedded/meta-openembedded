@@ -75,4 +75,4 @@ FILES:${PN} += "${nonarch_base_libdir}/drbd \
 "
 FILES:${PN}-dbg += "${nonarch_base_libdir}/drbd/.debug"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True

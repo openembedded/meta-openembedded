@@ -10,7 +10,7 @@ SRC_URI = "git://git.openwrt.org/project/relayd.git;protocol=https;branch=master
 SRCREV = "708a76faa7a1f2f62af83303efea0eb760d99c62"
 PV = "0.0.1+git"
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 
 inherit cmake

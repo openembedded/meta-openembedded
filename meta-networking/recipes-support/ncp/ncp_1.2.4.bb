@@ -11,7 +11,7 @@ SRC_URI = "https://downloads.yoctoproject.org/mirror/sources/${BP}.tar.bz2"
 SRC_URI[sha256sum] = "6cfa72edd5f7717bf7a4a93ccc74c4abd89892360e2e0bb095a73c24b9359b88"
 
 UPSTREAM_CHECK_URI = "http://www.fefe.de/ncp/"
-UPSTREAM_VERSION_UNKNOWN = "1"
+UPSTREAM_VERSION_UNKNOWN = True
 
 EXTRA_OEMAKE = "\
     DIET= \

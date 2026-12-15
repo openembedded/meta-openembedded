@@ -13,7 +13,7 @@ SRC_URI = "git://github.com/gebi/libowfat;branch=master;protocol=https \
 SRCREV = "60da23b00a37fb2a5fff114eee5bb081d70cad62"
 PV = "0.34+git"
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 EXTRA_OEMAKE = "\
     DIET= \

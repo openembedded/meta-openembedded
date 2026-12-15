@@ -36,7 +36,7 @@ UPSTREAM_CHECK_REGEX = "postfix-(?P<pver>\d+(\.\d+)+)"
 
 S = "${UNPACKDIR}/postfix-${PV}"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 BBCLASSEXTEND = "native"
 

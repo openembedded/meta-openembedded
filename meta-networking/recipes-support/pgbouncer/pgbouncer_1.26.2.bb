@@ -21,7 +21,7 @@ DEPENDS = "libevent"
 
 inherit autotools-brokensep pkgconfig systemd update-rc.d useradd
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 EXTRA_AUTORECONF += "-I ${S}/lib/m4"
 

@@ -24,7 +24,7 @@ SRC_URI = "git://github.com/mininet/openflow;protocol=https;branch=master \
            file://0001-Link-in-libexecinfo-if-it-has-backtrace-API.patch \
 "
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 CVE_STATUS[CVE-2015-1611] = "not-applicable-config: Not referred to our implementation of openflow"
 CVE_STATUS[CVE-2015-1612] = "not-applicable-config: Not referred to our implementation of openflow"

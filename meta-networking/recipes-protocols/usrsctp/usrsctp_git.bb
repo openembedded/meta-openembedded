@@ -7,7 +7,7 @@ SRC_URI = "git://github.com/sctplab/usrsctp;protocol=https;branch=master \
           "
 
 
-UPSTREAM_CHECK_COMMITS = "1"
+UPSTREAM_CHECK_COMMITS = True
 
 inherit autotools pkgconfig
 

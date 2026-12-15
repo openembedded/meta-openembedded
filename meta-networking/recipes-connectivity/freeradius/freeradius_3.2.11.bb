@@ -303,4 +303,4 @@ RDEPENDS:${PN}-postgresql = "${PN}"
 RDEPENDS:${PN}-python = "${PN}"
 RDEPENDS:${PN}-unixodbc = "${PN}"
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
