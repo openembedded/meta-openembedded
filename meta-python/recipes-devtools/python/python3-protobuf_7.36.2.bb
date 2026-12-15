@@ -18,7 +18,7 @@ CVE_STATUS[CVE-2026-6409] = "cpe-incorrect: the vulnerability affects only the p
 
 # http://errors.yoctoproject.org/Errors/Details/184715/
 # Can't find required file: ../src/google/protobuf/descriptor.proto
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 DEPENDS += "protobuf"
 

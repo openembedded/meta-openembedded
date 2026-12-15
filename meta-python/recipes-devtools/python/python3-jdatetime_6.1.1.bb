@@ -13,7 +13,7 @@ SRC_URI = " \
 
 inherit python_setuptools_build_meta ptest
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 RDEPENDS:${PN} += " \
     python3-modules \

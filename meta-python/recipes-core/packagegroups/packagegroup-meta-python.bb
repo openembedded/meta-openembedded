@@ -544,4 +544,4 @@ RDEPENDS:packagegroup-meta-python3-ptest = "\
     python3-pyasn1-ptest \
 "
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True

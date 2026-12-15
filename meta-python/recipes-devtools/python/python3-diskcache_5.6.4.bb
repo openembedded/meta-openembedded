@@ -18,4 +18,4 @@ RDEPENDS:${PN} = "\
     python3-threading \
 "
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True

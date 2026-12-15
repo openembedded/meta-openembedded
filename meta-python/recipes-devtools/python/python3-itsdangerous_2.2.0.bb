@@ -8,7 +8,7 @@ SRC_URI[sha256sum] = "e0050c0b7da1eea53ffaf149c0cfbb5c6e2e2b69c4bef22c81fa6eb73e
 
 inherit pypi python_flit_core
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 RDEPENDS:${PN} += " \
     python3-simplejson \

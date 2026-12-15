@@ -32,6 +32,6 @@ do_compile:prepend() {
 
 # http://errors.yoctoproject.org/Errors/Details/184713/
 # python-native/python: can't open file 'setup.py': [Errno 2] No such file or directory
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 inherit setuptools3

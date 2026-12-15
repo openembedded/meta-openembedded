@@ -7,7 +7,7 @@ SRC_URI[sha256sum] = "1c3d4a568b4f4d615adfc2945b54596adffc14f955c9b435030b523622
 
 inherit pypi python_setuptools_build_meta
 
-CLEANBROKEN = "1"
+CLEANBROKEN = True
 
 RDEPENDS:${PN} += " \
     python3-dateutil \
