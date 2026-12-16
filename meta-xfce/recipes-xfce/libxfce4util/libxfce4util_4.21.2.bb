@@ -11,4 +11,4 @@ GTKDOC_MESON_OPTION = "gtk-doc"
 
 inherit xfce gtk-doc gobject-introspection vala
 
-SRC_URI[sha256sum] = "509e0ead3bc98c4f04b79069be7521b7cc35b63702262e148c5364b5a08e2e9a"
+SRC_URI[sha256sum] = "e90eac6ae3def53947917bd31a404fbeb3287375259a824a4927c175d7858895"
