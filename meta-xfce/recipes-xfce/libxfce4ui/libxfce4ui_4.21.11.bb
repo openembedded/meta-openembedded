@@ -20,7 +20,7 @@ REQUIRED_DISTRO_FEATURES = "${@bb.utils.contains('DISTRO_FEATURES', 'x11','openg
 
 # TODO: Check if 0001-... can go
 SRC_URI += " file://0001-libxfce4kbd-private-xfce4-keyboard-shortcuts.xml-fix.patch"
-SRC_URI[sha256sum] = "335b962a53058e2f560fc84f1bf1e4c4f2f5f88eeccb98900f329c48c469af39"
+SRC_URI[sha256sum] = "5840905d6d6ac08ea0b9f9150278ac909cef9491893636e4c3add4f16f83af7b"
 
 EXTRA_OEMESON = "-Dvala=disabled -Dvendor-info=${DISTRO}"
 
