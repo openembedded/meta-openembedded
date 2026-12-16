@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 inherit pypi python_setuptools_build_meta
 
-SRC_URI[sha256sum] = "38799a020795873a0292d5a0a9d427639f35d817c42e43d67de06c7cfe4b4b4c"
+SRC_URI[sha256sum] = "5904871e1779d85dbf44768ec8f3927c736816bc4a18ad824e2aa18e9e91623f"
 
 RDEPENDS:${PN} += "\
     python3-asyncio \
