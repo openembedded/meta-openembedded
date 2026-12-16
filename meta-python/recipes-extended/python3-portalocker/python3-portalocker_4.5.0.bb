@@ -4,7 +4,7 @@ LICENSE = "BSD-3-Clause"
 
 LIC_FILES_CHKSUM = "file://LICENSE;md5=152634da660a374ca18c0734ed07c63c"
 
-SRC_URI[sha256sum] = "7ac85bb2aa3c7873bf2ac72586fc6154afa4671ac786994a16617a6b7ccb3e5e"
+SRC_URI[sha256sum] = "80a98b111507da89685729816248e2d52e29fa78fd2523ae1b64b55817690fce"
 
 DEPENDS += "python3-setuptools-scm-native"
 
@@ -28,7 +28,9 @@ do_install_ptest() {
 	cp -rf ${S}/portalocker_tests/* ${D}${PTEST_PATH}/portalocker_tests/
 	rm -rf ${D}${PTEST_PATH}/portalocker_tests/test_combined.py
 	# the redis lock tests need fakeredis, which isn't packaged
-	rm -f ${D}${PTEST_PATH}/portalocker_tests/test_redis.py ${D}${PTEST_PATH}/portalocker_tests/test_redis_random_sleep.py
+	for t in test_redis test_redis_departure test_redis_hardening test_redis_own_ping test_redis_random_sleep; do
+		rm -f ${D}${PTEST_PATH}/portalocker_tests/$t.py
+	done
 	# test_readme.py runs the examples from README.md
 	install -m 0644 ${S}/README.md ${D}${PTEST_PATH}/
 }
