@@ -15,6 +15,7 @@ SRC_URI = "https://www.thekelleys.org.uk/dnsmasq/${@['archive/', ''][float(d.get
            file://dnsmasq-resolvconf.service \
            file://dnsmasq-noresolvconf.service \
            file://dnsmasq-resolved.conf \
+           file://CVE-2026-149676.patch \
 "
 SRC_URI[sha256sum] = "cc967771abdafeb43d10db18932d6b59fd4bed2c69c22acf8cb96aff6920d55f"
 
