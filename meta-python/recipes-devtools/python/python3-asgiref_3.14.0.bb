@@ -4,6 +4,8 @@ SECTION = "devel/python"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=f09eb47206614a4954c51db8a94840fa"
 
+SRC_URI += "file://0001-Bump-timeout-removal-to-after-v3.15.patch"
+
 SRC_URI[sha256sum] = "3304fce373d20fcfe5aa986f489e93981e8ef83a002c6fa2525d7a549048f928"
 
 export BUILD_SYS
