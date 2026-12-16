@@ -11,8 +11,7 @@ GTKDOC_MESON_OPTION = "gtk-doc"
 
 inherit xfce gtk-doc systemd
 
-SRC_URI += " file://0001-Handle-cases-where-there-are-no-plugins-gracefully.patch"
-SRC_URI[sha256sum] = "0f499f79a2a7ee49726a433584dd8a680d514101b72bd1b003360611ce1dc244"
+SRC_URI[sha256sum] = "bde729f23b80c9e021211978da8fe7628b64a04908ea461b826c234dae428705"
 
 INSANE_SKIP:${PN} = "dev-so"
 
