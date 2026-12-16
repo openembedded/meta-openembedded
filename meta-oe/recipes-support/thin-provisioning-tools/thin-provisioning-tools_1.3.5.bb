@@ -15,8 +15,8 @@ SRC_URI = " \
         '', d)} \
     "
 
-SRCREV = "b4db8332a7586985149b9545bb2592d4b274c99e"
-UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+SRCREV = "32d994b7be9a86749100d8c88267b97b1104a3f5"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 inherit cargo cargo-update-recipe-crates
 inherit pkgconfig siteinfo
