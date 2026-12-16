@@ -6,7 +6,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
 
 SRC_URI[sha256sum] = "d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28"
 
-SRC_URI += "file://run-ptest"
+SRC_URI += "file://run-ptest \
+            file://0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch \
+"
 
 CVE_PRODUCT = "tiangolo:fastapi"
 
