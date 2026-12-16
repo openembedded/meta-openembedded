@@ -11,7 +11,7 @@ SRCREV = "91732bdc0364e0bd0bc3a77dbedfa3a1dd330a1a"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
-inherit cargo cargo-update-recipe-crates
+inherit cargo cargo-update-recipe-crates ptest-cargo
 
 require ${BPN}-crates.inc
 
