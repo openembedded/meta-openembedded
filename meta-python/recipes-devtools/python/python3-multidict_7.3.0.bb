@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b5e9e27554f71f0f132919037cb967b2"
 
 inherit pypi python_setuptools_build_meta ptest-python-pytest
 
-SRC_URI[sha256sum] = "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
+SRC_URI[sha256sum] = "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
 
 RDEPENDS:${PN}-ptest += " \
     python3-objgraph \
