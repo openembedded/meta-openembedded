@@ -4,7 +4,7 @@ LICENSE = "BSL-1.0"
 LIC_FILES_CHKSUM = "file://LICENSE_1_0.txt;md5=e4224ccaecb14d942c71d31bef20d78c"
 
 SRC_URI = "git://github.com/rollbear/trompeloeil.git;branch=main;protocol=https;tag=${PV}"
-SRCREV = "eaeb89c1ce9d354b0ba7eb921fd5712cdbd78adf"
+SRCREV = "a0f2ba8947f39692d7ed5bba8df0cafaccb798bd"
 # PV carries the leading "v" (v49), and git URIs don't strip it, so the check
 # regex must capture the "v" too for the versions to compare equal.
 UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>v\d+)"
