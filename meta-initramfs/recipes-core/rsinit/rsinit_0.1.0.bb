@@ -20,6 +20,7 @@ INSANE_SKIP:${PN} += "already-stripped"
 PACKAGECONFIG ??= " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd', '', d)} \
     reboot \
+    dmverity \
 "
 
 PACKAGECONFIG[defaults] = ",--no-default-features"
