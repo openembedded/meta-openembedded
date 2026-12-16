@@ -26,8 +26,8 @@ SRC_URI = "\
     file://run-ptest \
     file://0001-test-Use-head-n-1-instead-of-head-1.patch \
 "
-SRCREV = "b20d802b3eb0a0f2c2ce5b8d7b62d27870d0fd87"
-UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+SRCREV = "b035573cfa412145bf079e40162e35e9a1920398"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 # In 8.3.0, conserver fails to build with uds and ipv6
 # https://github.com/bstansell/conserver/issues/112

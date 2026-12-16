@@ -5,24 +5,26 @@ Subject: [PATCH] test: Use head -n 1 instead of head -1
 
 head -1 is the obsolete historical form, which POSIX no longer
 specifies. BusyBox head rejects it ("head: invalid option -- '1'"), so
-the escapes, initdelay, log-prefix and protocol tests fail when the
-installed tests run on a BusyBox system.
+the escapes, initdelay, ipmi, log-prefix, protocol, root-runas and tls
+tests fail when the installed tests run on a BusyBox system.
 
-Upstream-Status: Pending
+Upstream-Status: Submitted [https://github.com/bstansell/conserver/pull/205]
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  test/lib.sh          | 2 +-
  test/t/escapes.sh    | 2 +-
  test/t/initdelay.sh  | 2 +-
+ test/t/ipmi.sh       | 4 ++--
  test/t/log-prefix.sh | 2 +-
  test/t/root-runas.sh | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+ test/t/tls.sh        | 2 +-
+ 7 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/test/lib.sh b/test/lib.sh
-index f2fc6f1..ee544fb 100644
+index 86bb218..e0da9b0 100644
 --- a/test/lib.sh
 +++ b/test/lib.sh
-@@ -87,7 +87,7 @@ wire() {
+@@ -97,7 +97,7 @@ wire() {
  # group_port: the port of the server's first group process
  group_port() {
      printf 'L login dev\nL groups\n' | wire "$PORT" |
@@ -57,6 +59,28 @@ index fead92d..f34101f 100644
  wait_for 10 grep -q '\] pid ' server.log
  f=`first`
  printf '\005cd\005c.' | con_in $f >/dev/null
+diff --git a/test/t/ipmi.sh b/test/t/ipmi.sh
+index 4cacce6..2a93a11 100644
+--- a/test/t/ipmi.sh
++++ b/test/t/ipmi.sh
+@@ -20,7 +20,7 @@ start_server c.cf || return
+ 
+ tries() { grep -c '\[i1\] on 127.0.0.1$' server.log; }
+ wait_for 10 test "`tries`" -ge 1
+-echo "-- logged: `grep '\[i1\] on ' server.log | strip_log | head -1`"
++echo "-- logged: `grep '\[i1\] on ' server.log | strip_log | head -n 1`"
+ 
+ echo "-- console -u while connecting"
+ con -u | tr -d '\r' | sed 's/  */ /g'
+@@ -36,7 +36,7 @@ echo "-- attached while connecting"
+ con_from waiting i1 | tr -d '\r'
+ 
+ echo "-- after the timeout"
+-grep 'connect timeout' server.log | strip_log | head -1
++grep 'connect timeout' server.log | strip_log | head -n 1
+ retried() { [ "`tries`" -ge 2 ]; }
+ wait_for 10 retried && echo "tried again" || echo "didn't try again"
+ 
 diff --git a/test/t/log-prefix.sh b/test/t/log-prefix.sh
 index f184570..249c09a 100644
 --- a/test/t/log-prefix.sh
@@ -80,3 +104,16 @@ index e4151f2..113e806 100644
  	sed 's/[0-9]*(/(/g'`
      printf '%-14s %s\n' "$f" "${r:-(didn't run)}"
  done
+diff --git a/test/t/tls.sh b/test/t/tls.sh
+index 34f0196..2e2d09f 100644
+--- a/test/t/tls.sh
++++ b/test/t/tls.sh
+@@ -43,7 +43,7 @@ try() {
+ 	# out on its first read or write, whichever comes first
+ 	_r="refused: SSL error after the handshake"
+     else
+-	_r="refused: `grep -v '^ *[0-9]*:error:' client.out | tr -d '\r' | head -1`"
++	_r="refused: `grep -v '^ *[0-9]*:error:' client.out | tr -d '\r' | head -n 1`"
+     fi
+     printf '%-32s %s\n' "$_what" "$_r"
+ }
