@@ -13,13 +13,13 @@ SRC_URI = "git://github.com/LINBIT/drbd-utils;name=drbd-utils;branch=9.36.x;prot
            ${@bb.utils.contains('DISTRO_FEATURES','usrmerge','file://0001-drbd-utils-support-usrmerge.patch','',d)} \
            file://0001-fix-the-hardcoded-legacy-helper-path.patch \
            "
-SRCREV_drbd-utils = "1089386bd64e03d7ea16b4040b5cf8b08d7680f3"
+SRCREV_drbd-utils = "dde7563092174ba246307db9d97e861623645705"
 SRCREV_drbd-headers = "4e1c1486d274c28878f1d2e98b6f9983f27fe9ca"
 
 SRCREV_FORMAT = "drbd-utils_drbd-headers"
 
 
-UPSTREAM_CHECK_URI = "https://github.com/LINBIT/drbd-utils/releases"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 SYSTEMD_SERVICE:${PN} = "drbd.service"
 SYSTEMD_AUTO_ENABLE = "disable"
