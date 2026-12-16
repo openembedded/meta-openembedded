@@ -10,7 +10,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=9abe2371333f4ab0e62402a486f308a5"
 
 SRC_URI = "git://github.com/laurencelundblade/QCBOR;protocol=https;branch=master;tag=v${PV}"
 
-SRCREV = "7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa"
+SRCREV = "d38b27141766c17f1a2e85747277d5c9af578452"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 
 inherit pkgconfig
