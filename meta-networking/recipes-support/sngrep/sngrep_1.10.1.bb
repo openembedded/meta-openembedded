@@ -17,7 +17,7 @@ DEPENDS = "\
 
 SRC_URI = "git://github.com/irontec/sngrep.git;protocol=https;branch=master;tag=v${PV} \
 "
-SRCREV = "3b5a62b27b1851784a9bd8d358828164f46d1793"
+SRCREV = "c1a183ff555636358a827e2cec3595ad10eabe31"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
