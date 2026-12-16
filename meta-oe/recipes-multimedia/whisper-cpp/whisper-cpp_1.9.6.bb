@@ -11,19 +11,36 @@ DEPENDS = "ggml"
 SRCREV = "96ec4d9823e9d0211944172da35f9f29134af990"
 SRC_URI = "git://github.com/ggml-org/whisper.cpp.git;protocol=https;branch=master;tag=v${PV} \
            file://0001-cmake-add-option-to-disable-building-talk-llama.patch \
+           file://run-ptest \
            "
 
-inherit cmake
+inherit cmake ptest
 
 EXTRA_OECMAKE = " \
     -DBUILD_SHARED_LIBS=ON \
     -DWHISPER_USE_SYSTEM_GGML=ON \
     -DWHISPER_BUILD_IS_DEV=OFF \
-    -DWHISPER_BUILD_TESTS=OFF \
+    -DWHISPER_BUILD_TESTS=${@bb.utils.contains('PTEST_ENABLED', '1', 'ON', 'OFF', d)} \
 "
 
 PACKAGECONFIG[ffmpeg] = "-DWHISPER_COMMON_FFMPEG=ON,-DWHISPER_COMMON_FFMPEG=OFF,ffmpeg"
 PACKAGECONFIG[sdl2] = "-DWHISPER_SDL2=ON -DWHISPER_BUILD_TALK_LLAMA=OFF,-DWHISPER_SDL2=OFF,virtual/libsdl2"
+
+do_configure:prepend() {
+    sed -i 's|\${PROJECT_SOURCE_DIR}/|${PTEST_PATH}/|' ${S}/tests/CMakeLists.txt
+}
+
+do_install_ptest() {
+    install -d ${D}${PTEST_PATH}/tests ${D}${PTEST_PATH}/models ${D}${PTEST_PATH}/samples
+    for t in test-common-utf8 test-whisper-buffer-loader test-whisper-zero-samples \
+             test-whisper-lang-detect-abort test-vad test-parakeet; do
+        install -m 0755 ${B}/bin/$t ${D}${PTEST_PATH}/tests/
+    done
+    for m in ggml-tiny ggml-parakeet-tdt ggml-parakeet-tdt-bad-nfft0 silero-v6.2.0-ggml; do
+        install -m 0644 ${S}/models/for-tests-$m.bin ${D}${PTEST_PATH}/models/
+    done
+    install -m 0644 ${S}/samples/jfk.wav ${D}${PTEST_PATH}/samples/
+}
 
 PACKAGES =+ "${PN}-cli ${PN}-server ${PN}-tools ${PN}-parakeet ${PN}-stream"
 
@@ -41,3 +58,5 @@ DEBIAN_NOAUTONAME:${PN}-server = "1"
 DEBIAN_NOAUTONAME:${PN}-tools = "1"
 DEBIAN_NOAUTONAME:${PN}-parakeet = "1"
 DEBIAN_NOAUTONAME:${PN}-stream = "1"
+
+RDEPENDS:${PN}-ptest += "${PN}-cli"

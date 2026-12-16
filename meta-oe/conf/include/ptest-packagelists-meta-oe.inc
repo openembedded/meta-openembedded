@@ -94,6 +94,7 @@ PTESTS_SLOW_META_OE = "\
     re2 \
     rocksdb \
     tbb \
+    whisper-cpp \
 "
 PTESTS_SLOW_META_OE:append:x86 = " kernel-selftest"
 PTESTS_SLOW_META_OE:append:x86-64 = " kernel-selftest"
