@@ -9,7 +9,7 @@ SRC_URI += " \
     file://0001-Warn-not-error-if-xsltproc-is-not-found.patch \
     file://cockpit.pam \
     "
-SRC_URI[sha256sum] = "1a3cfd15fa3faeebeaa70eb60ace47a16161ee3325d0a7d99134ba8320b1c8fc"
+SRC_URI[sha256sum] = "54dd59acf2183dd3e2f35c6417572d2aa68b4528b3c28aa91eb07da4def557bd"
 
 UPSTREAM_CHECK_URI = "https://github.com/cockpit-project/cockpit/tags"
 UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)*)"
