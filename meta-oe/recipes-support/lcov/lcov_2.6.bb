@@ -8,13 +8,6 @@ HOMEPAGE = "https://github.com/linux-test-project/lcov"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
 
-# lcov 2.5's "make install" target now depends on a Sphinx-generated doc step
-# (docs/_build/man and docs/_build/html); the pre-built man pages shipped by
-# 2.4 are gone. lcov 2.4 packaged man pages, so preserve that by building them
-# with Sphinx at build time. The html step (install forces "man html") uses the
-# sphinx_rtd_theme, hence the theme dependency too.
-DEPENDS += "python3-sphinx-native python3-sphinx-rtd-theme-native"
-
 SRC_URI = "https://github.com/linux-test-project/lcov/releases/download/v${PV}/lcov-${PV}.tar.gz \
            file://0001-docs-Do-not-run-sphinx-build-goals-in-parallel.patch \
            "
@@ -22,6 +15,11 @@ SRC_URI[sha256sum] = "67a45db99b8ef0260c3fac9a2e3749fd8fa350a15e235dd3c29b356d97
 
 UPSTREAM_CHECK_URI = "https://github.com/linux-test-project/lcov/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+(\.\d+)+)$"
+
+PACKAGECONFIG ??= ""
+PACKAGECONFIG[doc] = ",LCOV_NO_DOC=1,python3-sphinx-native python3-sphinx-rtd-theme-native"
+
+EXTRA_OEMAKE += "${PACKAGECONFIG_CONFARGS}"
 
 do_install() {
     # Pass the runtime PREFIX and the staging DESTDIR separately. lcov's
@@ -78,5 +76,7 @@ RDEPENDS:${PN}:append:class-target = " \
     gcov \
     gcov-symlinks \
 "
+
+FILES:${PN}-doc += "${datadir}/${BPN}/html"
 
 BBCLASSEXTEND = "native nativesdk"
