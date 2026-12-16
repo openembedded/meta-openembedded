@@ -31,7 +31,9 @@ do_install() {
     # The upstream test suite is shipped under ${datadir}/lcov/tests and is
     # not needed at runtime. Its shell scripts pull in unwanted file-rdeps on
     # /bin/bash, /usr/bin/bash and /bin/env, so drop it from the package.
-    rm -rf ${D}${datadir}/lcov/tests
+    rm -rf ${D}${datadir}/${BPN}/tests
+    # The same goes for the examples.
+    rm -rf ${D}${datadir}/${BPN}/example
 }
 
 RDEPENDS:${PN} += " \
