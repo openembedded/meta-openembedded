@@ -18,10 +18,11 @@ DEPENDS += "${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)}"
 RDEPENDS:${PN} = "acl"
 
 SRC_URI = " \
-    git://github.com/storaged-project/udisks.git;branch=master;protocol=https \
+    git://github.com/storaged-project/udisks.git;branch=2.12.x-branch;protocol=https;tag=udisks-${PV} \
     file://0001-Makefile.am-Dont-include-buildpath.patch \
 "
-SRCREV = "a0c93953d483f259164fb284d03691f11fe28009"
+SRCREV = "e6a8f1a91c13e08b9bc7584ded04e3f6a83a425f"
+UPSTREAM_CHECK_GITTAGREGEX = "^udisks-(?P<pver>\d+(\.\d+)+)$"
 
 CVE_PRODUCT = "udisks"
 
