@@ -31,9 +31,10 @@ SRC_URI = " \
 	git://gitlab.gnome.org/GNOME/libglnx.git;protocol=https;branch=master;name=libglnx;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/subprojects/libglnx \
 	git://gitlab.gnome.org/GNOME/gvdb.git;protocol=https;branch=main;name=gvdb;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/subprojects/gvdb \
 	file://0001-meson.build-add-a-hack-for-crosscompile.patch \
+	file://0001-document-portal-fuse-include-glnx-macros.h-for-musl-.patch \
 "
 
-SRCREV_main = "1d20fadc304f6601452b5db65ed91197dba77041"
+SRCREV_main = "0340706c212713ed76c5303417dea4c6ebd8edca"
 
 # this revision comes from subprojects/libglnx.wrap file of the main source repo
 SRCREV_libglnx = "ff64d52116ae74f0d25e24f089db28921ea171ff"
@@ -41,6 +42,8 @@ SRCREV_libglnx = "ff64d52116ae74f0d25e24f089db28921ea171ff"
 SRCREV_gvdb = "c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab"
 
 SRCREV_FORMAT = "main"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 FILES:${PN} += "${libdir}/systemd ${datadir}/dbus-1"
 
