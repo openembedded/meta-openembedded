@@ -1,13 +1,14 @@
 DESCRIPTION = "FastCGI is a protocol for interfacing interactive programs with a web server."
 HOMEPAGE = "http://www.fastcgi.com"
 LICENSE = "OML"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=e3aacac3a647af6e7e31f181cda0a06a"
+LIC_FILES_CHKSUM = "file://LICENSE.md;md5=e3aacac3a647af6e7e31f181cda0a06a"
 
-SRCREV = "47f2c03b7771f0ef61d887734ef91e6fa747f837"
+SRCREV = "a4cf5424e9b27e61050f87a7871774ae6f115c1a"
 
 SRC_URI = "git://github.com/FastCGI-Archives/fcgi2.git;protocol=https;branch=master;tag=${PV} \
           "
 
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 inherit autotools
 
