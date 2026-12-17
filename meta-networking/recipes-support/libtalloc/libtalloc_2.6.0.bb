@@ -14,7 +14,10 @@ SRC_URI = "https://www.samba.org/ftp/talloc/talloc-${PV}.tar.gz \
            file://0002-Fix-pyext_PATTERN-for-cross-compilation.patch \
            file://run-ptest \
 "
-SRC_URI[sha256sum] = "912afa237510ae542a7733998eb18a12bcda35ab6729c8e2ddb43e8d0ebab007"
+SRC_URI[sha256sum] = "26e4cfaaf37ef924b453079fcc08ef5deb612caf6579b11fe29ebedd6f60d93d"
+
+UPSTREAM_CHECK_URI = "https://www.samba.org/ftp/talloc/"
+UPSTREAM_CHECK_REGEX = "talloc-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
 
 inherit waf-samba pkgconfig ptest
 
