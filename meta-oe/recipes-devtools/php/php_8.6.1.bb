@@ -32,7 +32,7 @@ UPSTREAM_CHECK_REGEX = "releases/tag/php-(?P<pver>\d+(\.\d+)+)"
 
 S = "${UNPACKDIR}/php-${PV}"
 
-SRC_URI[sha256sum] = "9e233e38999a89f351a33ae6a7276d1caf5addcba11e09e3bbe3a8d25f411ff1"
+SRC_URI[sha256sum] = "852d0ef985a1aec95c89c68be9c1a09f7c0d1f87f1305984c0441d3a098b2808"
 
 CVE_PRODUCT = "php:php php_group:php"
 
