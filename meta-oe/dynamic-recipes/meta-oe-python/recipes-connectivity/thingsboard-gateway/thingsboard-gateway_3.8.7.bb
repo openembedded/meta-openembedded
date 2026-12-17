@@ -7,12 +7,9 @@ HOMEPAGE = "https://thingsboard.io/"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
 
-SRC_URI = "git://github.com/thingsboard/${BPN};protocol=https;branch=master;tag=${PV}"
-SRCREV = "0ee58ef72ec608aa2f321d1cf0fd6a30901529be"
+inherit pypi setuptools3
 
-UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
-
-inherit setuptools3
+SRC_URI[sha256sum] = "6f9f602aecc57706434ad292144d62175f7fb788e563e5400c4a227cde0f4da0"
 
 RDEPENDS:${PN} += " python3-jsonpath-rw \
                     python3-regex \
