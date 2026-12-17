@@ -24,7 +24,7 @@ DEPENDS += "ctags-native"
 
 PACKAGECONFIG ?= "\
     async openssl tcp \
-    ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)} \
+    ${@'tests' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
 "
 PACKAGECONFIG[async] = "--enable-async,--disable-async"
 PACKAGECONFIG[gnutls] = "--with-gnutls,--without-gnutls,gnutls,,,openssl mbedtls wolfssl"
@@ -43,7 +43,7 @@ EXTRA_OECONF = "\
 "
 
 python () {
-    if d.getVar('PTEST_ENABLED') == "1":
+    if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False):
         d.setVar('DISABLE_STATIC', '')
 }
 

@@ -173,7 +173,7 @@ do_install:append() {
 
 do_install_ptest:append() {
     # Add kernel modules to the ptest script
-    if [ ${PTEST_ENABLED} = "1" ]; then
+    if ${@'true' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else 'false'}; then
         sed -i -e 's:@@FIREWALLD_KERNEL_MODULES@@:${FIREWALLD_KERNEL_MODULES}:g' \
             ${D}${PTEST_PATH}/run-ptest
     fi

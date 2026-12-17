@@ -65,7 +65,7 @@ FILES:${PN}-zsh-completion += "${datadir}/zsh/"
 #RDEPENDS:${PN}-zsh-completion += "zsh"
 
 RDEPENDS:${PN}-ptest = "libcheck"
-DEPENDS += "${@bb.utils.contains('PTEST_ENABLED', '1', 'libcheck', '', d)}"
+DEPENDS += "${@'libcheck' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 TESTDIR = "tests"
 do_compile_ptest () {
