@@ -14,7 +14,9 @@ SRC_URI = "git://github.com/kraxel/fbida;protocol=https;branch=master;tag=${GITT
            file://fix-preprocessor.patch \
            file://support-jpeg-turbo.patch \
 "
-SRCREV = "a0d75fbab3ea01bf5b36f813f0ec0d1bfa2db745"
+SRCREV = "b897587a376e2f6ccda43aa7cf181c41559ebe66"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^${BPN}-(?P<pver>\d+(\.\d+)+)-\d+$"
 
 inherit meson pkgconfig
 
