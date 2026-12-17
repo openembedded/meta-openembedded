@@ -30,7 +30,7 @@ EXTRA_OECMAKE = "\
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[openssl] = "-DUPNP_ENABLE_OPEN_SSL=ON,-DUPNP_ENABLE_OPEN_SSL=OFF,openssl"
 
-DEPENDS += "${@bb.utils.contains('PTEST_ENABLED', '1', 'googletest python3-pytest-native', '', d)}"
+DEPENDS += "${@'googletest python3-pytest-native' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 # Most tests use internal symbols and only link against the static
 # libraries, which share a CMake export set with the shared ones, so the
