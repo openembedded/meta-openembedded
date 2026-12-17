@@ -21,16 +21,16 @@ DEPENDS = " \
     libpcre2 \
     xxhash \
 "
-DEPENDS += "${@bb.utils.contains('PTEST_ENABLED', '1', 'cmocka', '', d)}"
+DEPENDS += "${@'cmocka' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[cbor] = "-DCMAKE_DISABLE_FIND_PACKAGE_CBOR=OFF,-DCMAKE_DISABLE_FIND_PACKAGE_CBOR=ON,libcbor"
 
 EXTRA_OECMAKE = "-DCMAKE_BUILD_TYPE=Release"
-EXTRA_OECMAKE += " ${@bb.utils.contains('PTEST_ENABLED', '1', '-DENABLE_TESTS=ON -DENABLE_VALGRIND_TESTS=OFF', '', d)}"
+EXTRA_OECMAKE += " ${@'-DENABLE_TESTS=ON -DENABLE_VALGRIND_TESTS=OFF' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 do_compile:prepend () {
-    if [ ${PTEST_ENABLED} = "1" ]; then
+    if ${@'true' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else 'false'}; then
         sed -i -e 's|${S}|${PTEST_PATH}|g' ${B}/tests/tests_config.h
         sed -i -e 's|${B}|${PTEST_PATH}|g' ${B}/tests/tests_config.h
     fi

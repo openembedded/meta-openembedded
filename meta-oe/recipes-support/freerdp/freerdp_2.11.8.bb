@@ -45,7 +45,7 @@ EXTRA_OECMAKE += " \
 
 PACKAGECONFIG ??= " \
     ${@bb.utils.filter('DISTRO_FEATURES', 'directfb pam pulseaudio wayland x11', d)}\
-    ${@bb.utils.contains('PTEST_ENABLED', '1', 'test', '', d)} \
+    ${@'test' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
     alsa gstreamer cups pcsc server \
 "
 

@@ -15,7 +15,7 @@ UPSTREAM_CHECK_GITTAGREGEX = "${BPN}-(?P<pver>\d+(\.\d+)+)"
 
 inherit cmake ptest
 
-EXTRA_OECMAKE += "${@bb.utils.contains('PTEST_ENABLED', '1', '-DCMAKE_BUILD_TYPE=Debug -DUNIT_TESTING=ON', '', d)}"
+EXTRA_OECMAKE += "${@'-DCMAKE_BUILD_TYPE=Debug -DUNIT_TESTING=ON' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 # Use -Wl,wrap linker flag, which does not work with LTO
 LTO = ""
 

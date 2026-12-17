@@ -11,7 +11,7 @@ DEPENDS += "gzip-native \
             libbpf \
             xxd-native \
             "
-DEPENDS += "${@bb.utils.contains('PTEST_ENABLED', '1', 'pahole-native llvm-native zip-native', '', d)}"
+DEPENDS += "${@'pahole-native llvm-native zip-native' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 SRC_URI = "git://github.com/iovisor/bpftrace;branch=release/0.27.x;protocol=https;tag=v${PV} \
            file://run-ptest \
@@ -40,7 +40,7 @@ export DEBUG_PREFIX_MAP
 DEBUG_PREFIX_MAP:remove = "-fcanon-prefix-map"
 
 PACKAGECONFIG ?= " \
-        ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)} \
+        ${@'tests' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
         ${@bb.utils.contains("DISTRO_FEATURES", "systemd", "systemd", "", d)} \
         "
 
@@ -90,5 +90,5 @@ INHIBIT_PACKAGE_STRIP_FILES += "\
     ${PKGD}${PTEST_PATH}/tests/testprogs/uprobe_test \
 "
 
-WARN_QA:append = "${@bb.utils.contains('PTEST_ENABLED', '1', ' buildpaths', '', d)}"
-ERROR_QA:remove = "${@bb.utils.contains('PTEST_ENABLED', '1', 'buildpaths', '', d)}"
+WARN_QA:append = "${@' buildpaths' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
+ERROR_QA:remove = "${@'buildpaths' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"

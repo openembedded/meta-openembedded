@@ -57,7 +57,7 @@ CXXFLAGS:append:mipsarcho32 = " -latomic"
 CXXFLAGS:append:riscv32 = " -latomic"
 
 # The ptests are not buildable now that pkgconf is being used, disable until fixed.
-PTEST_ENABLED = "0"
+PTEST_ENABLED = False
 
 do_compile_ptest() {
 	mkdir -p "${B}/${TEST_SRC_DIR}"

@@ -20,7 +20,7 @@ EXTRA_OECONF = "--enable-memtrace --enable-automated --enable-basic --enable-con
 
 TESTBIN = "/CUnit/Sources/Test/test_cunit"
 
-PACKAGECONFIG ?= "${@bb.utils.contains('PTEST_ENABLED', '1', 'test','', d)} \
+PACKAGECONFIG ?= "${@'test' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
                  "
 
 PACKAGECONFIG[test] = "--enable-test,,,"

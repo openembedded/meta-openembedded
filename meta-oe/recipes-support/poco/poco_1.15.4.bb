@@ -74,7 +74,7 @@ PACKAGECONFIG[SevenZip] = "-DENABLE_SEVENZIP=ON,-DENABLE_SEVENZIP=OFF"
 
 EXTRA_OECMAKE = "-DCMAKE_BUILD_TYPE=RelWithDebInfo -DPOCO_UNBUNDLED=ON \
                   -DLIB_SUFFIX=${@d.getVar('baselib').replace('lib', '')} \
-                 ${@bb.utils.contains('PTEST_ENABLED', '1', '-DENABLE_TESTS=ON ', '', d)}"
+                 ${@'-DENABLE_TESTS=ON ' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 # For the native build we want to use the bundled version
 EXTRA_OECMAKE:append:class-native = " -DPOCO_UNBUNDLED=OFF"

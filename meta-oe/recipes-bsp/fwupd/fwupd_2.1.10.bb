@@ -41,7 +41,7 @@ USERADD_PARAM:${PN} = "--system --no-create-home --user-group --home-dir ${local
 
 PACKAGECONFIG ??= "\
     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd', '', d)} \
-    ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)} \
+    ${@'tests' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
     ${@bb.utils.filter('DISTRO_FEATURES', 'bluetooth polkit', d)} \
     ${@bb.utils.contains_any('TARGET_ARCH', 'i386 i486 i586 i686 x86_64', 'hsi', '', d)} \
     gnutls \

@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b5c31eb512bdf3cb11ffd5713963760"
 SRCREV = "927f5d53caf8111721e734cf24724686bb745f55"
 
 SRC_URI = "git://github.com/google/re2.git;branch=main;protocol=https;tag=2025-11-05 \
-           ${@bb.utils.contains('PTEST_ENABLED', '1', 'file://run-ptest', '', d)} \
+           ${@'file://run-ptest' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
           "
 
 UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(-\d+)+)"
@@ -19,14 +19,14 @@ UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(-\d+)+)"
 # genuinely newer upstream tag still shows up as KNOWN_BROKEN.
 UPSTREAM_VERSION_UNKNOWN = True
 
-DEPENDS = "abseil-cpp ${@bb.utils.contains('PTEST_ENABLED', '1', 'gtest googlebenchmark', '', d)}"
+DEPENDS = "abseil-cpp ${@'gtest googlebenchmark' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 
 inherit cmake ptest
 RDEPENDS:${PN}-ptest += "cmake sed"
 
 EXTRA_OECMAKE += " \
 	-DBUILD_SHARED_LIBS=ON \
-	${@bb.utils.contains('PTEST_ENABLED', '1', '-DRE2_BUILD_TESTING=ON', '-DRE2_BUILD_TESTING=OFF', d)} \
+	${@'-DRE2_BUILD_TESTING=ON' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else '-DRE2_BUILD_TESTING=OFF'} \
 "
 # | riscv32-yoe-linux-ld.lld: error: undefined reference: __atomic_load_8
 # | >>> referenced by libtesting.so (disallowed by --no-allow-shlib-undefined)

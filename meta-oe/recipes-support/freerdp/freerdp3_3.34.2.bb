@@ -20,7 +20,7 @@ PACKAGECONFIG ??= " \
     ${@bb.utils.filter('DISTRO_FEATURES', 'pam pulseaudio wayland x11', d)} \
     ${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'commercial', 'ffmpeg', '', d)} \
     gstreamer cups pcsc \
-    ${@bb.utils.contains('PTEST_ENABLED', '1', 'test', '', d)} \
+    ${@'test' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''} \
 "
 
 EXTRA_OECMAKE = " \

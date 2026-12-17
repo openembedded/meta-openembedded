@@ -52,7 +52,7 @@ RDEPENDS:${PN}-ptest += "${PN}-dev"
 INSANE_SKIP:${PN}-ptest += "dev-deps"
 
 # The ptests are not buildable now that pkgconf is being used, disable until fixed.
-PTEST_ENABLED = "0"
+PTEST_ENABLED = False
 
 PTEST_EXTRA_ARGS = "top_srcdir=${S} top_builddir=${B}"
 

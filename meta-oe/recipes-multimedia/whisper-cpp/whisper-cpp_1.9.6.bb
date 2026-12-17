@@ -20,7 +20,7 @@ EXTRA_OECMAKE = " \
     -DBUILD_SHARED_LIBS=ON \
     -DWHISPER_USE_SYSTEM_GGML=ON \
     -DWHISPER_BUILD_IS_DEV=OFF \
-    -DWHISPER_BUILD_TESTS=${@bb.utils.contains('PTEST_ENABLED', '1', 'ON', 'OFF', d)} \
+    -DWHISPER_BUILD_TESTS=${@'ON' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else 'OFF'} \
 "
 
 PACKAGECONFIG[ffmpeg] = "-DWHISPER_COMMON_FFMPEG=ON,-DWHISPER_COMMON_FFMPEG=OFF,ffmpeg"

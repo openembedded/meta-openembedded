@@ -5,8 +5,8 @@ CVE_PRODUCT = "mariadb:mariadb"
 inherit ptest
 inherit useradd
 
-SRC_URI += "${@bb.utils.contains('PTEST_ENABLED', '1', 'file://run-ptest', '', d)}"
-DEPENDS += "${@bb.utils.contains('PTEST_ENABLED', '1', 'rsync-native', '', d)}"
+SRC_URI += "${@'file://run-ptest' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
+DEPENDS += "${@'rsync-native' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 RDEPENDS:${PN}-ptest += "cmake sed perl-module-test-more"
 
 do_install_ptest () {

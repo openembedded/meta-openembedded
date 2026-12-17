@@ -19,7 +19,7 @@ UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+\.\d+\.\d+)"
 
 inherit cmake ptest pkgconfig
 
-EXTRA_OECMAKE = "${@bb.utils.contains('PTEST_ENABLED', '1', '-DBUILD_TESTS=ON', '-DBUILD_TESTS=OFF', d)} \
+EXTRA_OECMAKE = "${@'-DBUILD_TESTS=ON' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else '-DBUILD_TESTS=OFF'} \
                  -DCMAKE_SKIP_RPATH=ON \
 "
 

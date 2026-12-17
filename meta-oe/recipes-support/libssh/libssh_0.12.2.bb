@@ -19,7 +19,7 @@ CVE_PRODUCT = "libssh:libssh"
 
 inherit cmake ptest
 
-PACKAGECONFIG ??= "gcrypt ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)}"
+PACKAGECONFIG ??= "gcrypt ${@'tests' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 PACKAGECONFIG[gssapi] = "-DWITH_GSSAPI=1, -DWITH_GSSAPI=0, krb5, "
 PACKAGECONFIG[gcrypt] = "-DWITH_GCRYPT=1, -DWITH_GCRYPT=0, libgcrypt, "
 PACKAGECONFIG[tests] = "-DUNIT_TESTING=1, -DUNIT_TESTING=0, cmocka"
@@ -34,7 +34,7 @@ EXTRA_OECMAKE = " \
     "
 
 do_compile:prepend () {
-    if [ ${PTEST_ENABLED} = "1" ]; then
+    if ${@'true' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else 'false'}; then
         sed -i -e 's|${B}|${PTEST_PATH}|g' ${B}/config.h
         sed -i -e 's|${S}|${PTEST_PATH}|g' ${B}/config.h
     fi

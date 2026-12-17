@@ -27,7 +27,7 @@ INITSCRIPT_NAME:${PN} = "minicoredumper"
 INITSCRIPT_PARAMS:${PN} = "defaults 89"
 
 EXTRA_OECONF:append = " \
-    ${@bb.utils.contains('PTEST_ENABLED', '1', '--with-minicoredumper_demo', '--without-libminicoredumper', d)} \
+    ${@'--with-minicoredumper_demo' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else '--without-libminicoredumper'} \
 "
 do_install:append() {
     rmdir ${D}${localstatedir}/run
