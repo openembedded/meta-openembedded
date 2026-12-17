@@ -11,7 +11,7 @@ inherit pypi python_setuptools_build_meta ptest-python-pytest
 
 # Uncomment this line to enable all the optional features.
 PACKAGECONFIG ?= ""
-PACKAGECONFIG:append = "${@bb.utils.contains('PTEST_ENABLED', '1', ' cli', '', d)}"
+PACKAGECONFIG:append = "${@' cli' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
 PACKAGECONFIG[cli] = ",,,python3-click"
 
 RDEPENDS:${PN}-ptest += "\
