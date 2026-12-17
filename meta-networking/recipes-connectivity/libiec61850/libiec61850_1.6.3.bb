@@ -12,11 +12,13 @@ HOMEPAGE = "http://libiec61850.com"
 SECTION = "console/network"
 LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
-SRCREV = "6e7a603c771d6124cd3cafea7ec38b7e0f2e7aaf"
+SRCREV = "852d5ec6b7b434e9c7ddd1869a1959482cbe41a8"
 
 SRC_URI = "git://github.com/mz-automation/${BPN}.git;branch=v1.6_develop;protocol=https;tag=v${PV} \
            file://0001-pyiec61850-Use-CMAKE_INSTALL_LIBDIR-from-GNUInstallD.patch \
 "
+
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 
 inherit cmake pkgconfig siteinfo
