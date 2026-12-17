@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=b52f2d57d10c4f7ee67a7eb9615d5d24"
 
 CVE_PRODUCT = "svglib"
 
-SRC_URI[sha256sum] = "d7c908f6c942ba0b60f494939a80a6f5db35d28f73dffcfbc4ecabc58a2c6394"
+SRC_URI[sha256sum] = "5b8cb5ccde74b19eb5879dafe26e0046a71bef64571f4665618009fdf3757a29"
 
 inherit pypi python_hatchling
 
