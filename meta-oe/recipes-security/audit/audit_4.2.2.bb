@@ -104,4 +104,4 @@ do_install:append() {
     install -d -m 0700 ${D}${localstatedir}/spool/audit
 }
 
-CVE_PRODUCT = "linux:audit"
+CVE_PRODUCT = "linux:audit linux_audit_project:linux_audit"
