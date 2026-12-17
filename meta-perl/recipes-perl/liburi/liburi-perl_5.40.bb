@@ -34,6 +34,7 @@ do_install:prepend() {
 RDEPENDS:${PN} += "\
     libmime-base32-perl \
     perl-module-base \
+    perl-module-carp \
     perl-module-constant \
     perl-module-integer \
     perl-module-mime-base64 \

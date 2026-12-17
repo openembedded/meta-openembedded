@@ -32,6 +32,8 @@ RDEPENDS:${PN} = " \
     perl-module-io-socket \
     perl-module-io-socket-ip \
     perl-module-mime-base64 \
+    perl-module-perlio \
+    perl-module-perlio-encoding \
     perl-module-scalar-util \
     perl-module-test-more \
     perl-module-time-local \

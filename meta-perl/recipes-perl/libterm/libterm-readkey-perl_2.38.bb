@@ -26,7 +26,10 @@ DEPENDS = "libterm-readkey-perl-native"
 
 inherit cpan ptest-perl
 
-RDEPENDS:${PN} += "perl-module-dynaloader"
+RDEPENDS:${PN} += "\
+    perl-module-dynaloader \
+    perl-module-exporter \
+"
 
 RDEPENDS:${PN}-ptest += " \
     perl-module-test-more \
