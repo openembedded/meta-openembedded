@@ -51,7 +51,7 @@ RDEPENDS:${PN} += " \
 "
 
 python __anonymous() {
-    if d.getVar("PTEST_ENABLED") == "1":
+    if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False):
         d.appendVar("SRC_URI", "git://github.com/brgl/gpio-sysfs-compat-tests;protocol=https;branch=main;destsuffix=tests;name=tests")
         d.setVar("SRCREV_tests", "2882af358480afcf7eed85584cddd560d6673637")
 }
