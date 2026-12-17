@@ -9,7 +9,7 @@ SRCREV = "53390b72d605efddbd7385e6fcfcef592e9d82c0"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^release-(?P<pver>\d+(\.\d+)+)$"
 
-inherit cmake pkgconfig
+inherit cmake pkgconfig dlopen-rdepends
 
 PACKAGECONFIG ?= "flac wave vorbis"
 PACKAGECONFIG[opus] = "-DSDLMIXER_OPUS=ON -DSDLMIXER_OPUS_SHARED=ON, -DSDLMIXER_OPUS=OFF,opusfile"

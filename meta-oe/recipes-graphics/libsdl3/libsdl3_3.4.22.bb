@@ -22,7 +22,7 @@ S = "${UNPACKDIR}/SDL3-${PV}"
 
 SRC_URI[sha256sum] = "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
 
-inherit cmake lib_package binconfig-disabled pkgconfig upstream-version-is-even
+inherit cmake lib_package binconfig-disabled pkgconfig upstream-version-is-even dlopen-rdepends
 
 CVE_PRODUCT = "simple_directmedia_layer sdl"
 
@@ -75,3 +75,5 @@ CFLAGS:append:class-native = " -DNO_SHARED_MEMORY"
 FILES:${PN} += "${datadir}/licenses/SDL3/LICENSE.txt"
 
 BBCLASSEXTEND = "native nativesdk"
+
+DLOPEN_DEPENDS_IGNORE_FEATURES = "egl-es-pvr storage-steam"

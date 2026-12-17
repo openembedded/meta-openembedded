@@ -16,6 +16,6 @@ EXTRA_OECMAKE += "-DSDLIMAGE_JXL=ON"
 PACKAGECONFIG ?= ""
 PACKAGECONFIG[av1] = "-DSDLIMAGE_AVIF=ON,-DSDLIMAGE_AVIF=OFF,libavif"
 
-inherit cmake pkgconfig
+inherit cmake pkgconfig dlopen-rdepends
 
 FILES:${PN} += "${datadir}/licenses"
