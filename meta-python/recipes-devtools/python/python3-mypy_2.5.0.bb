@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=572a4af76db6990f02b2d82f387ea10f"
 
 inherit pypi python_setuptools_build_meta
 
-SRC_URI[sha256sum] = "63b590965691e540a335fa74dadf31a7069142f6b72e234689bbd244edf55623"
+SRC_URI[sha256sum] = "98b7f06ae06aa27862e051eb6ac72292f23f6dc2db0a38086febec62d4256ad6"
 
 BBCLASSEXTEND = "native nativesdk"
 
