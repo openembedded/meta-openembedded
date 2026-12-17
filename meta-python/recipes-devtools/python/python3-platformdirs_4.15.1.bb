@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/platformdirs/platformdirs"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ea4f5a41454746a9ed111e3d8723d17a"
 
-SRC_URI[sha256sum] = "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+SRC_URI[sha256sum] = "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
 
 inherit pypi python_hatchling ptest-python-pytest
 
@@ -12,6 +12,7 @@ SRC_URI += "file://run-ptest"
 DEPENDS += " \
     python3-hatch-fancy-pypi-readme-native \
     python3-hatch-vcs-native \
+    python3-python-sbom-backend-native \
     python3-python-sbom-native \
 "
 
