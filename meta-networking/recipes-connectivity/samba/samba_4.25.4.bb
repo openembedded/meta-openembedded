@@ -35,7 +35,7 @@ SRC_URI:append:libc-musl = " \
            file://samba-4.3.9-remove-getpwent_r.patch \
            "
 
-SRC_URI[sha256sum] = "c16093f019b82c36b18e261d7719e6ccb3a9cbe4c86da3c94f2474f7629f0f34"
+SRC_URI[sha256sum] = "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355"
 
 UPSTREAM_CHECK_URI = "https://download.samba.org/pub/samba/stable/"
 UPSTREAM_CHECK_REGEX = "samba\-(?P<pver>\d+\.\d+(\.\d+)+).tar.gz"
