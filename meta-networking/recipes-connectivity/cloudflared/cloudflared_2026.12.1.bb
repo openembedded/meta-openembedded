@@ -12,7 +12,7 @@ SRC_URI = "git://github.com/cloudflare/cloudflared.git;protocol=https;branch=mas
            file://cloudflared.service \
            file://default \
            "
-SRCREV = "735442ba3f83806cb7e9c350d94b1b3904de1638"
+SRCREV = "95a2e917c062e198555acd6c3f541636cbf0010a"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d{4}\.\d+\.\d+)$"
 
