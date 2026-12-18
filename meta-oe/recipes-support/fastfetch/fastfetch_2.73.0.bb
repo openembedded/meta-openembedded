@@ -10,12 +10,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2090e7d93df7ad5a3d41f6fb4226ac76"
 
 DEPENDS = "yyjson"
 
-SRC_URI = "git://github.com/fastfetch-cli/fastfetch.git;protocol=https;branch=master;tag=${PV} \
-           file://0001-CMake-Only-use-copy-dt-needed-entries-if-the-linker-.patch \
-           file://0002-users-Map-endutxent-to-endutent-when-utmpx.h-is-unav.patch \
-           file://0003-CMake-links-libxcb-and-libX11-explicitly-when-not-us.patch \
-           "
-SRCREV = "27b8f8bb21f19241b7b68f79af49f35ad61f4edc"
+SRC_URI = "git://github.com/fastfetch-cli/fastfetch.git;protocol=https;branch=master;tag=${PV}"
+SRCREV = "189cc35a8b51be452cedac13b1147976176b47d3"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 inherit cmake pkgconfig
 
