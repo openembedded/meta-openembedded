@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/platformdirs/platformdirs"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ea4f5a41454746a9ed111e3d8723d17a"
 
-SRC_URI[sha256sum] = "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+SRC_URI[sha256sum] = "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
 
 inherit pypi python_hatchling ptest-python-pytest
 
