@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = " \
     file://src/python_sbom/_validate/schemas/LICENSE;md5=68aefe2439be54463bf213af4ca4d678 \
 "
 
-SRC_URI[sha256sum] = "421c17401046b3eeafb5b46cdac1ff3b5d56664ea63fb2b0155977fe11c54898"
+SRC_URI[sha256sum] = "fdafa03cb556cf8132b78acbe9a033c56055d3a79e062d7666a5c37da502c4ff"
 
 PYPI_PACKAGE = "python-sbom"
 
