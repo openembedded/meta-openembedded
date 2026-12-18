@@ -8,7 +8,9 @@ DEPENDS = "autoconf-archive libsigc++-2.0 curl cppunit libtool libtorrent ncurse
 SRC_URI = "git://github.com/rakshasa/rtorrent;branch=master;protocol=https;tag=v${PV} \
            "
 
-SRCREV = "d6161bc56fab64dd2a6e4e0a39bf9fa2741c9227"
+SRCREV = "b0f804576fbcebeae9c90dbf69a1a8becd80aa07"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 inherit autotools pkgconfig
 
