@@ -4,7 +4,7 @@ HOMEPAGE = "https://fastapi.tiangolo.com/"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
 
-SRC_URI[sha256sum] = "dd88e50ac4a628d3a999bcd7ae8f466a222afb1934ec9fea9387dbe846abfe75"
+SRC_URI[sha256sum] = "cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"
 
 SRC_URI += "file://run-ptest \
             file://0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch \
