@@ -30,7 +30,7 @@ SRC_URI = "\
     ${@bb.utils.contains('PACKAGECONFIG', 'go', 'file://go.d.conf', '', d)} \
     https://www.sqlite.org/${SQLITE_YEAR}/sqlite-src-${SQLITE_VERSION_NUMBER}.zip;name=sqlite \
     "
-SRC_URI[sha256sum] = "510db7699c76c44f3d4bcebec854d5a29ecdc3cf3bfadfe78e27ee7ea87f8491"
+SRC_URI[sha256sum] = "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
 
 # netdata bundles its own SQLite and CMake's ExternalProject would
 # download it during do_compile. Fetch and unpack it with bitbake
