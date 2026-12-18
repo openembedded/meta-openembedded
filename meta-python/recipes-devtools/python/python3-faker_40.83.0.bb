@@ -7,7 +7,7 @@ HOMEPAGE = "https://github.com/joke2k/faker"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=53360c4126f7d03b63cb79b0dab9e9e1"
 
-SRC_URI[sha256sum] = "ae6caeba3dd9927c8d91cce71e326a8242fdd250df5bd4a5d5fa911d6924779e"
+SRC_URI[sha256sum] = "f3eccb1df45a24323b374a7a4c9a3bf2ed3cac6d22b82651a6e0f312cf662c73"
 
 inherit pypi setuptools3 ptest-python-pytest
 
