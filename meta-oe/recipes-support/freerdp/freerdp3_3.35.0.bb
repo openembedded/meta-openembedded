@@ -8,8 +8,9 @@ RDEPENDS:${PN}-ptest += "cmake coreutils"
 
 inherit pkgconfig cmake ptest
 
-SRCREV = "f7bb5b712d625c4213db35ec2b3d2688cf971ff7"
+SRCREV = "61927fa6a2a2176434cf9135bb70a0081da05e48"
 SRC_URI = "git://github.com/FreeRDP/FreeRDP.git;nobranch=1;protocol=https;tag=${PV} \
+           file://0001-codec-video-probe-the-H.264-encoder-with-a-frame.patch \
            file://run-ptest"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>3(\.\d+)+)$"
