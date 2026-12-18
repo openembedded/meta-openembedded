@@ -35,3 +35,6 @@ PACKAGECONFIG[usb9pfs] = "--features usb9pfs"
 # cargo installs everything into ${bindir}, which is normally /usr/bin.
 # Not the best choice for the init system, which should reside under /init
 bindir = ""
+
+# All variants install /init
+RCONFLICTS:${PN} = "${@' '.join(p for p in ['rsinit', 'rsinit-small'] if p != d.getVar('PN'))}"
