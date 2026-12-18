@@ -37,4 +37,4 @@ PACKAGECONFIG[usb9pfs] = "--features usb9pfs"
 bindir = ""
 
 # All variants install /init
-RCONFLICTS:${PN} = "${@' '.join(p for p in ['rsinit', 'rsinit-small'] if p != d.getVar('PN'))}"
+RCONFLICTS:${PN} = "${@' '.join(p for p in ['rsinit', 'rsinit-small', 'rsinit-tiny'] if p != d.getVar('PN'))}"

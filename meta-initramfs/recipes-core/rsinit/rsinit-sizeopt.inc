@@ -1,4 +1,4 @@
-# Size optimized build configuration, used by rsinit-small.
+# Size optimized build configuration, shared by rsinit-small and rsinit-tiny.
 # Uses nightly features via RUSTC_BOOTSTRAP and the [minimal] profile of
 # Cargo.toml.
 

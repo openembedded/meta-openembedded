@@ -1,5 +1,5 @@
 # Default build: no size optimizations, linked dynamically against the active
-# TCLIBC. See rsinit-small for size optimized variant.
+# TCLIBC. See rsinit-small and rsinit-tiny for size optimized variants.
 
 require rsinit.inc
 
