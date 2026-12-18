@@ -13,9 +13,10 @@ RDEPENDS:${PN} = "ncurses-terminfo-base"
 PV_MAJOR = "${@d.getVar('PV').split('.')[0]}"
 
 SRC_URI = "https://nano-editor.org/dist/v${PV_MAJOR}/nano-${PV}.tar.xz"
-SRC_URI[sha256sum] = "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+SRC_URI[sha256sum] = "f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be"
 
-UPSTREAM_CHECK_URI = "${GNU_MIRROR}/nano"
+UPSTREAM_CHECK_URI = "https://nano-editor.org/download.php"
+UPSTREAM_CHECK_REGEX = "nano-(?P<pver>\d+(\.\d+)+)\.tar\.xz"
 
 inherit autotools gettext pkgconfig
 
