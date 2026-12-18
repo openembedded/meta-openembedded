@@ -5,10 +5,13 @@ HOMEPAGE = "https://github.com/uutils/coreutils"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e74349878141b240070458d414ab3b64"
 
-inherit cargo cargo-update-recipe-crates
+inherit ptest-cargo cargo-update-recipe-crates
 
 SRC_URI = " \
     git://github.com/uutils/coreutils.git;protocol=https;branch=main;tag=${PV} \
+    file://0001-tests-don-t-embed-CARGO_TARGET_TMPDIR-at-compile-time.patch \
+    file://0002-tests-skip-locale-dependent-tests-when-the-locale-is.patch \
+    file://run-ptest \
 "
 
 SRCREV = "07b76df463390fd56856725201ae52df5df0a063"
@@ -82,11 +85,49 @@ do_configure:prepend() {
     rm -f ${S}/.cargo/config.toml
 }
 
-do_compile:prepend() {
-    export LIBSTDBUF_DIR="${libdir}/coreutils"
-}
+export LIBSTDBUF_DIR = "${libdir}/coreutils"
 
 do_install:append() {
     mkdir -p ${D}${libdir}/coreutils
     install -m 0755 ${B}/target/${CARGO_TARGET_SUBDIR}/libstdbuf.so ${D}${libdir}/coreutils/libstdbuf.so
+}
+
+# ptest-runner provides the ptest user that run-ptest switches to; util-linux
+# provides setpriv
+RDEPENDS:${PN}-ptest += "e2fsprogs gzip tzdata ptest-runner util-linux"
+RDEPENDS:${PN}-ptest:append:libc-musl = " binutils"
+
+# Tests that cannot pass in the ptest environment. Note that the test
+# harness skips by substring, so a skip also covers longer names starting
+# with it. Review this list on every upgrade:
+# - the test_env tests exec "sh" with a custom argv[0] via --argv0, but
+#   busybox (the sh of the ptest image) dispatches applets by argv[0] and
+#   rejects names that do not match an applet
+# - test_logname expects a utmp entry, which the ptest user does not have
+#   under ptest-runner
+# - test_dd::test_large_bs_does_not_fault_in_copy_buffer allocates a
+#   4 GiB copy buffer without touching its pages, which the kernel's
+#   overcommit heuristic refuses with only 1 GB of guest RAM
+# - test_tail::test_pid_controls_nonblocking_mode observes O_NONBLOCK via
+#   /proc and never sees the input opened under qemu (passes natively)
+RUST_TEST_ARGS = " \
+    --skip test_env::test_debug_always_quotes_executed_command \
+    --skip test_env::test_env_overwrite_arg0 \
+    --skip test_env::test_env_arg_argv0_overwrite \
+    --skip test_env::test_option_value_starting_with_split_string_is_not_split \
+    --skip test_env::test_short_option_attached_value_keeps_leading_equals \
+    --skip test_logname::test_normal \
+    --skip test_logname::test_output_format \
+    --skip test_dd::test_large_bs_does_not_fault_in_copy_buffer \
+    --skip test_tail::test_pid_controls_nonblocking_mode \
+"
+
+do_install_ptest() {
+    install -d ${D}${PTEST_PATH}/tests
+    cp -R --no-preserve=ownership ${S}/tests/fixtures ${D}${PTEST_PATH}/tests/
+
+    # uutests looks beside the test executable for coreutils, and the stdbuf
+    # search-order test looks in its deps subdirectory for libstdbuf.so.
+    ln -s ${bindir}/coreutils ${D}${PTEST_PATH}/coreutils
+    ln -s ${libdir}/coreutils ${D}${PTEST_PATH}/deps
 }

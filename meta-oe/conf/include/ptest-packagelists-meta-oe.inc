@@ -94,6 +94,7 @@ PTESTS_SLOW_META_OE = "\
     re2 \
     rocksdb \
     tbb \
+    ${@bb.utils.contains('PREFERRED_PROVIDER_coreutils', 'uutils-coreutils', 'uutils-coreutils', '', d)} \
     whisper-cpp \
 "
 PTESTS_SLOW_META_OE:append:x86 = " kernel-selftest"
