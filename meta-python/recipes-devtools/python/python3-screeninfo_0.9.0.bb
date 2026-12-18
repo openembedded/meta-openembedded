@@ -2,17 +2,19 @@ DESCRIPTION = "Fetch location and size of physical screens."
 HOMEPAGE = "https://github.com/rr-/screeninfo"
 SECTION = "devel/python"
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://LICENSE.md;md5=a23813181e06852d377bc25ae5563a97"
+LIC_FILES_CHKSUM = "file://LICENSE.md;md5=50534e5e9bded20e04db7cba2c3c8427"
 
 # The PyPI package omits files for testing
 # so use the GitHub source instead.
-SRCREV = "0cf3055ccaf583a00a7a3a049f85a7c58dfd8884"
+SRCREV = "843beacccb0a815cdb9fcdb6a87f3c24b9af48ea"
 SRC_URI = " \
-    git://github.com/rr-/screeninfo;branch=master;protocol=https \
+    git://github.com/rr-/screeninfo;branch=main;protocol=https;tag=${PV} \
     file://run-ptest \
 "
 
-inherit python_poetry_core ptest
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
+
+inherit python_uv_build ptest
 
 RDEPENDS:${PN} += "\
     python3-core \
