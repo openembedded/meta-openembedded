@@ -23,25 +23,25 @@ SRC_URI = "\
     file://influxdb3.service \
     file://influxdb3.conf \
 "
-SRCREV_influxdb = "51f4ac865b8670e0d3555ae992639ec05ecc334e"
+SRCREV_influxdb = "4f12e593bd7f24a2df517a0cf32b126919934581"
 # Revisions pinned in Cargo.toml
 SRCREV_datafusion = "676dd338f8fe8464a861b5c74ec3c4de8325d382"
 SRCREV_objectstore = "36cca19484f8a7da8a7bbfb3410135791c8e929e"
-SRCREV_udfwasm = "9186474d530904e787e8903b61f586c10e97e317"
+SRCREV_udfwasm = "c2ec439efca08b8ef1ec7f062fb9334eba9cf30c"
 SRCREV_FORMAT = "influxdb_datafusion_objectstore_udfwasm"
 
 # Path used by 0001-Use-pre-fetched-git-dependencies.patch
 GIT_DEPS_DIR = "influxdb-git-deps"
 
 # Precompiled Python WASM UDF component, pinned in core/iox_query_udf/build.rs
-UDF_WASM_COMMIT = "171fb4746619c95167162a89f289633e9891a3f9"
-UDF_WASM_BUILD = "2026-08-24T15-37-49"
+UDF_WASM_COMMIT = "c2ec439efca08b8ef1ec7f062fb9334eba9cf30c"
+UDF_WASM_BUILD = "2026-12-07T23-39-42"
 UDF_WASM_URL = "https://github.com/influxdata/datafusion-udf-wasm/releases/download/wasm-binaries/${UDF_WASM_BUILD}/${UDF_WASM_COMMIT}"
 UDF_WASM_TARGET = "${TARGET_ARCH}-unknown-linux-gnu"
 UDF_WASM_ELF = "datafusion_udf_wasm_python.release.${UDF_WASM_TARGET}.elf"
-SRC_URI[udf-sums.sha256sum] = "a25fec27067332f63cd342e5a87967b0848d836124387a0d9f48f7b56fc99fd7"
-SRC_URI[udf-aarch64.sha256sum] = "88b8daa5f2277d8fbbdaeb00ee759ae3bf3113c6143701d9c0576b0b9ce85eba"
-SRC_URI[udf-x86_64.sha256sum] = "7f951ba7f55c0e6ecaa7ebffcf02debbb9e73eb5764f9d47db62c27b52eab299"
+SRC_URI[udf-sums.sha256sum] = "439bb1856780fde327ad1682fa71c593a2836012e87fbb3621a896499563fd3f"
+SRC_URI[udf-aarch64.sha256sum] = "5569c7b2585d250e41883c8c9bd3581e1b9a70111012da02babbbea769f42889"
+SRC_URI[udf-x86_64.sha256sum] = "70b40824bc4b5007bf732ba541792103c8d4d95af82321416ee9d9e88d2daf31"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 

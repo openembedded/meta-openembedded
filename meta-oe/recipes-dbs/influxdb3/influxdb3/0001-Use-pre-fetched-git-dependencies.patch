@@ -17,10 +17,10 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
  2 files changed, 9 insertions(+), 46 deletions(-)
 
 diff --git a/Cargo.lock b/Cargo.lock
-index 7a42748..020bbc8 100644
+index cc0414e..5fa6544 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -1655,7 +1655,6 @@ dependencies = [
+@@ -1656,7 +1656,6 @@ dependencies = [
  [[package]]
  name = "datafusion"
  version = "52.5.0"
@@ -28,7 +28,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "arrow-schema",
-@@ -1709,7 +1708,6 @@ dependencies = [
+@@ -1710,7 +1709,6 @@ dependencies = [
  [[package]]
  name = "datafusion-catalog"
  version = "52.5.0"
@@ -36,7 +36,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1733,7 +1731,6 @@ dependencies = [
+@@ -1734,7 +1732,6 @@ dependencies = [
  [[package]]
  name = "datafusion-catalog-listing"
  version = "52.5.0"
@@ -44,7 +44,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1755,7 +1752,6 @@ dependencies = [
+@@ -1756,7 +1753,6 @@ dependencies = [
  [[package]]
  name = "datafusion-common"
  version = "52.5.0"
@@ -52,7 +52,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "ahash",
   "arrow",
-@@ -1778,7 +1774,6 @@ dependencies = [
+@@ -1779,7 +1775,6 @@ dependencies = [
  [[package]]
  name = "datafusion-common-runtime"
  version = "52.5.0"
@@ -60,7 +60,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "futures",
   "log",
-@@ -1788,7 +1783,6 @@ dependencies = [
+@@ -1789,7 +1784,6 @@ dependencies = [
  [[package]]
  name = "datafusion-datasource"
  version = "52.5.0"
@@ -68,7 +68,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-compression",
-@@ -1822,7 +1816,6 @@ dependencies = [
+@@ -1823,7 +1817,6 @@ dependencies = [
  [[package]]
  name = "datafusion-datasource-arrow"
  version = "52.5.0"
@@ -76,7 +76,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "arrow-ipc",
-@@ -1845,7 +1838,6 @@ dependencies = [
+@@ -1846,7 +1839,6 @@ dependencies = [
  [[package]]
  name = "datafusion-datasource-csv"
  version = "52.5.0"
@@ -84,7 +84,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1867,7 +1859,6 @@ dependencies = [
+@@ -1868,7 +1860,6 @@ dependencies = [
  [[package]]
  name = "datafusion-datasource-json"
  version = "52.5.0"
@@ -92,7 +92,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1888,7 +1879,6 @@ dependencies = [
+@@ -1889,7 +1880,6 @@ dependencies = [
  [[package]]
  name = "datafusion-datasource-parquet"
  version = "52.5.0"
@@ -100,7 +100,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1917,12 +1907,10 @@ dependencies = [
+@@ -1918,12 +1908,10 @@ dependencies = [
  [[package]]
  name = "datafusion-doc"
  version = "52.5.0"
@@ -113,7 +113,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1942,7 +1930,6 @@ dependencies = [
+@@ -1943,7 +1931,6 @@ dependencies = [
  [[package]]
  name = "datafusion-expr"
  version = "52.5.0"
@@ -121,7 +121,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -1964,7 +1951,6 @@ dependencies = [
+@@ -1965,7 +1952,6 @@ dependencies = [
  [[package]]
  name = "datafusion-expr-common"
  version = "52.5.0"
@@ -129,7 +129,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -1976,7 +1962,6 @@ dependencies = [
+@@ -1977,7 +1963,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions"
  version = "52.5.0"
@@ -137,7 +137,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "arrow-buffer",
-@@ -2005,7 +1990,6 @@ dependencies = [
+@@ -2006,7 +1991,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions-aggregate"
  version = "52.5.0"
@@ -145,7 +145,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "ahash",
   "arrow",
-@@ -2025,7 +2009,6 @@ dependencies = [
+@@ -2026,7 +2010,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions-aggregate-common"
  version = "52.5.0"
@@ -153,7 +153,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "ahash",
   "arrow",
-@@ -2037,7 +2020,6 @@ dependencies = [
+@@ -2038,7 +2021,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions-nested"
  version = "52.5.0"
@@ -161,7 +161,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "arrow-ord",
-@@ -2059,7 +2041,6 @@ dependencies = [
+@@ -2060,7 +2042,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions-table"
  version = "52.5.0"
@@ -169,7 +169,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "async-trait",
-@@ -2074,7 +2055,6 @@ dependencies = [
+@@ -2075,7 +2056,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions-window"
  version = "52.5.0"
@@ -177,7 +177,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -2091,7 +2071,6 @@ dependencies = [
+@@ -2092,7 +2072,6 @@ dependencies = [
  [[package]]
  name = "datafusion-functions-window-common"
  version = "52.5.0"
@@ -185,7 +185,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "datafusion-common",
   "datafusion-physical-expr-common",
-@@ -2100,7 +2079,6 @@ dependencies = [
+@@ -2101,7 +2080,6 @@ dependencies = [
  [[package]]
  name = "datafusion-macros"
  version = "52.5.0"
@@ -193,7 +193,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "datafusion-doc",
   "quote",
-@@ -2110,7 +2088,6 @@ dependencies = [
+@@ -2111,7 +2089,6 @@ dependencies = [
  [[package]]
  name = "datafusion-optimizer"
  version = "52.5.0"
@@ -201,7 +201,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "chrono",
-@@ -2129,7 +2106,6 @@ dependencies = [
+@@ -2130,7 +2107,6 @@ dependencies = [
  [[package]]
  name = "datafusion-physical-expr"
  version = "52.5.0"
@@ -209,7 +209,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "ahash",
   "arrow",
-@@ -2152,7 +2128,6 @@ dependencies = [
+@@ -2153,7 +2129,6 @@ dependencies = [
  [[package]]
  name = "datafusion-physical-expr-adapter"
  version = "52.5.0"
@@ -217,7 +217,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -2166,7 +2141,6 @@ dependencies = [
+@@ -2167,7 +2142,6 @@ dependencies = [
  [[package]]
  name = "datafusion-physical-expr-common"
  version = "52.5.0"
@@ -225,7 +225,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "ahash",
   "arrow",
-@@ -2182,7 +2156,6 @@ dependencies = [
+@@ -2183,7 +2157,6 @@ dependencies = [
  [[package]]
  name = "datafusion-physical-optimizer"
  version = "52.5.0"
@@ -233,7 +233,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -2200,7 +2173,6 @@ dependencies = [
+@@ -2201,7 +2174,6 @@ dependencies = [
  [[package]]
  name = "datafusion-physical-plan"
  version = "52.5.0"
@@ -241,7 +241,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "ahash",
   "arrow",
-@@ -2230,7 +2202,6 @@ dependencies = [
+@@ -2231,7 +2203,6 @@ dependencies = [
  [[package]]
  name = "datafusion-proto"
  version = "52.5.0"
@@ -249,7 +249,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "chrono",
-@@ -2256,7 +2227,6 @@ dependencies = [
+@@ -2257,7 +2228,6 @@ dependencies = [
  [[package]]
  name = "datafusion-proto-common"
  version = "52.5.0"
@@ -257,7 +257,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -2266,7 +2236,6 @@ dependencies = [
+@@ -2267,7 +2237,6 @@ dependencies = [
  [[package]]
  name = "datafusion-pruning"
  version = "52.5.0"
@@ -265,7 +265,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -2282,7 +2251,6 @@ dependencies = [
+@@ -2283,7 +2252,6 @@ dependencies = [
  [[package]]
  name = "datafusion-session"
  version = "52.5.0"
@@ -273,7 +273,7 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "async-trait",
   "datafusion-common",
-@@ -2295,7 +2263,6 @@ dependencies = [
+@@ -2296,7 +2264,6 @@ dependencies = [
  [[package]]
  name = "datafusion-sql"
  version = "52.5.0"
@@ -281,31 +281,31 @@ index 7a42748..020bbc8 100644
  dependencies = [
   "arrow",
   "bigdecimal",
-@@ -2312,7 +2279,6 @@ dependencies = [
+@@ -2313,7 +2280,6 @@ dependencies = [
  [[package]]
  name = "datafusion-udf-wasm-arrow2bytes"
  version = "0.1.0"
--source = "git+https://github.com/influxdata/datafusion-udf-wasm.git?rev=9186474d530904e787e8903b61f586c10e97e317#9186474d530904e787e8903b61f586c10e97e317"
+-source = "git+https://github.com/influxdata/datafusion-udf-wasm.git?rev=c2ec439efca08b8ef1ec7f062fb9334eba9cf30c#c2ec439efca08b8ef1ec7f062fb9334eba9cf30c"
  dependencies = [
   "arrow",
  ]
-@@ -2320,7 +2286,6 @@ dependencies = [
+@@ -2321,7 +2287,6 @@ dependencies = [
  [[package]]
  name = "datafusion-udf-wasm-host"
  version = "0.1.0"
--source = "git+https://github.com/influxdata/datafusion-udf-wasm.git?rev=9186474d530904e787e8903b61f586c10e97e317#9186474d530904e787e8903b61f586c10e97e317"
+-source = "git+https://github.com/influxdata/datafusion-udf-wasm.git?rev=c2ec439efca08b8ef1ec7f062fb9334eba9cf30c#c2ec439efca08b8ef1ec7f062fb9334eba9cf30c"
  dependencies = [
   "arrow",
   "datafusion-common",
-@@ -2348,7 +2313,6 @@ dependencies = [
+@@ -2349,7 +2314,6 @@ dependencies = [
  [[package]]
  name = "datafusion-udf-wasm-query"
  version = "0.1.0"
--source = "git+https://github.com/influxdata/datafusion-udf-wasm.git?rev=9186474d530904e787e8903b61f586c10e97e317#9186474d530904e787e8903b61f586c10e97e317"
+-source = "git+https://github.com/influxdata/datafusion-udf-wasm.git?rev=c2ec439efca08b8ef1ec7f062fb9334eba9cf30c#c2ec439efca08b8ef1ec7f062fb9334eba9cf30c"
  dependencies = [
   "datafusion-common",
   "datafusion-execution",
-@@ -5598,7 +5562,6 @@ dependencies = [
+@@ -5600,7 +5564,6 @@ dependencies = [
  [[package]]
  name = "object_store"
  version = "0.12.5"
@@ -314,15 +314,15 @@ index 7a42748..020bbc8 100644
   "async-trait",
   "base64 0.22.1",
 diff --git a/Cargo.toml b/Cargo.toml
-index 46fee4e..bc6dacd 100644
+index 4b65556..772f255 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -267,8 +267,8 @@ parquet_file = { path = "core/parquet_file" }
  influxdb3_shutdown = { path = "influxdb3_shutdown" }
  
  # Datafusion UDF WASM hosting for the iox_query_udf crate:
--datafusion-udf-wasm-host = { git = "https://github.com/influxdata/datafusion-udf-wasm.git", rev = "9186474d530904e787e8903b61f586c10e97e317", default-features = false }
--datafusion-udf-wasm-query = { git = "https://github.com/influxdata/datafusion-udf-wasm.git", rev = "9186474d530904e787e8903b61f586c10e97e317" }
+-datafusion-udf-wasm-host = { git = "https://github.com/influxdata/datafusion-udf-wasm.git", rev = "c2ec439efca08b8ef1ec7f062fb9334eba9cf30c", default-features = false }
+-datafusion-udf-wasm-query = { git = "https://github.com/influxdata/datafusion-udf-wasm.git", rev = "c2ec439efca08b8ef1ec7f062fb9334eba9cf30c" }
 +datafusion-udf-wasm-host = { path = "../influxdb-git-deps/datafusion-udf-wasm/host", default-features = false }
 +datafusion-udf-wasm-query = { path = "../influxdb-git-deps/datafusion-udf-wasm/query" }
  
