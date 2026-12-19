@@ -6,14 +6,14 @@ HOMEPAGE = "http://www.zsh.org"
 SECTION = "base/shell"
 
 LICENSE = "LicenseRef-zsh"
-LIC_FILES_CHKSUM = "file://LICENCE;md5=1a4c4cda3e8096d2fd483ff2f4514fec"
+LIC_FILES_CHKSUM = "file://LICENCE;md5=c20903c4e711fa45f15541a525bd275e"
 
 DEPENDS = "ncurses bison-native libcap groff-native"
 
 SRC_URI = "${SOURCEFORGE_MIRROR}/project/${BPN}/${BPN}/${PV}/${BP}.tar.xz \
            file://pcre2-config \
 "
-SRC_URI[sha256sum] = "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81"
+SRC_URI[sha256sum] = "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
 
 # The SourceForge download mirror has no browsable listing; check the per-release
 # directories in the project's file area instead.
