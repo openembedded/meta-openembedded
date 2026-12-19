@@ -2,9 +2,19 @@ SUMMARY = "Starlette is a lightweight ASGI framework/toolkit, which is ideal for
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=11e8c8dbfd5fa373c703de492140ff7a"
 
-SRC_URI[sha256sum] = "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+SRC_URI[sha256sum] = "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
 
 inherit pypi python_hatchling ptest
+
+DEPENDS += " \
+    python3-dunamai-native \
+    python3-jinja2-native \
+    python3-tomlkit-native \
+    python3-uv-dynamic-versioning-native \
+"
+
+# The sdist has no VCS metadata; pin the version instead of the 0.0.0 fallback
+export UV_DYNAMIC_VERSIONING_BYPASS = "${PV}"
 
 CVE_PRODUCT = "starlette"
 
