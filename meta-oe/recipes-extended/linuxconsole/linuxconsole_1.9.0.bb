@@ -18,7 +18,7 @@ SRC_URI = "\
     file://inputattach.service \
 "
 
-SRC_URI[sha256sum] = "4da29745c782b7db18f5f37c49e77bf163121dd3761e2fc7636fa0cbf35c2456"
+SRC_URI[sha256sum] = "805fa9ed6e588fcf2b08e88a4583a7786f3df2255837a7d78e9468cf1fd81885"
 UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/linuxconsole/files/"
 UPSTREAM_CHECK_REGEX = "linuxconsoletools-(?P<pver>\d+(\.\d+)+)\.tar"
 
@@ -36,11 +36,11 @@ SYSTEMD_AUTO_ENABLE:inputattach = "enable"
 PROVIDES += "joystick"
 
 PACKAGECONFIG ??= "sdl"
-PACKAGECONFIG[sdl] = ",,virtual/libsdl2"
+PACKAGECONFIG[sdl] = ",,libsdl3"
 
 do_compile() {
     if ! ${@bb.utils.contains('PACKAGECONFIG', 'sdl', 'true', 'false', d)}; then
-        # drop ffmvforce so that we don't need libsdl2
+        # drop ffmvforce so that we don't need libsdl3
         sed '/^PROGRAMS/s/ffmvforce *//g' -i ${S}/utils/Makefile
     fi
     # respect nonarch_base_libdir path to keep QA check happy
