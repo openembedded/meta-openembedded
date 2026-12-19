@@ -31,7 +31,9 @@ SRC_URI = "https://web.mit.edu/kerberos/dist/${BPN}/${SHRT_VER}/${BP}.tar.gz \
            file://krb5-admin-server.service \
 "
 
-SRC_URI[sha256sum] = "f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d"
+SRC_URI[sha256sum] = "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
+UPSTREAM_CHECK_URI = "https://web.mit.edu/kerberos/dist/"
+UPSTREAM_CHECK_REGEX = "krb5-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
 
 CVE_PRODUCT = "kerberos"
 CVE_VERSION = "5-${PV}"
