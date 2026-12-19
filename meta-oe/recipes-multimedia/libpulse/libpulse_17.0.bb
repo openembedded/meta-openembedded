@@ -52,6 +52,8 @@ PACKAGECONFIG ??= "dbus ${@bb.utils.filter('DISTRO_FEATURES', 'ipv6 x11', d)}"
 PACKAGECONFIG[dbus] = "-Ddbus=enabled,-Ddbus=disabled,dbus"
 PACKAGECONFIG[ipv6] = "-Dipv6=true,-Dipv6=false"
 PACKAGECONFIG[x11] = "-Dx11=enabled,-Dx11=disabled,virtual/libx11 libxtst libice libsm libxcb"
+# The OSS wrapper (padsp) does not build with 64-bit time_t on 32-bit targets.
+PACKAGECONFIG[oss-output] = "-Doss-output=enabled,-Doss-output=disabled"
 
 PACKAGE_BEFORE_PN += "${PN}-simple ${PN}-mainloop-glib ${PN}-utils"
 
