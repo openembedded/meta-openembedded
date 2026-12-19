@@ -17,7 +17,9 @@ SRC_URI = "git://github.com/esnet/iperf.git;branch=3.22.x;protocol=https;tag=${P
            file://0001-configure.ac-check-for-CPP-prog.patch \
           "
 
-SRCREV = "acc0ed500fb2c421999948a72bb6a9e05af528d8"
+SRCREV = "ab79e91524349878e0aae209be436606a4676aa4"
+
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 RDEPENDS:${PN} = "libgcc"
 
