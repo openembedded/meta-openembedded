@@ -11,7 +11,7 @@ DEPENDS = "binutils-native elfutils-native"
 inherit native bash-completion
 
 SRC_URI = "${KERNELORG_MIRROR}/linux/kernel/v${@d.getVar('PV').split('.')[0]}.x/linux-${PV}.tar.xz"
-SRC_URI[sha256sum] = "0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae"
+SRC_URI[sha256sum] = "42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1"
 
 S = "${UNPACKDIR}/linux-${PV}"
 
