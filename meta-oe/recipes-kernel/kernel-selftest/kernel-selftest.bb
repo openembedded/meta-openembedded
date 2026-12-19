@@ -46,6 +46,7 @@ SRC_URI += "file://run-ptest \
             file://0001-selftests-net-udpgro_fwd-don-t-hang-when-the-iperf3-.patch \
             file://0001-selftests-net-udpgro_fwd-skip-the-UDP-tunnel-tests-w.patch \
             file://0001-selftests-net-icmp-skip-without-tcpdump.patch \
+            file://0001-selftests-cgroup-wait-for-the-frozen-state-in-test_f.patch \
             ${@bb.utils.contains('PACKAGECONFIG', 'mm', '${MM_PATCH}', '', d)} \
             "
 
