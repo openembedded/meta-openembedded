@@ -14,8 +14,9 @@ DEPENDS = "virtual/libiconv"
 SRC_URI = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${PV}+release.autotools.tar.gz \
            file://run-ptest \
           "
-SRC_URI[sha256sum] = "976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2"
+SRC_URI[sha256sum] = "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
 
+UPSTREAM_CHECK_URI = "https://lib.openmpt.org/files/libopenmpt/src/"
 UPSTREAM_CHECK_REGEX = "${BPN}-(?P<pver>\d+(\.\d+)+)\+release\.autotools\.tar\.gz"
 
 S = "${UNPACKDIR}/libopenmpt-${PV}+release.autotools"
