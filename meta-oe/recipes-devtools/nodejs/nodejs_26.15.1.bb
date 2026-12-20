@@ -1,7 +1,7 @@
 DESCRIPTION = "nodeJS Evented I/O for V8 JavaScript"
 HOMEPAGE = "http://nodejs.org"
 LICENSE = "Apache-2.0 AND Artistic-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BlueOak-1.0.0 AND ISC AND MIT"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=89253653f0ff2153f09502963f07bb42"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=20f8098e489e0b480d7d371fe7e326fc"
 FILESEXTRAPATHS:prepend := "${THISDIR}/nodejs-26:"
 
 CVE_PRODUCT = "nodejs node.js"
@@ -35,7 +35,7 @@ SRC_URI = "https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz \
 SRC_URI:append:class-target = " \
            file://0009-Using-native-binaries.patch \
            "
-SRC_URI[sha256sum] = "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
+SRC_URI[sha256sum] = "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
 
 # Even-numbered majors are the LTS lines
 UPSTREAM_CHECK_URI = "https://nodejs.org/dist/"

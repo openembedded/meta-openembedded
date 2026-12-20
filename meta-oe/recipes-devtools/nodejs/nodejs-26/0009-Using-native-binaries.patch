@@ -1,4 +1,4 @@
-From 6c3ac20477a4bac643088f24df3c042e627fafa9 Mon Sep 17 00:00:00 2001
+From bc99ffaae993072f3774a36b1665a23bad1ab1e0 Mon Sep 17 00:00:00 2001
 From: Guillaume Burel <guillaume.burel@stormshield.eu>
 Date: Fri, 3 Jan 2020 11:25:54 +0100
 Subject: [PATCH] Using native binaries
@@ -22,10 +22,10 @@ Signed-off-by: Archana Polampalli <archana.polampalli@windriver.com>
  2 files changed, 8 insertions(+)
 
 diff --git a/node.gyp b/node.gyp
-index 5334b8a..d2b3ce6 100644
+index 77fd3a15..205edd7d 100644
 --- a/node.gyp
 +++ b/node.gyp
-@@ -1062,6 +1062,7 @@
+@@ -1074,6 +1074,7 @@
            'action_name': 'node_js2c',
            'process_outputs_as_sources': 1,
            'inputs': [
@@ -33,7 +33,7 @@ index 5334b8a..d2b3ce6 100644
              '<(node_js2c_exec)',
              '<@(library_files)',
              '<@(deps_files)',
-@@ -1082,6 +1083,7 @@
+@@ -1094,6 +1095,7 @@
            ],
            'action': [
              '<@(emulator)',
@@ -41,7 +41,7 @@ index 5334b8a..d2b3ce6 100644
              '<(node_js2c_exec)',
              '<@(_outputs)',
              'lib',
-@@ -1141,6 +1143,7 @@
+@@ -1153,6 +1155,7 @@
                    'action_name': 'node_mksnapshot',
                    'process_outputs_as_sources': 1,
                    'inputs': [
@@ -50,10 +50,10 @@ index 5334b8a..d2b3ce6 100644
                      '<(node_snapshot_main)',
                    ],
 diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
-index fd8394b..85dfc80 100644
+index 824e0b31..e0db3426 100644
 --- a/tools/v8_gypfiles/v8.gyp
 +++ b/tools/v8_gypfiles/v8.gyp
-@@ -121,6 +121,7 @@
+@@ -125,6 +125,7 @@
          {
            'action_name': 'run_torque_action',
            'inputs': [  # Order matters.
@@ -61,7 +61,7 @@ index fd8394b..85dfc80 100644
              '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)torque<(EXECUTABLE_SUFFIX)',
              '<@(torque_files)',
            ],
-@@ -153,6 +154,7 @@
+@@ -157,6 +158,7 @@
            ],
            'action': [
              '<@(emulator)',
@@ -69,7 +69,7 @@ index fd8394b..85dfc80 100644
              '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)torque<(EXECUTABLE_SUFFIX)',
              '-o', '<(SHARED_INTERMEDIATE_DIR)/torque-generated',
              '-v8-root', '<(V8_ROOT)',
-@@ -265,6 +267,7 @@
+@@ -269,6 +271,7 @@
          {
            'action_name': 'generate_bytecode_builtins_list_action',
            'inputs': [
@@ -77,7 +77,7 @@ index fd8394b..85dfc80 100644
              '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)bytecode_builtins_list_generator<(EXECUTABLE_SUFFIX)',
            ],
            'outputs': [
-@@ -430,6 +433,7 @@
+@@ -434,6 +437,7 @@
              ],
            },
            'inputs': [
@@ -85,7 +85,7 @@ index fd8394b..85dfc80 100644
              '<(mksnapshot_exec)',
            ],
            'outputs': [
-@@ -2084,6 +2088,7 @@
+@@ -2088,6 +2092,7 @@
          {
            'action_name': 'run_gen-regexp-special-case_action',
            'inputs': [

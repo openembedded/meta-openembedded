@@ -1,4 +1,4 @@
-From 79af9bd6ac1040f1fe3c6cab26b2d040ad907870 Mon Sep 17 00:00:00 2001
+From 0c545533bbd42925cad67990191881b0c0a8905b Mon Sep 17 00:00:00 2001
 From: Changqing Li <changqing.li@windriver.com>
 Date: Fri, 1 Mar 2024 15:46:11 +0800
 Subject: [PATCH] deps: disable io_uring support in libuv
@@ -22,7 +22,7 @@ which uses libuv 1.51.0
  1 file changed, 1 insertion(+), 30 deletions(-)
 
 diff --git a/deps/uv/src/unix/linux.c b/deps/uv/src/unix/linux.c
-index 1109648..ca84eb5 100644
+index 11096488..ca84eb51 100644
 --- a/deps/uv/src/unix/linux.c
 +++ b/deps/uv/src/unix/linux.c
 @@ -462,36 +462,7 @@ static int uv__use_io_uring(uint32_t flags) {

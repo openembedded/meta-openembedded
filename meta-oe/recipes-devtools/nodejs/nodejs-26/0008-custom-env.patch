@@ -1,4 +1,4 @@
-From 9c1a31afdcf368f794b9f5378cb3fe759570f905 Mon Sep 17 00:00:00 2001
+From dc19356477a7c58972528e9a646671edc78c47a4 Mon Sep 17 00:00:00 2001
 From: Jason Schonberg <schonm@gmail.com>
 Date: Tue, 30 Apr 2024 21:48:33 -0400
 Subject: [PATCH] Update to nodejs 22.0.0
@@ -9,7 +9,7 @@ Upstream-Status: Inappropriate [embedded specific]
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/test/fixtures/run-script/node_modules/.bin/custom-env b/test/fixtures/run-script/node_modules/.bin/custom-env
-index e6f291c..1430f2e 100755
+index e6f291c6..1430f2e9 100755
 --- a/test/fixtures/run-script/node_modules/.bin/custom-env
 +++ b/test/fixtures/run-script/node_modules/.bin/custom-env
 @@ -1,2 +1,2 @@
