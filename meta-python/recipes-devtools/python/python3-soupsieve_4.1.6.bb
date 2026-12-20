@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/facelessuser/soupsieve"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE.md;md5=74851a2f1e5c07496dcb452af6a6bf54"
 
-SRC_URI[sha256sum] = "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
+SRC_URI[sha256sum] = "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
 
 inherit pypi python_hatchling ptest-python-pytest
 
