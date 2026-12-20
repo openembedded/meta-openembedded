@@ -4,7 +4,7 @@ SECTION = "devel/python"
 LICENSE = "LGPL-2.1-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=a70cf540abf41acb644ac3b621b2fad1"
 
-SRC_URI[sha256sum] = "952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b"
+SRC_URI[sha256sum] = "9766f4ee4294b678dc73455546fc9a6ee403d711629a7a324dd77d61fef12dbe"
 
 inherit pypi python_setuptools_build_meta
 
