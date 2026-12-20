@@ -6,7 +6,9 @@ LICENSE = "BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=3a296dfb961b957b0e8adf67d8478d3d"
 
 SRC_URI = "https://www.mpich.org/static/downloads/${PV}/mpich-${PV}.tar.gz"
-SRC_URI[sha256sum] = "928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d"
+SRC_URI[sha256sum] = "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
+UPSTREAM_CHECK_URI = "https://www.mpich.org/static/downloads/"
+UPSTREAM_CHECK_REGEX = "href=\"(?P<pver>\d+(\.\d+)+)/\""
 
 RDEPENDS:${PN} += "bash perl libxml2"
 
