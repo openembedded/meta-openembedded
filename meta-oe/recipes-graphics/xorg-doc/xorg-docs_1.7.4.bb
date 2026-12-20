@@ -6,4 +6,4 @@ LIC_FILES_CHKSUM = "file://general/License.xml;md5=f2677c20a4066714e233e9bbd8659
 
 SRC_URI_EXT = "xz"
 
-SRC_URI[sha256sum] = "28a2f2eeb5d9ff58b85961ff3ed7baaaf1ffa132e2a81f8b2bb97cb499bcddef"
+SRC_URI[sha256sum] = "c1eac4c3e26b0a784af2d9fe2fe52b4f8393f50002f6d190bc4c326c7e897e81"
