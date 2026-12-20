@@ -6,7 +6,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.md;md5=53e9bdfc4dfb4dfe40cd444d3554000b"
 
 SRC_URI = "git://github.com/PJK/libcbor.git;protocol=https;branch=master;tag=v${PV}"
 
-SRCREV = "c93dd003c7460b19cef70404e466b236927934c3"
+SRCREV = "159421e6d116eec67e0eb7150940c27767298f37"
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)$"
 
 inherit cmake
 
