@@ -8,7 +8,8 @@ DEPENDS = "libusb"
 
 SRC_URI = "git://github.com/libuvc/libuvc.git;branch=master;protocol=https;tag=v${PV}"
 
-SRCREV = "448d78b9aa4f54172c1ca5b5d1b4a6b9b93f7957"
+SRCREV = "0cdcd62f93e4f37bdce5ebd729cd7fcabc402f24"
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 inherit cmake pkgconfig
 
