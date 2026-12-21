@@ -14,7 +14,7 @@ SRC_URI = "${CPAN_MIRROR}/authors/id/I/IS/ISHIGAKI/DBD-SQLite-${PV}.tar.gz \
            file://sqlite-perl-test.pl \
 "
 
-SRC_URI[sha256sum] = "efbad7794bafaa4e7476c07445a33bbfe1040e380baa3395a02635eebe3859d5"
+SRC_URI[sha256sum] = "dce3f4b6959992ed8af971042832e736172a0a4e6101e6b98435dca03a36fc2f"
 
 UPSTREAM_CHECK_REGEX = "DBD\-SQLite\-(?P<pver>(\d+\.\d+))(?!_\d+).tar"
 
