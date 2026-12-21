@@ -4,11 +4,9 @@ HOMEPAGE = "https://fastapi.tiangolo.com/"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
 
-SRC_URI[sha256sum] = "cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"
+SRC_URI[sha256sum] = "20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a"
 
-SRC_URI += "file://run-ptest \
-            file://0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch \
-"
+SRC_URI += "file://run-ptest"
 
 CVE_PRODUCT = "tiangolo:fastapi"
 
