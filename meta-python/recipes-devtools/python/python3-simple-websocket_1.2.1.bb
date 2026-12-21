@@ -1,14 +1,11 @@
 SUMMARY = "Simple WebSocket server and client for Python"
-HOMEPAGE = "https://github.com/miguelgrinberg/simple-websocket"
+HOMEPAGE = "https://code.miguelgrinberg.com/miguelgrinberg/simple-websocket"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=9d272c9fe2437531b5bbecf4fcc82e24"
 
 inherit pypi python_setuptools_build_meta ptest-python-pytest
 
-SRC_URI += "file://0001-Async-test-improvements-for-Python-3.14-48.patch \
-           file://0002-Removed-net-access-requirement-in-client-unit-tests.patch \
-           "
-SRC_URI[sha256sum] = "7939234e7aa067c534abdab3a9ed933ec9ce4691b0713c78acb195560aa52ae4"
+SRC_URI[sha256sum] = "f2a6041bbef09314e3d9a750c073d883a97712b18b9a6398575519cedf73c023"
 
 RDEPENDS:${PN} += " \
     python3-asyncio \
