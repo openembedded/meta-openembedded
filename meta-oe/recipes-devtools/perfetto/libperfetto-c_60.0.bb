@@ -11,7 +11,7 @@ SRC_URI = "\
     file://libperfetto_c.map;subdir=${BP} \
 "
 
-SRC_URI[sha256sum] = "28d497a5b01c7517b2084c4b4768a1fdbbac587242775af50f5219936056361f"
+SRC_URI[sha256sum] = "715e9ef7080690749620a4e39899b1efb57807042110c93175ec5d09d5097002"
 
 UPSTREAM_CHECK_URI = "https://github.com/google/perfetto/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+(\.\d+)+)$"
