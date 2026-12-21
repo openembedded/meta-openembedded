@@ -6,7 +6,7 @@ HOMEPAGE = "https://github.com/milesgranger/cramjam"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=a73b65c6322eb0466b467634152cb7be"
 
-SRC_URI[sha256sum] = "75bcb85550199b3cb8bf514aa3cf2bea846da0ffd55a1eec3db5d278d8578098"
+SRC_URI[sha256sum] = "24fb6788d6e4e1c087fe527dfe524eb06d32cd6f61e674183c5dba4f716aeecc"
 
 require ${BPN}-crates.inc
 
