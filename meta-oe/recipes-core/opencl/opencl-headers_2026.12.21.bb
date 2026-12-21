@@ -13,6 +13,6 @@ inherit cmake
 
 EXTRA_OECMAKE = "-DBUILD_TESTING=OFF"
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 BBCLASSEXTEND = "native nativesdk"

@@ -185,7 +185,7 @@ python populate_packages:prepend () {
     do_split_packages(d, cv_libdir, r'^libopencv_(.*)\.so\..*', 'libopencv4-%s', 'OpenCV 4 %s library', extra_depends='', allow_links=True)
 
     pn = d.getVar('PN')
-    d.setVar('ALLOW_EMPTY:' + pn, "1")
+    d.setVar('ALLOW_EMPTY:' + pn, True)
     metapkg_rdepends = []
     for pkg in d.getVar('PACKAGES').split():
         if pkg.startswith('libopencv4-') or pkg == pn + '-data':
