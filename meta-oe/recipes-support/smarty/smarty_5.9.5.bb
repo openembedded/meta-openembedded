@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2c0f216b2120ffc367e20f2b56df51b3"
 
 SRC_URI = "git://github.com/smarty-php/smarty.git;protocol=https;branch=master;tag=v${PV}"
 
-SRCREV = "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e"
+SRCREV = "9ec3f10379582ca3623859c64f99ff978a49fa96"
 
 
 INHIBIT_DEFAULT_DEPS = True
