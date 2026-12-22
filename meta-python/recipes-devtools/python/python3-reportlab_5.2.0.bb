@@ -2,9 +2,9 @@ SUMMARY = "The Reportlab Toolkit."
 DESCRIPTION = "An Open Source Python library for generating PDFs and graphics."
 
 LICENSE = "BSD-3-Clause"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=cf24392f451ff6710fca1e96cefa0424"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=0221528264e2cc548ea1fa2f5062c879"
 
-SRC_URI[sha256sum] = "8e6a2d0fb4841072f214a147dcc4ea639e8e276f34e9742fbd1028495bd7aa6a"
+SRC_URI[sha256sum] = "4bb927fdabbff6ec52d4cdf53a2668388c5a9261e509797782772c9cd25a1da2"
 
 CVE_PRODUCT = "reportlab"
 CVE_STATUS[CVE-2020-28463] = "fixed-version: has been fixed since 3.5.55"
