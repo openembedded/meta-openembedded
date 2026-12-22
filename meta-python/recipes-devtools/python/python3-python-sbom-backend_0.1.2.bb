@@ -6,9 +6,9 @@ HOMEPAGE = "https://github.com/tox-dev/python-sbom"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
 
-SRC_URI[sha256sum] = "d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49"
+SRC_URI[sha256sum] = "2c84213b403651550fe36053b90ef825346d20d69f93f56e835950b824bf13e4"
 
-inherit pypi python_uv_build
+inherit pypi python_flit_core
 
 # The wrapped build_wheel/build_sdist hooks import python_sbom.backend
 RDEPENDS:${PN} += " \
