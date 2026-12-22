@@ -8,7 +8,7 @@ DEPENDS = "libxml2 glib-2.0 swig python3"
 
 inherit autotools pkgconfig python3native python3targetconfig ptest
 
-SRCREV = "678b1a34693b86ae1787fa470dcb7203ffd0ef3f"
+SRCREV = "aae32844f2d4db2e19eab077abe9cc6ce0f6f16e"
 SRC_URI = "git://github.com/libimobiledevice/libplist;protocol=https;branch=master;tag=${PV} \
            file://run-ptest \
 "
@@ -42,8 +42,8 @@ do_install_ptest(){
     install ${S}/test/data/* ${D}${PTEST_PATH}/input/test/data/
     install ${S}/test/*.test ${D}${PTEST_PATH}/test/
     install -m 0755 ${B}/test/.libs/plist* ${D}${PTEST_PATH}/test/test/.libs/
-    for t in integer_set_test date_val_test xml_behavior_test bplist_behavior_test; do
-        install -m 0755 ${B}/test/.libs/$t ${D}${PTEST_PATH}/test/test/
+    for t in $(find ${B}/test/.libs -maxdepth 1 -type f -executable \! -name 'plist*'); do
+        install -m 0755 $t ${D}${PTEST_PATH}/test/test/
     done
     for t in $(find ${B}/test -type f -name 'plist*' \! -name '*.o'); do
         install -m 0755 $t ${D}${PTEST_PATH}/test/test/
@@ -68,4 +68,4 @@ FILES:${PN}++ = "${libdir}/libplist++-2.0${SOLIBS}"
 FILES:${PN}-utils = "${bindir}/*"
 FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR}/*"
 
-RDEPENDS:${PN}-ptest += "bash diffutils"
+RDEPENDS:${PN}-ptest += "bash diffutils ${PN}++"
