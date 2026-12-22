@@ -27,7 +27,7 @@ SRC_URI = "https://cdn.zabbix.com/zabbix/sources/stable/${@oe.utils.trim_version
     file://0001-Fix-configure.ac.patch \
     file://zabbix-agent.service \
 "
-SRC_URI[sha256sum] = "55469ac599fd1443370ecf4288655d4d62109ad3a686711c4f3e0d428338ca77"
+SRC_URI[sha256sum] = "0e4f5255ea8b7a46898e066d4eb0b4b8c32709de6ac4d60584085b748e953d23"
 
 UPSTREAM_CHECK_URI = "https://github.com/zabbix/zabbix/tags"
 UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
