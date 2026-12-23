@@ -4,9 +4,13 @@ HOMEPAGE = "https://www.sqlalchemy.org/"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=53a9111717b305b0fae0d704a24925c3"
 
-SRC_URI[sha256sum] = "baa8521e8ee9f24e75dfc7aaabc08020e551ef0d48d7c3e3536f5cddf277586b"
+SRC_URI += "file://0001-pyproject.toml-accept-Cython-3.2.patch"
+SRC_URI[sha256sum] = "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
 
 inherit pypi python_setuptools_build_meta cython
+
+# Fail instead of silently building the pure Python fallback
+export REQUIRE_SQLALCHEMY_CEXT = "1"
 
 RDEPENDS:${PN} += " \
     python3-asyncio \
