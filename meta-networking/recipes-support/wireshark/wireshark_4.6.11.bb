@@ -31,7 +31,7 @@ SRC_URI:append:class-native = " file://0001-don-t-look-for-iconv.h-for-native-bu
 
 UPSTREAM_CHECK_URI = "https://1.as.dl.wireshark.org/src/all-versions"
 
-SRC_URI[sha256sum] = "268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd"
+SRC_URI[sha256sum] = "e6a0bc60dea54c49454b2b9eba3098410f5a36885660a93a6eecbc9296223cca"
 
 PE = "1"
 
