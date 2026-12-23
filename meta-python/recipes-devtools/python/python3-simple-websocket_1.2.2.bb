@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=9d272c9fe2437531b5bbecf4fcc82e24"
 
 inherit pypi python_setuptools_build_meta ptest-python-pytest
 
-SRC_URI[sha256sum] = "f2a6041bbef09314e3d9a750c073d883a97712b18b9a6398575519cedf73c023"
+SRC_URI[sha256sum] = "740d281a7463ffdcb924b4ac8e02b08a2b117fcee4379f7dfc465939a2cb72a4"
 
 RDEPENDS:${PN} += " \
     python3-asyncio \
