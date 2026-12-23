@@ -10,7 +10,7 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=884d48c2aa7b82e1ad4a33909fab24b6"
 
 SRC_URI = "git://github.com/nxp-imx/bcu;protocol=https;branch=master;tag=${BPN}_${PV}"
-SRCREV = "c1296a83a0f13dfbfa9e0c6ca4e1835ba3e50736"
+SRCREV = "e17fa3f0e76134377468ed7bf574c0fbab3813ed"
 
 # bcu_1.2.1 is a stray 2023 tag outside master; releases are 1.1.x
 PE = "1"
