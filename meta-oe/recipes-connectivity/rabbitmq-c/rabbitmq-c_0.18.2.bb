@@ -5,7 +5,8 @@ LICENSE = "MIT"
 
 SRC_URI = "git://github.com/alanxz/rabbitmq-c.git;branch=master;protocol=https;tag=v${PV} \
 "
-SRCREV = "dc22a7fa21522788310ec7f3f49bc3f028150b22"
+SRCREV = "5c67867fdcbb7edea9812f0706a1ef7bb2f19fd3"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 
 DEPENDS = "popt openssl"
