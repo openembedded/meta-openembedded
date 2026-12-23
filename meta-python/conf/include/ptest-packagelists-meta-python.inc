@@ -52,6 +52,7 @@ PTESTS_FAST_META_PYTHON = "\
     python3-iso3166 \
     python3-jdcal \
     python3-jsmin \
+    python3-meteorjson-orjson \
     python3-msgpack \
     python3-multidict \
     python3-netaddr \
