@@ -183,6 +183,7 @@ PTESTS_SLOW_META_PYTHON = "\
     python3-pycurl \
     python3-pykickstart \
     python3-pyppmd \
+    python3-pyrate-limiter \
     python3-pyro5 \
     python3-pytest-localserver \
     python3-rarfile \
