@@ -12,14 +12,15 @@ DEPENDS:append:class-target = " hwloc"
 
 PE = "1"
 
-BRANCH = "onetbb_2023"
-SRCREV = "41158a44ab3fb7ac5df7f99ef82626c87607447f"
+BRANCH = "onetbb_2023.3"
+SRCREV = "ffcea93a2c43897055bc98b8df296ced0a5faa45"
 SRC_URI = "git://github.com/oneapi-src/oneTBB.git;protocol=https;branch=${BRANCH} \
            file://run-ptest \
            file://0001-test-Skip-conformance_resumable_tasks-when-resumable.patch \
            file://0002-test-malloc_overload-Only-use-glibc-malloc-extension.patch \
            file://0001-tcm-test-Do-not-hardcode-the-build-directory-as-RPATH.patch \
           "
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'ld-is-lld', ' -Wl,--undefined-version', '', d)}"
 
