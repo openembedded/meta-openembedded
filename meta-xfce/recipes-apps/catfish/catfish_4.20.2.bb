@@ -17,7 +17,7 @@ DEPENDS += "python3-distutils-extra-native \
             python3-pexpect-native \
             xfconf"
 
-SRC_URI[sha256sum] = "fe00d45b163cf86b4c85ebdd23a73d53aa55bc97ba3f691a248ec403d4ade62b"
+SRC_URI[sha256sum] = "50cdb5b25cc09cf666d09ff79880f0a6926b4a0da413b3a26ad43b98a6b2d5ff"
 
 FILES:${PN} += "${datadir}/metainfo"
 
