@@ -7,8 +7,9 @@ LIC_FILES_CHKSUM = "file://perl-Image-ExifTool.spec;beginline=5;endline=5;md5=ff
 
 inherit cpan
 
-SRCREV = "a990b69be950be44677e70a216420584e1d13685"
+SRCREV = "e326221318b6a720bc2009e9594a32975968f3da"
 SRC_URI = "git://github.com/exiftool/exiftool;protocol=https;branch=master;tag=${PV}"
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 RDEPENDS:${PN} = " \
     perl \
