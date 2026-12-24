@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/pikepdf/pikepdf"
 LICENSE = "MPL-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=9741c346eef56131163e13b9db1241b3"
 
-SRC_URI[sha256sum] = "e7a26433b81d78918864da525d5fada8d53f3dc564cdfa0f39b3acafa42fd821"
+SRC_URI[sha256sum] = "9d280439b616c3044b5713c52c2fce2fed6ed7768a578348d62b2ac3829ed4e7"
 
 SRC_URI += "file://0001-pyproject.toml-Do-not-strip.patch"
 
@@ -28,6 +28,7 @@ DEPENDS += " \
 
 RDEPENDS:${PN} += " \
     qpdf \
+    python3-packaging \
     python3-pillow \
     python3-lxml \
     python3-jsonschema \
