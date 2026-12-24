@@ -3,7 +3,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b2b1cc8797dff32cec5d783148fceab5"
 
 DEPENDS = "python3-setuptools-scm-native"
-SRC_URI[sha256sum] = "2d72d5f560ee9091502ee07d2dcbecc9e90bc72e588ec877a9ba90e432a54438"
+SRC_URI[sha256sum] = "4f5a310ecb8200aa9c35ee9332c964ab3eb241f1572e7c259fe7050f5c9a62b8"
 
 inherit pypi python_hatchling ptest-python-pytest
 
