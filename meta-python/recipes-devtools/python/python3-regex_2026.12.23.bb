@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=7b5751ddd6b643203c31ff873051d069"
 
 inherit pypi python_setuptools_build_meta
 
-SRC_URI[sha256sum] = "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
+SRC_URI[sha256sum] = "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd"
 
 RDEPENDS:${PN} += " \
 	python3-stringold \
