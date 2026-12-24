@@ -5,7 +5,7 @@ HOMEPAGE = "https://github.com/cdgriffith/puremagic"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ac85ec1f210835a5806bc00df0be30d7"
 
-SRC_URI[sha256sum] = "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
+SRC_URI[sha256sum] = "9952f4aaba65e90f6fda5c99badc0c4c20dce475591ba2c7eefea616cc950915"
 
 inherit pypi python_setuptools_build_meta
 
