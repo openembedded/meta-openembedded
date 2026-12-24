@@ -4,7 +4,7 @@ SECTION = "devel/python"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=dab31a1d28183826937f4b152143a33f"
 
-SRC_URI[sha256sum] = "f85f136702321e24c8f467c2d5623b82b22cc422a59ba15dfe45fe9d44830efa"
+SRC_URI[sha256sum] = "0a59883182653d37fda1eccea7dda9bc6e582cfdcad2cad809cc2d058be39e41"
 
 inherit pypi python_setuptools_build_meta
 
