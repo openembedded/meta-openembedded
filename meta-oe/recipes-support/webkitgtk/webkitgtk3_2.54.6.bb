@@ -25,7 +25,7 @@ SRC_URI = "https://www.webkitgtk.org/releases/webkitgtk-${PV}.tar.xz \
            file://0001-libpas-Do-not-include-stdatomic.h-from-C-translation.patch \
            file://0001-CMake-Order-WebKit-process-subtargets-after-generate.patch \
            "
-SRC_URI[sha256sum] = "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1"
+SRC_URI[sha256sum] = "805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b"
 
 inherit cmake pkgconfig gobject-introspection perlnative features_check upstream-version-is-even gi-docgen
 
