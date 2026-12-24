@@ -6,8 +6,9 @@ DESCRIPTION = "A simple, fast terminal text editor from Microsoft, \
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=040b55c26aec8b690f86784e2ce5c674"
 
-SRC_URI = "git://github.com/microsoft/edit.git;protocol=https;nobranch=1;tag=v${PV}"
-SRCREV = "d3f86975dc3c1298bf7300dbdf409a1df8d8b2b7"
+SRC_URI = "git://github.com/microsoft/edit.git;protocol=https;branch=main;tag=v${PV}"
+SRCREV = "c1c3a5437206fd9a929274532968cfd31455386f"
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 inherit cargo cargo-update-recipe-crates
 
