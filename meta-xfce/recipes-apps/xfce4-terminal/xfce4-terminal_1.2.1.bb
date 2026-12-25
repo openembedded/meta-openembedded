@@ -9,11 +9,7 @@ XFCEBASEBUILDCLASS = "meson"
 
 inherit xfce-app
 
-SRC_URI += "\
-            file://0001-build-Properly-guard-wayland-code.patch \
-            file://0001-build-Do-not-display-full-path-in-generated-headers.patch \
-            "
-SRC_URI[sha256sum] = "6874c7b975cc3dc3bd636d57ffec723de7458202defe65377593d3a7e0734b94"
+SRC_URI[sha256sum] = "6bf71b63bab1b0c65171b28efce56934510323f46a1f1a806d1feebd1f2a6ece"
 
 FILES:${PN} += " \
     ${datadir}/xfce4 \
