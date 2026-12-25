@@ -5,7 +5,7 @@ HOMEPAGE = "https://nicolargo.github.io/glances/"
 LICENSE = "LGPL-3.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=852ecadc0ac7e6f4d7144d5544a3815b"
 
-SRC_URI[sha256sum] = "e41a885a89c133c7be389fb8e1e8d8eb9b2e62bae37aaec8f32b398d8a411483"
+SRC_URI[sha256sum] = "c6eeb2efc41a4dc3de06ab7c684c6740b2069c3dcb8ddd3216055545c1b669b1"
 
 inherit pypi python_setuptools_build_meta ptest-python-pytest
 
