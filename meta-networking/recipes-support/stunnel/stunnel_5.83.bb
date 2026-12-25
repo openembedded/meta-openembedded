@@ -11,7 +11,7 @@ SRC_URI = "https://stunnel.org/archive/5.x/${BP}.tar.gz \
            file://fix-openssl-no-des.patch \
 "
 
-SRC_URI[sha256sum] = "8e7438ccd6b3a2ab05182d0846e112a56a7f557ecdee40de07bf67820008bef7"
+SRC_URI[sha256sum] = "986a39247ba6531a2c5c460cd2f74beb15160e8f3ce452c37ba3622444701ff2"
 
 inherit autotools bash-completion pkgconfig
 
