@@ -8,7 +8,7 @@ DEPENDS = "zlib curl libsigc++-2.0 openssl cppunit"
 
 SRC_URI = "git://github.com/rakshasa/libtorrent;branch=master;protocol=https;tag=v${PV} \
            "
-SRCREV = "fa7056c4610ffb9158c3453c4f8539e13e06da50"
+SRCREV = "ec16aea3c7770278ce22381096ec0513fe51d00d"
 
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
