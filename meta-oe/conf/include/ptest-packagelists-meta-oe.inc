@@ -9,6 +9,7 @@
 PTESTS_FAST_META_OE = "\
     asio \
     audiofile \
+    bitwise \
     botan \
     canvenient \
     cjson \
