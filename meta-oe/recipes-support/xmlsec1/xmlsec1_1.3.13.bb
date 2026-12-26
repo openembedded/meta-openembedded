@@ -51,12 +51,11 @@ FILES:${PN}-dbg += "${PTEST_PATH}/.debug/*"
 RDEPENDS:${PN}-ptest += "${PN}-dev"
 INSANE_SKIP:${PN}-ptest += "dev-deps"
 
-# The ptests are not buildable now that pkgconf is being used, disable until fixed.
-PTEST_ENABLED = False
-
 PTEST_EXTRA_ARGS = "top_srcdir=${S} top_builddir=${B}"
 
 do_compile_ptest () {
+    # The examples look for an installed xmlsec1, point them to the build tree
+    export PKG_CONFIG_PATH="${B}"
     oe_runmake -C ${S}/examples ${PTEST_EXTRA_ARGS} all
 }
 
@@ -71,6 +70,7 @@ do_install:append() {
 }
 
 do_install_ptest () {
+    export PKG_CONFIG_PATH="${B}"
     oe_runmake -C ${S}/examples DESTDIR=${D}${PTEST_PATH} ${PTEST_EXTRA_ARGS} install-ptest
 }
 

@@ -10,17 +10,19 @@ check_return() {
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Signing a template file..."
-./sign1 sign1-tmpl.xml rsakey.pem > sign1-res.xml
+./sign1 sign1-tmpl.xml rsakey.pem test-key-name > sign1-res.xml
 check_return sign-tmpl
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Signing a template file with xmlsec1..."
-xmlsec1 sign --privkey:rsakey.pem rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl.xml
+# xmlsec1 looks up the key by the name in the template, which is empty
+sed 's|<KeyName></KeyName>|<KeyName>test-key-name</KeyName>|' sign1-tmpl.xml > sign1-tmpl-xmlsec1.xml
+xmlsec1 sign --privkey:test-key-name rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl-xmlsec1.xml
 check_return sign-tmpl-xmlsec1
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Signing a dynamicaly created template..."
-./sign2 sign2-doc.xml rsakey.pem > sign2-res.xml
+./sign2 sign2-doc.xml rsakey.pem test-key-name > sign2-res.xml
 check_return sign-dynamic-templ
 
 echo "-----------------------------------------------------------------------------------------------"
@@ -35,23 +37,23 @@ check_return sign-file-node-dynamic-templ-x509
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Verifying a signature with a single key..."
-./verify1 sign1-res.xml rsapub.pem
+./verify1 sign1-res.xml rsapub.pem test-key-name
 check_return verify-single-key-1
-./verify1 sign2-res.xml rsapub.pem
+./verify1 sign2-res.xml rsapub.pem test-key-name
 check_return verify-single-key-2
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Verifying a signature with keys manager..."
-./verify2 sign1-res.xml rsakey.pem
+./verify2 sign1-res.xml rsapub.pem test-key-name
 check_return verify-keys-1-manager
-./verify2 sign2-res.xml rsakey.pem
+./verify2 sign2-res.xml rsapub.pem test-key-name
 check_return verify-keys-2-manager
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Verifying a signature with xmlsec1..."
-xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign1-res-xmlsec1.xml
+xmlsec1 verify --pubkey:test-key-name rsapub.pem sign1-res-xmlsec1.xml
 check_return verify-keys-1-xmlsec1
-xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign2-res.xml
+xmlsec1 verify --pubkey:test-key-name rsapub.pem sign2-res.xml
 check_return verify-keys-2-xmlsec1
 
 echo "-----------------------------------------------------------------------------------------------"
@@ -83,6 +85,18 @@ echo "--------------------------------------------------------------------------
 echo "Verifying a simple SAML response using X509 certificate with xmlsec1..."
 xmlsec1 verify --trusted ca2cert.pem --trusted cacert.pem verify-saml-res.xml
 check_return verify-sampl-x509-xmlsec1
+
+# All of the encryption examples use DES keys, and DES is off by default
+if ! xmlsec1 list-key-data 2>/dev/null | grep -qw des; then
+    for t in encrypt-tmpl encrypt-tmpl-xmlsec1 encrypt-dynamic-tmpl \
+             encrypt-session-key decrypt-single-key-1 decrypt-single-key-2 \
+             decrypt-keys-1-manager decrypt-keys-2-manager \
+             decrypt-key-1-xmlsec1 decrypt-key-2-xmlsec1 decrypt-key-3-xmlsec1 \
+             decrypt-keys-1-custom decrypt-keys-2-custom decrypt-keys-3-custom; do
+        echo "SKIP: $t"
+    done
+    exit 0
+fi
 
 echo "-----------------------------------------------------------------------------------------------"
 echo "Encrypting data with a template file..."
@@ -130,8 +144,8 @@ check_return decrypt-key-3-xmlsec1
 echo "-----------------------------------------------------------------------------------------------"
 echo "Decrypting using custom keys manager..."
 ./decrypt3 encrypt1-res.xml
-check_return decrypt-keys-1-manager
+check_return decrypt-keys-1-custom
 ./decrypt3 encrypt2-res.xml
-check_return decrypt-keys-2-manager
+check_return decrypt-keys-2-custom
 ./decrypt3 encrypt3-res.xml
-check_return decrypt-keys-3-manager
+check_return decrypt-keys-3-custom
