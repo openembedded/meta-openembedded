@@ -10,6 +10,7 @@ PTESTS_FAST_META_OE = "\
     asio \
     audiofile \
     botan \
+    canvenient \
     cjson \
     cli11 \
     cmocka \
