@@ -10,7 +10,12 @@ PYPI_PACKAGE = "pyrate_limiter"
 
 inherit pypi python_hatchling ptest-python-pytest
 
-DEPENDS += "python3-uv-dynamic-versioning-native"
+DEPENDS += "\
+    python3-dunamai-native \
+    python3-jinja2-native \
+    python3-tomlkit-native \
+    python3-uv-dynamic-versioning-native \
+"
 
 RDEPENDS:${PN} += "\
     python3-asyncio \
