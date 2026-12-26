@@ -17,6 +17,7 @@ PTESTS_FAST_META_OE = "\
     conserver \
     cunit \
     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'dbus-broker', '', d)} \
+    double-conversion \
     duktape \
     exiv2 \
     freerdp3 \
@@ -25,9 +26,11 @@ PTESTS_FAST_META_OE = "\
     fwupd \
     gcab \
     googletest \
+    hiredis \
     hunspell \
     hypopg \
     imagemagick \
+    inotify-tools \
     ip4r \
     jemalloc \
     jq \
@@ -48,7 +51,9 @@ PTESTS_FAST_META_OE = "\
     libxml++-5.0 \
     libyang \
     lmdb \
+    magic-enum \
     mbedtls \
+    memtool \
     microsoft-gsl \
     minicoredumper \
     minizip-ng \
