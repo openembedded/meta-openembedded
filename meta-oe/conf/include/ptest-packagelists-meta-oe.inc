@@ -69,6 +69,7 @@ PTESTS_FAST_META_OE = "\
     pg-ivm \
     pg-wait-sampling \
     plpgsql-check \
+    protobuf \
     pv \
     sdbus-c++ \
     tomlplusplus \
