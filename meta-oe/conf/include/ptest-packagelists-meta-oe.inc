@@ -93,6 +93,7 @@ PTESTS_SLOW_META_OE = "\
     ${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'freerdp', '', d)} \
     fftw \
     jsoncpp \
+    lapack \
     libusb-compat \
     mariadb \
     pg-hint-plan \
