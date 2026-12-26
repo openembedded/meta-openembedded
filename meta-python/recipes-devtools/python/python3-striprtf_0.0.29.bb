@@ -11,3 +11,5 @@ SRCREV = "6365066867a5d94dff6d2d534e01138d34550d45"
 inherit python_hatchling ptest-python-pytest
 
 DEPENDS += "python3-hatch-vcs-native"
+
+RDEPENDS:${PN} += "python3-codecs"
