@@ -4,9 +4,9 @@ BUGTRACKER = "https://github.com/ngtcp2/ngtcp2/issues"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://COPYING;md5=de0966c8ff4f62661a3da92967a75434"
 
-SRC_URI = "gitsm://github.com/ngtcp2/ngtcp2;protocol=https;branch=main;tag=v${PV} \
+SRC_URI = "gitsm://github.com/ngtcp2/ngtcp2;protocol=https;branch=release-1.27;tag=v${PV} \
            "
-SRCREV = "7e02290f4b90f7986eb7ff298e90e0cd30e10403"
+SRCREV = "5fcdec946ee8d1dcf1ebb55cb71ae6d228e28d5e"
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)$"
 
 DEPENDS = "brotli libev nghttp3"
