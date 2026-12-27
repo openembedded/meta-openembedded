@@ -28,6 +28,9 @@ inherit pypi pkgconfig python3targetconfig meson ptest-python-pytest
 
 EXTRA_OEMESON += "-Dsystem-freetype=true -Dsystem-libraqm=true -Dsystem-qhull=true"
 
+# As in the release wheels: the pybind11 debug checks abort python at exit
+EXTRA_OEMESON += "-Db_ndebug=true"
+
 # LTO with clang needs lld
 LDFLAGS:append:toolchain-clang = " -fuse-ld=lld"
 
