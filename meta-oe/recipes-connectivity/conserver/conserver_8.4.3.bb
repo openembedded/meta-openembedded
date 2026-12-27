@@ -24,9 +24,8 @@ SRC_URI = "\
     git://github.com/bstansell/conserver;protocol=https;branch=master;tag=v${PV} \
     file://conserver.service \
     file://run-ptest \
-    file://0001-test-Use-head-n-1-instead-of-head-1.patch \
 "
-SRCREV = "b035573cfa412145bf079e40162e35e9a1920398"
+SRCREV = "558e92c6f2233233e47196637c339acd2badf728"
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 # In 8.3.0, conserver fails to build with uds and ipv6
@@ -57,8 +56,6 @@ PACKAGECONFIG[gssapi] = "--with-gssapi,--without-gssapi,krb5"
 PACKAGECONFIG[striprealm] = "--with-striprealm,--without-striprealm"
 # Compile in FreeIPMI support
 PACKAGECONFIG[freeipmi] = "--with-freeipmi,--without-freeipmi,freeipmi"
-# Compile in dmalloc support
-PACKAGECONFIG[dmalloc] = "--with-dmalloc,--without-dmalloc,dmalloc"
 # Enable PAM support
 PACKAGECONFIG[pam] = "--with-pam,--without-pam,libpam"
 # (experimental) Use IPv6 for client/server communication
@@ -73,10 +70,6 @@ EXTRA_OECONF += "\
 PACKAGE_BEFORE_PN += "${PN}-client"
 SUMMARY:${PN}-client = "Client to connect to conserver"
 FILES:${PN}-client += "${bindir}/console"
-
-PACKAGE_BEFORE_PN += "${PN}-convert"
-SUMMARY:${PN}-convert = "Converter for old config files of conserver"
-FILES:${PN}-convert += "${libdir}/${PN}"
 
 # tests fail with ash, and they run the console client
 RDEPENDS:${PN}-ptest += "bash ${PN}-client"
