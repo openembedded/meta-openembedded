@@ -32,6 +32,8 @@ do_compile_ptest() {
     # These two test pocketpy 2.2.0 features that pocketpy 2.2.1 removed
     sed -i -e '/cmocka_unit_test(test_python_920_picoterm)/d' \
         -e '/cmocka_unit_test(test_python_990_extras)/d' ${S}/src/tests/run_unit_tests.c
+    # SDL's clock ignores NTP slewing but nanosleep() does not, so 100 ms can read up to 6% short
+    sed -i -e 's/elapsed >= 100000000ull/elapsed >= 90000000ull/' ${S}/src/tests/test_os.c
     # test_dict_lookup() has 100000 lines and takes clang 18 minutes: split it
     awk '/^    assert_string_equal\(dict_lookup\(/ && ++c % 200 == 0 {
             f = "test_dict_lookup_" c / 200
