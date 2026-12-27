@@ -165,6 +165,7 @@ PTESTS_SLOW_META_PYTHON = "\
     python3-arrow \
     python3-asyncpg \
     python3-bumble \
+    python3-contourpy \
     python3-discovery \
     python3-django \
     python3-ecdsa \
