@@ -40,6 +40,7 @@ FILES:${PN} += "${PYTHON_SITEPACKAGES_DIR}/"
 RDEPENDS:${PN} = "\
     freetype \
     libpng \
+    python3-contourpy \
     python3-numpy \
     python3-pyparsing \
     python3-cycler \
