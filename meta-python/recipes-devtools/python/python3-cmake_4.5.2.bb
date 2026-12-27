@@ -10,7 +10,7 @@ DEPENDS = "ninja-native cmake-native python3-scikit-build-native python3-scikit-
 PYPI_ARCHIVE_NAME_PREFIX = "pypi-"
 
 inherit pypi python_setuptools_build_meta
-SRC_URI[sha256sum] = "a6183dc25bcdf2a686caf49e81a7ec2edc92ba408070f1549a3e927a6e8fb5c7"
+SRC_URI[sha256sum] = "6b4515cbc8b51d587a55470c84b2780c91ea4026bdaf6d60cb9e52af767f7de7"
 
 SRC_URI += " \
 	file://CMakeLists.txt \
