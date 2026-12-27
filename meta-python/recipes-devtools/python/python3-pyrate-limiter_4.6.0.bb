@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/vutran1710/PyrateLimiter"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=70f2270b882e7ad0d2faf8c30a4fab4f"
 
-SRC_URI[sha256sum] = "7f03c6a9235b00a4ba3c7b1e8cb6b23fbacc9d40b09f326220917a12ef22cc09"
+SRC_URI[sha256sum] = "9530258e021193e776ff348a95106c88569e033fa43248e5fc484959ae9d4b40"
 
 PYPI_PACKAGE = "pyrate_limiter"
 
