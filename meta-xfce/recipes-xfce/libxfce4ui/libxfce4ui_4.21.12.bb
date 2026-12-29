@@ -3,7 +3,7 @@ HOMEPAGE = "https://docs.xfce.org/xfce/libxfce4ui/start"
 SECTION = "x11/libs"
 LICENSE = "LGPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://COPYING;md5=4cf66a4984120007c9881cc871cf49db"
-DEPENDS = "intltool-native perl-native glib-2.0-native gtk+3 libxfce4util xfce4-dev-tools xfconf gdk-pixbuf"
+DEPENDS = "intltool-native perl-native glib-2.0-native gtk+3 libxfce4util xfce4-dev-tools xfconf gdk-pixbuf libxkbcommon"
 
 XFCE_COMPRESS_TYPE = "xz"
 XFCEBASEBUILDCLASS = "meson"
@@ -20,7 +20,7 @@ REQUIRED_DISTRO_FEATURES = "${@bb.utils.contains('DISTRO_FEATURES', 'x11','openg
 
 # TODO: Check if 0001-... can go
 SRC_URI += " file://0001-libxfce4kbd-private-xfce4-keyboard-shortcuts.xml-fix.patch"
-SRC_URI[sha256sum] = "5840905d6d6ac08ea0b9f9150278ac909cef9491893636e4c3add4f16f83af7b"
+SRC_URI[sha256sum] = "c9de8a33d336208f565225a67b19ce1d6bfa53acfd37bf3e054a6db402fb097c"
 
 EXTRA_OEMESON = "-Dvala=disabled -Dvendor-info=${DISTRO}"
 
