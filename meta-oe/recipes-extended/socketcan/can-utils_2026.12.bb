@@ -5,11 +5,11 @@ LIC_FILES_CHKSUM = "file://include/linux/can.h;endline=44;md5=a9e1169c6c9a114a61
 
 DEPENDS = "libsocketcan"
 
-SRC_URI = "git://github.com/linux-can/${BPN}.git;protocol=https;branch=master \
-           file://0001-Include-time.h-for-timespec-struct-definition.patch"
+SRC_URI = "git://github.com/linux-can/${BPN}.git;protocol=https;branch=master;tag=v${PV}"
 
-SRCREV = "01083a64ebf28cc716efe2d2fd51c141042ae34b"
+SRCREV = "29a478bf414dc04a4b1ef6ef932cd27be7684f66"
 
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 inherit cmake pkgconfig update-alternatives
 
@@ -40,11 +40,12 @@ FILES:${PN}-cantest = " \
 FILES:${PN}-isobusfs = " \
     ${bindir}/isobusfs-cli \
     ${bindir}/isobusfs-srv \
-    ${libdir}/libisobusfs.so \
+    ${libdir}/libisobusfs.so.* \
 "
 
 FILES:${PN}-isobusfs-dev = " \
     ${includedir}/isobusfs* \
+    ${libdir}/libisobusfs.so \
 "
 
 FILES:${PN}-isotp = "${bindir}/isotp*"
