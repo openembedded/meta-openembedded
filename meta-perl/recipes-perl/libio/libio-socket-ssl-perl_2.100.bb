@@ -21,7 +21,7 @@ RDEPENDS:${PN} += "\
 "
 
 SRC_URI = "${CPAN_MIRROR}/authors/id/S/SU/SULLR/IO-Socket-SSL-${PV}.tar.gz"
-SRC_URI[sha256sum] = "a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832"
+SRC_URI[sha256sum] = "7393c161e1b0195b4a7512527f901f78796a057e5e62abefa9c551ba8eeb9273"
 
 S = "${UNPACKDIR}/IO-Socket-SSL-${PV}"
 
