@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=ac6c26e52aea428ee7f56dc2c56424c6"
 SRC_URI = "https://github.com/${BPN}/${BPN}/releases/download/${PV}/${BP}.tar.gz \
            file://run-ptest \
            "
-SRC_URI[sha256sum] = "fb5b2b6d50c8753be107b0b37fbb4a4a428af33491fbc6e740feea0e01a53afa"
+SRC_URI[sha256sum] = "3dcf6b99f0e182351d5de47bbbac389fe6d9d3a7af42b7f3c8c9e450336a3f26"
 
 UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)"
