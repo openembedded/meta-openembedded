@@ -1,6 +1,6 @@
-From ae8e6fb752201bc8e138de2f53158e74d22089cb Mon Sep 17 00:00:00 2001
+From c57898d2fd2489936b3bb4c09a9de0d1f83c681a Mon Sep 17 00:00:00 2001
 From: Khem Raj <khem.raj@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 13:43:56 -0800
+Date: Tue, 29 Dec 2026 14:33:21 -0800
 Subject: [PATCH] tests: edge-event: wait for the rising event before the
  falling edge
 
@@ -21,9 +21,10 @@ Pull the line down only after the rising edge event was read. Keep using a
 thread in the C tests as they check that waiting for and reading an event
 blocks until it arrives.
 
-Upstream-Status: Pending
-
-AI-Generated: Uses Claude Code
+Fixes: b7ba732e6a93 ("treewide: libgpiod v2 implementation")
+Fixes: e090088c21b7 ("bindings: add GLib bindings")
+Upstream-Status: Submitted [https://lore.kernel.org/linux-gpio/20261229224531.3780706-4-khem.raj@oss.qualcomm.com/]
+AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  bindings/cxx/tests/tests-edge-event.cpp | 12 +++++--
@@ -132,7 +133,7 @@ index 27b976d..92a0d3d 100644
  	g_assert_cmpuint(cb_data.falling_ts, >, cb_data.rising_ts);
  	g_assert_cmpuint(cb_data.falling_offset, ==, offset);
 diff --git a/tests/tests-edge-event.c b/tests/tests-edge-event.c
-index f1221e2..965444c 100644
+index d84c9bc..e711395 100644
 --- a/tests/tests-edge-event.c
 +++ b/tests/tests-edge-event.c
 @@ -97,6 +97,33 @@ static gpointer falling_and_rising_edge_events(gpointer data)

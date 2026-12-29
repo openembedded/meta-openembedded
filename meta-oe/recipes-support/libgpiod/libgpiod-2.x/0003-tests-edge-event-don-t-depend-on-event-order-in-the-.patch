@@ -1,6 +1,6 @@
-From 866ac7455329ac08bf570f76909a326f0dbba450 Mon Sep 17 00:00:00 2001
+From b8f1b7b0e2625ae6b5bc0e3a2870303e69989963 Mon Sep 17 00:00:00 2001
 From: Khem Raj <khem.raj@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 06:13:05 -0800
+Date: Tue, 29 Dec 2026 14:33:21 -0800
 Subject: [PATCH] tests: edge-event: don't depend on event order in the seqno
  tests
 
@@ -22,7 +22,10 @@ Match the two events by offset instead of by arrival order, and keep
 checking that offset 2 got global seqno 1, offset 3 got 2, and that both
 have line seqno 1.
 
-Upstream-Status: Pending
+Fixes: b7ba732e6a93 ("treewide: libgpiod v2 implementation")
+Fixes: e090088c21b7 ("bindings: add GLib bindings")
+Upstream-Status: Submitted [https://lore.kernel.org/linux-gpio/20261229224531.3780706-2-khem.raj@oss.qualcomm.com/]
+AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  bindings/glib/tests/tests-edge-event.c | 66 ++++++++++++-----------

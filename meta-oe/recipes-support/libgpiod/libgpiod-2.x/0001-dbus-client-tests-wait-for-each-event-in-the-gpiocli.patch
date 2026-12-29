@@ -30,7 +30,7 @@ makes the test verify that the change of line bar, which is not
 monitored, is ignored.
 
 Fixes: a5ab76da1e0a ("dbus: add the D-Bus daemon, command-line client and tests")
-Upstream-Status: Submitted [https://lore.kernel.org/linux-gpio/20261125234308.4052324-1-raj.khem@gmail.com/]
+Upstream-Status: Backport [https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/commit/?id=b1071a55288d595a80709204a73932eb19a0a400]
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---

@@ -1,8 +1,8 @@
-From 9e799790a87a3faafa2348e2c8415ffe2b6434fe Mon Sep 17 00:00:00 2001
+From 3d1c0202f1bcd98a01c358f0175209200fbd6515 Mon Sep 17 00:00:00 2001
 From: Khem Raj <khem.raj@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 11:31:37 -0800
-Subject: [PATCH] tests: edge-event: wait for all events in the index
- out of bounds test
+Date: Tue, 29 Dec 2026 14:33:21 -0800
+Subject: [PATCH] tests: edge-event: wait for all events in the index out of
+ bounds test
 
 The test toggles one simulated line three times with a 500us sleep after
 each toggle and then expects a single read of up to three events to
@@ -24,18 +24,19 @@ to be pending before each read. The test is only about retrieving an
 event with an index beyond the number of events in the buffer, which
 index 5 still is.
 
-Upstream-Status: Pending
-AI-Generated: Uses Claude Code
+Fixes: 8bf7b0c46f01 ("tests: add a test case for incorrect retrieving of edge events from buffer")
+Upstream-Status: Submitted [https://lore.kernel.org/linux-gpio/20261229224531.3780706-3-khem.raj@oss.qualcomm.com/]
+AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- tests/tests-edge-event.c | 42 ++++++++++++++++++++++++++--------------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ tests/tests-edge-event.c | 39 ++++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
 diff --git a/tests/tests-edge-event.c b/tests/tests-edge-event.c
-index 6c7ce20..9841892 100644
+index 4ad12c0..d84c9bc 100644
 --- a/tests/tests-edge-event.c
 +++ b/tests/tests-edge-event.c
-@@ -678,7 +678,8 @@ GPIOD_TEST_CASE(null_buffer)
+@@ -675,7 +675,8 @@ GPIOD_TEST_CASE(null_buffer)
  
  GPIOD_TEST_CASE(get_edge_event_index_out_of_bounds)
  {
@@ -45,17 +46,16 @@ index 6c7ce20..9841892 100644
  
  	g_autoptr(GPIOSimChip) sim = g_gpiosim_chip_new("num-lines", 8, NULL);
  	g_autoptr(struct_gpiod_chip) chip = NULL;
-@@ -687,7 +688,8 @@ GPIOD_TEST_CASE(get_edge_event_index_out_of_bounds)
+@@ -684,7 +685,7 @@ GPIOD_TEST_CASE(get_edge_event_index_out_of_bounds)
  	g_autoptr(struct_gpiod_line_request) request = NULL;
  	g_autoptr(struct_gpiod_edge_event_buffer) buffer = NULL;
  	struct gpiod_edge_event *event;
 -	gint ret;
-+	gint ret, total = 0;
-+	guint i;
++	gint ret, total = 0, i;
  
  	chip = gpiod_test_open_chip_or_fail(g_gpiosim_chip_get_dev_path(sim));
  	settings = gpiod_test_create_line_settings_or_fail();
-@@ -697,21 +699,33 @@ GPIOD_TEST_CASE(get_edge_event_index_out_of_bounds)
+@@ -694,21 +695,33 @@ GPIOD_TEST_CASE(get_edge_event_index_out_of_bounds)
  	gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
  	gpiod_line_settings_set_edge_detection(settings, GPIOD_LINE_EDGE_BOTH);
  
@@ -72,19 +72,18 @@ index 6c7ce20..9841892 100644
 -	g_usleep(500);
 -	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
 -	g_usleep(500);
--
--	ret = gpiod_line_request_read_edge_events(request, buffer, 3);
--	g_assert_cmpint(ret, ==, 3);
--	gpiod_test_return_if_failed();
 +	/*
 +	 * Generate one edge per line and read until all of them have arrived:
 +	 * the simulator merges changes of the same line that happen before its
 +	 * interrupt is handled and the events are queued asynchronously, so on
 +	 * a slow machine a single read may return fewer events than expected.
 +	 */
-+	for (i = 0; i < G_N_ELEMENTS(offsets); i++)
++	for (i = 0; i < num_events; i++)
 +		g_gpiosim_chip_set_pull(sim, offsets[i], G_GPIOSIM_PULL_UP);
-+
+ 
+-	ret = gpiod_line_request_read_edge_events(request, buffer, 3);
+-	g_assert_cmpint(ret, ==, 3);
+-	gpiod_test_return_if_failed();
 +	while (total < num_events) {
 +		ret = gpiod_line_request_wait_edge_events(request,
 +							  1000000000);
