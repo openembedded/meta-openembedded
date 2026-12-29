@@ -30,15 +30,15 @@ SRC_URI = "\
     ${@bb.utils.contains('PACKAGECONFIG', 'go', 'file://go.d.conf', '', d)} \
     https://www.sqlite.org/${SQLITE_YEAR}/sqlite-src-${SQLITE_VERSION_NUMBER}.zip;name=sqlite \
     "
-SRC_URI[sha256sum] = "324f459aca8e9d7112c13c17aa8621d7b8f68d68016cf2840c13d3468859d869"
+SRC_URI[sha256sum] = "4316c6d093f29b867e91756bb1296c8ca5a64d9f95f122f5a2d813125453514e"
 
 # netdata bundles its own SQLite and CMake's ExternalProject would
 # download it during do_compile. Fetch and unpack it with bitbake
 # instead and point CMake at the local source tree.
 # Must match packaging/cmake/Modules/NetdataSQLite.cmake.
 SQLITE_YEAR = "2026"
-SQLITE_VERSION_NUMBER = "3530400"
-SRC_URI[sqlite.sha256sum] = "d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b"
+SQLITE_VERSION_NUMBER = "3540100"
+SRC_URI[sqlite.sha256sum] = "387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b"
 
 UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/tags"
 UPSTREAM_CHECK_REGEX = "${BPN}/releases/tag/v(?P<pver>(?!1\.99)\d+(?:\.\d+)*)"
