@@ -6,6 +6,7 @@ HOMEPAGE = "https://github.com/holgern/py-scrypt"
 SRC_URI += "file://0001-py-scrypt-remove-the-hard-coded-include-paths.patch \
             file://0002-tests-Do-not-compare-CPU-speed-estimates-in-the-inte.patch \
             file://0003-tests-Do-not-compare-CPU-speed-estimates-in-the-low-.patch \
+            file://0004-tests-Do-not-depend-on-the-CPU-speed-estimate.patch \
 "
 
 SRC_URI[sha256sum] = "0d212010ba8c2e55475ba6258f30cee4da0432017514d8f6e855b7f1f8c55c77"
