@@ -12,6 +12,6 @@ CVE_PRODUCT = "flask-cors"
 inherit pypi python_setuptools_build_meta
 
 DEPENDS += "python3-setuptools-scm-native"
-SRC_URI[sha256sum] = "30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601"
+SRC_URI[sha256sum] = "ee82b4c1578274ab82f63c26dbf0235165514128f8a61bd4da79ecf79c618e06"
 
 RDEPENDS:${PN} += "python3-flask"
