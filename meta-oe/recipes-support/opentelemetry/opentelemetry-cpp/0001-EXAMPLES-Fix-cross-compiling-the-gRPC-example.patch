@@ -1,0 +1,47 @@
+From a61c58b3eec913ee1d1fa0ff998dbead230a1121 Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 03:24:31 -0800
+Subject: [PATCH] [EXAMPLES] Fix cross-compiling the gRPC example
+
+When cross-compiling, cmake/grpc.cmake looks up the grpc_cpp_plugin of
+the build machine and sets gRPC_CPP_PLUGIN_EXECUTABLE, as the gRPC
+package does not provide the gRPC::grpc_cpp_plugin target then. The
+example still asks for the target, so configure fails:
+
+  CMake Error at examples/grpc/CMakeLists.txt:16 (message):
+    gRPC::grpc_cpp_plugin target not found.
+
+Use gRPC_CPP_PLUGIN_EXECUTABLE, which is set in both cases.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ examples/grpc/CMakeLists.txt | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/examples/grpc/CMakeLists.txt b/examples/grpc/CMakeLists.txt
+index 78d5f78..3571351 100644
+--- a/examples/grpc/CMakeLists.txt
++++ b/examples/grpc/CMakeLists.txt
+@@ -12,10 +12,10 @@ set(example_proto_hdrs "${CMAKE_CURRENT_BINARY_DIR}/messages.pb.h")
+ set(example_grpc_srcs "${CMAKE_CURRENT_BINARY_DIR}/messages.grpc.pb.cc")
+ set(example_grpc_hdrs "${CMAKE_CURRENT_BINARY_DIR}/messages.grpc.pb.h")
+ 
+-if(NOT TARGET gRPC::grpc_cpp_plugin)
++if(NOT gRPC_CPP_PLUGIN_EXECUTABLE)
+   message(
+     FATAL_ERROR
+-      "gRPC::grpc_cpp_plugin target not found. Please ensure that gRPC is installed and found with find_package."
++      "grpc_cpp_plugin not found. Please ensure that gRPC is installed and found with find_package."
+   )
+ endif()
+ 
+@@ -35,7 +35,7 @@ add_custom_command(
+   COMMAND
+     ${PROTOBUF_PROTOC_EXECUTABLE} ARGS "--grpc_out=${CMAKE_CURRENT_BINARY_DIR}"
+     "--cpp_out=${CMAKE_CURRENT_BINARY_DIR}" "--proto_path=${proto_file_path}"
+-    "--plugin=protoc-gen-grpc=$<TARGET_FILE:gRPC::grpc_cpp_plugin>"
++    "--plugin=protoc-gen-grpc=${gRPC_CPP_PLUGIN_EXECUTABLE}"
+     "${proto_file}")
+ 
+ add_library(example_grpc_proto ${example_grpc_srcs} ${example_grpc_hdrs}

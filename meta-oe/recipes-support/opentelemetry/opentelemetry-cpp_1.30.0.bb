@@ -7,7 +7,9 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 DEPENDS = "nlohmann-json"
-SRC_URI = "gitsm://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=main;tag=v${PV}"
+SRC_URI = "gitsm://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=main;tag=v${PV} \
+           file://0001-EXAMPLES-Fix-cross-compiling-the-gRPC-example.patch \
+           "
 SRCREV = "c7b64ec660c1b6c65dff0932b3d1c3483bc6db64"
 
 inherit cmake pkgconfig lib_package
