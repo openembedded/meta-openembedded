@@ -50,6 +50,8 @@ RDEPENDS:${PN} += "\
     perl-module-getopt-long \
     perl-module-i18n-langinfo \
     perl-module-parent \
+    perl-module-perlio \
+    perl-module-perlio-encoding \
     perl-module-posix \
     perl-module-utf8 \
     perl-module-version \
