@@ -3,14 +3,15 @@ HOMEPAGE = "https://www.pylint.org/"
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=c107cf754550e65755c42985a5d4e9c9"
 
-SRCREV = "66f15584d893078464e0d8ceab88db0a8117e8ec"
+SRCREV = "792624184eed50eeaac18dd8f06c827a437df50f"
 SRC_URI += "git://github.com/pylint-dev/pylint;branch=main;protocol=https;tag=v${PV} \
            file://0001-Adjust-test-expectations-for-ptest.patch \
            file://run-ptest \
            "
 
-inherit python_setuptools_build_meta ptest
+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
+inherit python_setuptools_build_meta ptest
 
 RDEPENDS:${PN} += "\
     python3-astroid \
@@ -33,12 +34,12 @@ RDEPENDS:${PN}-ptest += " \
     python3-misc \
     python3-py \
     python3-pytest \
-    python3-pytest-benchmark \
     python3-pytest-runner \
     python3-pytest-timeout \
     python3-pytest-xdist \
     python3-requests \
     python3-statistics \
+    python3-tkinter \
     python3-tomllib \
     python3-typing-extensions \
     python3-unittest-automake-output \
