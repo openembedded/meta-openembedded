@@ -66,6 +66,7 @@ PTESTS_FAST_META_PYTHON = "\
     python3-inotify \
     python3-ipy \
     python3-iso3166 \
+    python3-isodate \
     python3-jdcal \
     python3-jsmin \
     python3-meteorjson-orjson \
