@@ -4,14 +4,14 @@ HOMEPAGE = "https://salsa.debian.org/debian/adduser"
 SECTION = "base/utils"
 
 LICENSE = "GPL-2.0-or-later"
-LIC_FILES_CHKSUM = "file://debian/copyright;md5=9e982a4577268e2f3982abceafde3067"
+LIC_FILES_CHKSUM = "file://debian/copyright;md5=75548afcb2bef5393ebb97efc64b7c2b"
 
 SRC_URI = "https://launchpad.net/debian/+archive/primary/+sourcefiles/adduser/${PV}/${BPN}_${PV}.tar.xz \
            file://adduser-add-M-option-for-useradd.patch \
            file://0001-adduser-set-default-shell-with-sbin-nologin.patch \
 "
 
-SRC_URI[sha256sum] = "f0047b45306495b9a23bf1f412ce30a77685739dfafcaa628747bf94cba0c48c"
+SRC_URI[sha256sum] = "46a80d78a5b345d213ff0e1c34ddbd808ee3abe59603f36d3a6f5d277d184156"
 
 UPSTREAM_CHECK_URI = "${DEBIAN_MIRROR}/main/a/adduser"
 UPSTREAM_CHECK_REGEX = "adduser_(?P<pver>\d+(\.\d+)+)"
@@ -45,10 +45,12 @@ RDEPENDS:${PN} += "\
     perl-module-constant \
     perl-module-encode \
     perl-module-fcntl \
+    perl-module-feature \
     perl-module-file-find \
     perl-module-file-temp \
     perl-module-getopt-long \
     perl-module-i18n-langinfo \
+    perl-module-io-handle \
     perl-module-parent \
     perl-module-perlio \
     perl-module-perlio-encoding \

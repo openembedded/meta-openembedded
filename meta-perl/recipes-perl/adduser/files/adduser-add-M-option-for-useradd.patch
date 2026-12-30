@@ -19,10 +19,10 @@ Signed-off-by: Jackie Huang <jackie.huang@windriver.com>
  1 file changed, 2 insertions(+)
 
 diff --git a/adduser b/adduser
-index 9f195bc..e7cad37 100755
+index 65524a3..cf8d7e5 100755
 --- a/adduser
 +++ b/adduser
-@@ -742,6 +742,7 @@ if ($action eq "addsysuser") {
+@@ -787,6 +787,7 @@ if ($action eq "addsysuser") {
          '-g', $ingroup_name,
          '-s', $shell,
          '-u', $new_uid,
@@ -30,7 +30,7 @@ index 9f195bc..e7cad37 100755
          $new_name);
      if( $ua_ret == RET_INVALID_NAME_FROM_USERADD ) {
          $returnvalue = RET_INVALID_NAME_FROM_USERADD;
-@@ -1012,6 +1013,7 @@ if ($action eq "adduser") {
+@@ -1081,6 +1082,7 @@ if ($action eq "adduser") {
          '-g', $primary_gid,
          '-s', $shell,
          '-u', $new_uid,

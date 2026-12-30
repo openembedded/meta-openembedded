@@ -18,10 +18,10 @@ Signed-off-by: Kai Kang <kai.kang@windriver.com>
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/adduser b/adduser
-index e7cad37..62cbe72 100755
+index cf8d7e5..1be1727 100755
 --- a/adduser
 +++ b/adduser
-@@ -729,7 +729,7 @@ if ($action eq "addsysuser") {
+@@ -773,7 +773,7 @@ if ($action eq "addsysuser") {
      $home_dir = $special_home || $uid_pool{$new_name}{'home'} || '/nonexistent';
      $no_create_home = $home_dir =~ /^\/+nonexistent(\/|$)/ ? 1 : $no_create_home;
  
@@ -30,7 +30,7 @@ index e7cad37..62cbe72 100755
      $undouser = $new_name;
  
      my $useradd = which('useradd');
-@@ -1002,7 +1002,7 @@ if ($action eq "adduser") {
+@@ -1071,7 +1071,7 @@ if ($action eq "adduser") {
      if( !$disabled_login ) {
          $shell = $special_shell || $uid_pool{$new_name}{'shell'} || $config{"dshell"};
      } else {
@@ -39,25 +39,25 @@ index e7cad37..62cbe72 100755
      }
      log_debug( "creating new user %s with home_dir %s and shell %s", $new_name, $home_dir, $shell );
      $undouser = $new_name;
-@@ -1298,7 +1298,7 @@ sub unlock_user {
-     my $ret = existing_user_status(\%config, $user_name, undef);
-     if ($ret & EXISTING_FOUND) {
-         if ($ret & EXISTING_LOCKED) {
--            my $default_shell = $system ? "/usr/sbin/nologin" : "/bin/bash";
-+            my $default_shell = $system ? "/sbin/nologin" : "/bin/bash";
+@@ -1379,7 +1379,7 @@ sub unlock_user {
+         return;
+     }
  
-             # Get current shell state if available
-             my $shell = get_state_value($user_name, "shell") // $default_shell;
+-    my $default_shell = $system ? "/usr/sbin/nologin" : "/bin/bash";
++    my $default_shell = $system ? "/sbin/nologin" : "/bin/bash";
+     my $shell = get_state_value($user_name, "shell");
+     if (defined(state_errstr())) {
+         log_fatal( mtx("Cannot read the saved shell of user `%s': %s"), $user_name, state_errstr() );
 diff --git a/deluser b/deluser
-index 4b2d430..5a85580 100755
+index 6d4112f..8519a1e 100755
 --- a/deluser
 +++ b/deluser
-@@ -339,7 +339,7 @@ if($action eq "deluser") {
-         acquire_lock();
-         set_state_value($user, "shell", $egpwn_shell);
-         set_state_value($user, "locked", 1);
--        my $lock_ret = &systemcall('usermod', "-e", 1, "-f", 0, "-L", "-s", "/usr/sbin/nologin", $user);
-+        my $lock_ret = &systemcall('usermod', "-e", 1, "-f", 0, "-L", "-s", "/sbin/nologin", $user);
-         if( $lock_ret == 0 ) {
-             log_info( mtx("user `%s' successfully locked.\n", $user) );
-         } else {
+@@ -349,7 +349,7 @@ if($action eq "deluser") {
+             log_fatal( mtx("Cannot save the state of user `%s', account not locked: %s"), $user, state_errstr() );
+             exit( RET_FILE_ERROR );
+         }
+-        if (system('usermod', "-e", 1, "-f", 0, "-L", "-s", "/usr/sbin/nologin", $user) != 0) {
++        if (system('usermod', "-e", 1, "-f", 0, "-L", "-s", "/sbin/nologin", $user) != 0) {
+             log_fatal( mtx("usermod failed, user `%s' was not locked."), $user );
+             # do not leave a lock mark on an account that is not locked
+             set_state_value($user, "locked", $was_locked)
