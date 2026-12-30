@@ -1,0 +1,56 @@
+From e0a5cf12d5f6562ffe22827fa8119951493f490b Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 03:38:36 -0800
+Subject: [PATCH] lib: Use the system assert() in C++
+
+lib/assert/assert.h replaces the system header, and its assert() is a
+statement expression with a static variable, which is not allowed in
+constexpr functions. abseil uses assert() in the ones that check format
+strings, so everything that includes its headers fails to build with
+clang when gRPC is enabled:
+
+  absl/crc/crc32c.h:186:35: error: 'FormatSpecTemplate<void>' is
+  unavailable: Format specified does not match the arguments passed.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ lib/assert/assert.h | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/lib/assert/assert.h b/lib/assert/assert.h
+index 97c7460..b1cf902 100644
+--- a/lib/assert/assert.h
++++ b/lib/assert/assert.h
+@@ -19,6 +19,14 @@
+ 
+ #include "xref.h"
+ 
++#ifdef __cplusplus
++/* assert() below is a statement expression with a static variable, which can't
++ * be used in constexpr functions.  C++ library headers do that, so use the
++ * system assert() in C++.
++ */
++#include_next <assert.h>
++#endif
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+@@ -47,6 +55,7 @@ extern void _zlog_assert_failed(const struct xref_assert *xref,
+  * _zlog_assert_failed() is noreturn, the while condition will never be
+  * checked.
+  */
++#ifndef __cplusplus
+ #define assert(expr_)                                                          \
+ 	({                                                                     \
+ 		static const struct xref_assert _xref __attribute__(           \
+@@ -61,6 +70,8 @@ extern void _zlog_assert_failed(const struct xref_assert *xref,
+ 			} while (expr_);                                       \
+ 	})
+ 
++#endif /* !__cplusplus */
++
+ #define assertf(expr_, extra_, ...)                                            \
+ 	({                                                                     \
+ 		static const struct xref_assert _xref __attribute__(           \

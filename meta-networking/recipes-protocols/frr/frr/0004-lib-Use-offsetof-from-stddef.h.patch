@@ -1,0 +1,50 @@
+From 5be078c15b1d53e6bcc49862d9eb375f2f2975b4 Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 03:24:31 -0800
+Subject: [PATCH] lib: Use offsetof from stddef.h
+
+compiler.h defines its own offsetof if stddef.h has not been included
+yet. It casts a null pointer, which C++ does not allow in a constant
+expression, so northbound_grpc.cpp fails to build with the abseil and
+protobuf headers and clang:
+
+  absl/strings/internal/str_format/extension.h:293:19: error: static
+  assertion expression is not an integral constant expression
+  ./lib/compiler.h:261:32: note: expanded from macro 'offsetof'
+
+Include stddef.h, which always defines it, and drop the fallback.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ lib/compiler.h | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/lib/compiler.h b/lib/compiler.h
+index d52db13..aef66ea 100644
+--- a/lib/compiler.h
++++ b/lib/compiler.h
+@@ -6,6 +6,8 @@
+ #ifndef _FRR_COMPILER_H
+ #define _FRR_COMPILER_H
+ 
++#include <stddef.h>
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+@@ -254,14 +256,6 @@ extern "C" {
+ 		(_cmp_a < _cmp_b) ? -1 : ((_cmp_a > _cmp_b) ? 1 : 0);          \
+ 	})
+ 
+-#ifndef offsetof
+-#ifdef __compiler_offsetof
+-#define offsetof(TYPE, MEMBER) __compiler_offsetof(TYPE,MEMBER)
+-#else
+-#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)0)->MEMBER)
+-#endif
+-#endif
+-
+ #ifdef container_of
+ #undef container_of
+ #endif

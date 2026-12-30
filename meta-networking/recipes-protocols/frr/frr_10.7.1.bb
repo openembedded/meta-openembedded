@@ -15,6 +15,8 @@ SRC_URI = "git://github.com/FRRouting/frr.git;protocol=https;branch=stable/${@oe
            file://0001-lib-Don-t-use-paths-in-bison-output-defines-directiv.patch \
            file://0002-configure-Only-try-the-OpenBSD-libunwind-location-on.patch \
            file://0003-lib-Support-libyang-5.x-and-6.x-API.patch \
+           file://0004-lib-Use-offsetof-from-stddef.h.patch \
+           file://0005-lib-Use-the-system-assert-in-C.patch \
            "
 SRCREV = "f8c0b08dcb0c78f9e42b9b86ae70b049e4e617c1"
 
