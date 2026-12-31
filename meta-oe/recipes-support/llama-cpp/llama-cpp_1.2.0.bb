@@ -13,7 +13,7 @@ LIC_FILES_CHKSUM = " \
 
 DEPENDS = "ggml"
 
-SRCREV = "1579b02545274244eb159d204218d8dfab37baf0"
+SRCREV = "7b923e60af99239b876f33c192b736623ab573cf"
 SRC_URI = "git://github.com/ggml-org/llama.cpp.git;protocol=https;branch=master;tag=v${PV}"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
