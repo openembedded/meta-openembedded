@@ -1,0 +1,29 @@
+From 89f4655cd1f19f92559b02d03d25bfa72db674fa Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 22:56:51 -0800
+Subject: [PATCH] examples: Use LDFLAGS when linking
+
+The rule that builds the example programs compiles and links in one step,
+but only passes CFLAGS and LDLIBS. Linker options that the user or a
+distribution sets in LDFLAGS are ignored. Pass LDFLAGS too, as the
+built-in make rule does.
+
+Upstream-Status: Pending
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ examples/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/examples/Makefile b/examples/Makefile
+index 4786b54..f24a271 100644
+--- a/examples/Makefile
++++ b/examples/Makefile
+@@ -60,7 +60,7 @@ all: $(PROGRAMS)
+ 
+ # each example program is built from its single .c source of the same name
+ %: %.c
+-	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
+ 
+ DESTDIR = /usr/share/xmlsec1
+ install-ptest:
