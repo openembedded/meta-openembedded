@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://utils/mkyaffs2image.c;beginline=11;endline=13;md5=5f5
                     "
 
 # The commit date of SRCREV
-PV = "20260629"
+PV = "20261215"
 
 DEPENDS = "mtd-utils"
 
@@ -18,10 +18,9 @@ SRC_URI = "git://github.com/Aleph-One-Ltd/yaffs2;protocol=https;branch=master \
            file://0001-Makefile-add-LDFLAGS.patch \
            file://0002-define-loff_t-if-not-already-defined.patch \
            file://0003-yaffs_guts.h-define-YTIME_T-if-not-already-defined.patch \
-           file://0004-utils-Makefile-fix-symbolic-links.patch \
            "
 
-SRCREV = "474b3acb927d27b2305618aaf24456b9d33fe91b"
+SRCREV = "5355cd66f6cfc2905d9527848af6661c851d77bf"
 
 UPSTREAM_CHECK_COMMITS = True
 
