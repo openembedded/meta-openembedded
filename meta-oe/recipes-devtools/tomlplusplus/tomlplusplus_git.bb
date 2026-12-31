@@ -7,8 +7,8 @@ SRC_URI = "git://github.com/marzer/tomlplusplus.git;protocol=https;branch=master
            file://run-ptest \
 "
 
-PV = "3.5.2"
-SRCREV = "2a9b0e63044640a395b332620f55a31b0468c055"
+PV = "3.5.3"
+SRCREV = "e2d7b8950b9dc68600c9b4ff6ed0496ffd4d6abc"
 UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
 DEPENDS = "cmake-native"
