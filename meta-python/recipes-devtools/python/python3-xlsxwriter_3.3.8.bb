@@ -2,7 +2,7 @@ SUMMARY = "Python 2 and 3 compatibility library"
 HOMEPAGE = "https://xlsxwriter.readthedocs.io"
 SECTION = "devel/python"
 LICENSE = "BSD-2-Clause"
-LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=5249ec013d324b4f1e23d5b019e679ca"
+LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=c26d682aaa49c43836f47a4f6f3bef93"
 
 inherit pypi python_setuptools_build_meta
 
@@ -15,6 +15,6 @@ RDEPENDS:${PN} += " \
 	python3-io \
 "
 
-SRC_URI[sha256sum] = "2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e"
+SRC_URI[sha256sum] = "a34a7924a26d8c302d3a05f6324e18c76ff65f7b47efd7d0af585b786b79c007"
 
 BBCLASSEXTEND = "native nativesdk"
