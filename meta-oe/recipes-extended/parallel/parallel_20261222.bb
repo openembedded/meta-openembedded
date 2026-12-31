@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = " \
 "
 
 SRC_URI = "${GNU_MIRROR}/${BPN}/${BP}.tar.bz2"
-SRC_URI[sha256sum] = "95d3f68a482561c68fbc1a136b7e10098b7068493451b53380b322388403aa6f"
+SRC_URI[sha256sum] = "12fff24f1e78d0d7c8ae68897905162226098723c0e5e58faacbec060ea84d7f"
 
 UPSTREAM_CHECK_URI = "https://ftp.gnu.org/gnu/parallel/"
 UPSTREAM_CHECK_REGEX = "parallel-(?P<pver>\d{8})\.tar\.bz2"
