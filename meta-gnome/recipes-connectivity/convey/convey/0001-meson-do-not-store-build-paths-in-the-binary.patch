@@ -15,13 +15,13 @@ Upstream-Status: Inappropriate [oe-specific]
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/meson.build b/src/meson.build
-index 87690ada..ce722126 100644
+index df9cc566..61bb70b3 100644
 --- a/src/meson.build
 +++ b/src/meson.build
 @@ -4,8 +4,8 @@ conf = configuration_data()
  conf.set_quoted('GETTEXT_PACKAGE', meson.project_name())
  conf.set_quoted('G_LOG_DOMAIN', meson.project_name())
- conf.set_quoted('APP_ID', convey_id)
+ conf.set('APP_ID', '(g_getenv("FLATPAK_ID") ?: "@0@")'.format(convey_id))
 -conf.set_quoted('BUILD_ROOT_DIR', meson.project_build_root())
 -conf.set_quoted('GSETTINGS_DIR', meson.project_build_root() / 'desktop')
 +conf.set_quoted('BUILD_ROOT_DIR', '/usr/src')

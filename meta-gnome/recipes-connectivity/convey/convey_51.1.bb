@@ -37,7 +37,8 @@ SRC_URI = " \
     file://0002-meson-do-not-check-for-the-iso-xml-files-and-the-C.u.patch \
     file://0003-vala-unit-look-up-g-ir-compiler-with-find_program.patch \
 "
-SRCREV = "d24c1da859fc9cc2cfb19872b1d8e972d4dc1a20"
+SRCREV = "b4991213f5f320d0d8a14bd19b0b16bb6053fc0f"
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 REQUIRED_DISTRO_FEATURES = "gobject-introspection-data opengl"
 
