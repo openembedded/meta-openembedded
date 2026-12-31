@@ -4,7 +4,7 @@ HOMEPAGE = "https://fastapi.tiangolo.com/"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
 
-SRC_URI[sha256sum] = "fc899877963fd03556655e6cd7b470f232911b9d156c00c4cfed686858d58efa"
+SRC_URI[sha256sum] = "f73dcb3d193a2ad9bdeb811e12498bf874ca686e38443d6c674a69f423abd677"
 
 SRC_URI += "file://run-ptest"
 
