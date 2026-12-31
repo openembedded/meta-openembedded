@@ -15,7 +15,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3eab9a3cd580096821fd1e657e2f31d5"
 DEPENDS = "libextutils-config-perl-native libextutils-helpers-perl-native libextutils-installpaths-perl-native"
 
 SRC_URI = "${CPAN_MIRROR}/authors/id/L/LE/LEONT/Module-Build-Tiny-${PV}.tar.gz"
-SRC_URI[sha256sum] = "3726d622da6f655e88fdf89e4fd597709c44970b47de65082003e8d86b5e193a"
+SRC_URI[sha256sum] = "17d5a1f1284a1bc5cb29ee168ce194249f682eae37aaad1a820821822d227775"
 
 S = "${UNPACKDIR}/Module-Build-Tiny-${PV}"
 
