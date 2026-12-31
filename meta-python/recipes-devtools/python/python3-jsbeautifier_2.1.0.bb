@@ -8,7 +8,7 @@ inherit pypi setuptools3 ptest
 
 SRC_URI += "file://run-ptest"
 
-SRC_URI[sha256sum] = "9579d4e9dbaa00383f3efdff4c98c8140bb85ba319398e8b97cdaba27abd6ba3"
+SRC_URI[sha256sum] = "4efabe5c228f4c97f5ee6ca0a9c5699cc8bbf46e0858954621621ac43ac472ff"
 
 RDEPENDS:${PN} += "\
     python3-core \
