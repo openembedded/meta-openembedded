@@ -9,13 +9,14 @@ HOMEPAGE = "https://foss.heptapod.net/python-libs/passlib/wikis/home"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=c8449c5e10474d113ab787ed2753bafe"
 
-SRC_URI[sha256sum] = "f9d440ac69d82781df69bc231b1f48b09f8578766c3baed45d2eb734ae320b46"
+SRC_URI[sha256sum] = "d54418207fc47ff3f32e74cc06935709514bf059e4a03f1827d894f0c1e16af4"
 
 inherit pypi python_setuptools_build_meta python_hatchling
 
 RDEPENDS:${PN} += "\
     python3-misc \
     python3-crypt \
+    python3-ctypes \
     python3-logging \
     python3-netclient \
 "
