@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=9637dc508442c2f458df6444fca97e09"
 DEPENDS = "autoconf-archive-native flex-native"
 
 SRC_URI = "https://pcsclite.apdu.fr/files/${BP}.tar.xz"
-SRC_URI[sha256sum] = "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
+SRC_URI[sha256sum] = "4ad7f7a59008f3fc1b9aa13e258794835c0b0f24427e33a93d02b45e4f76a71a"
 
 UPSTREAM_CHECK_URI = "https://pcsclite.apdu.fr/files/"
 UPSTREAM_CHECK_REGEX = "pcsc-lite-(?P<pver>\d+(\.\d+)+)\.tar\.xz"
@@ -48,7 +48,6 @@ FILES:${PN} = "${sbindir}/pcscd \
                ${systemd_system_unitdir}/pcscd.service \
                ${systemd_system_unitdir}/pcscd.socket \
                ${nonarch_libdir}/sysusers.d \
-               ${exec_prefix}/sysusers.d \
                ${sysconfdir}/default/pcscd"
 FILES:${PN}-lib = "${libdir}/libpcsclite*${SOLIBS}"
 FILES:${PN}-dev = "${includedir} \
@@ -66,12 +65,7 @@ do_install:append() {
     rm -rf ${D}${datadir}/metainfo
     # In sysvinit environments, remove all systemd-related files
     if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'false', 'true', d)}; then
-        # pcsc-lite installs pcscd-sysusers.conf into systemd's sysusersdir when
-        # the systemd pkg-config variable is available (${libdir}/sysusers.d),
-        # and falls back to ${exec_prefix}/sysusers.d otherwise. Drop both so the
-        # file is not left unpackaged (installed-vs-shipped QA).
-        rm -rf ${D}${libdir}/sysusers.d
-        rm -rf ${D}${exec_prefix}/sysusers.d
+        rm -rf ${D}${nonarch_libdir}/sysusers.d
 
         rm -rf ${D}${systemd_system_unitdir}
         rm -rf ${D}${libdir}/systemd
