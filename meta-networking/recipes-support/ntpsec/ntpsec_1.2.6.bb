@@ -19,7 +19,7 @@ SRC_URI = "https://ftp.ntpsec.org/pub/releases/ntpsec-${PV}.tar.gz \
 
 SRC_URI[sha256sum] = "8023beb9a0c86a93f0bf94d43fd388c71a6fa54d80bcbd747d899915191bb592"
 
-UPSTREAM_CHECK_URI = "ftp://ftp.ntpsec.org/pub/releases/"
+UPSTREAM_CHECK_URI = "https://ftp.ntpsec.org/pub/releases/"
 
 inherit pkgconfig python3-dir python3targetconfig systemd update-alternatives update-rc.d useradd waf features_check
 
