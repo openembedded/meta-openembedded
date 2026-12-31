@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/pikepdf/pikepdf"
 LICENSE = "MPL-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=9741c346eef56131163e13b9db1241b3"
 
-SRC_URI[sha256sum] = "32b48c5a7b6b4ef62f85037762e8190546a3b8e7172a6aea50d655896ab8eaba"
+SRC_URI[sha256sum] = "174153d629dcc51951b3fe459bf709e4f332cb18a363122631c6731cd0fe6640"
 
 SRC_URI += "file://0001-pyproject.toml-Do-not-strip.patch"
 
