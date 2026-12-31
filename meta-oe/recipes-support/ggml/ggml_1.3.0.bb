@@ -6,7 +6,7 @@ SECTION = "libs"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=223b26b3c1143120c87e2b13111d3e99"
 
-SRCREV = "4b326040f9303c302abf1ab9703261be2286b167"
+SRCREV = "1b7fc2e968acd728a254926a97e673ce375e0942"
 SRC_URI = "git://github.com/ggml-org/ggml.git;protocol=https;branch=master;tag=v${PV}"
 
 inherit cmake
