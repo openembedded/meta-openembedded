@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=c0a769411d2af7894099e8ff75058c9f"
 
 inherit pypi python_setuptools_build_meta
 
-SRC_URI[sha256sum] = "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+SRC_URI[sha256sum] = "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
 
 DEPENDS += " \
 	python3-setuptools-scm-native \
