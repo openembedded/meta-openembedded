@@ -12,9 +12,9 @@ SRC_URI = "git://github.com/ip7z/7zip.git;protocol=https;branch=main;tag=${PV} \
            file://0001-Remove-treating-warning-as-errors.patch \
            file://7z_wrapper.sh \
            "
-SRCREV = "d3296e39e1f1f92c7b41c0c3848e65640428d42d"
+SRCREV = "c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b"
 
-UPSTREAM_CHECK_URI = "https://github.com/ip7z/7zip/releases/latest"
+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
 
 EXTRA_OEMAKE += " \
     CXXFLAGS_EXTRA='${CXXFLAGS}' \
