@@ -26,8 +26,10 @@ DEPENDS = " \
 DEPENDS:append:libc-musl = " libexecinfo"
 LDFLAGS:append:libc-musl = " -lexecinfo"
 
-SRCREV = "7be0cf2348d149c6bf5bd882fe91d3bec7d6aebb"
-SRC_URI = "git://gitlab.com/Remmina/Remmina;protocol=https;branch=master;tag=v${PV}"
+SRCREV = "03bb026b5fa1646115d1775367ccbfa27ae598cf"
+SRC_URI = "git://gitlab.com/Remmina/Remmina;protocol=https;branch=master;tag=v${PV} \
+           file://0001-Fix-build-on-macOS.patch \
+           "
 
 inherit cmake features_check mime mime-xdg gtk-icon-cache pkgconfig
 REQUIRED_DISTRO_FEATURES = "x11"
