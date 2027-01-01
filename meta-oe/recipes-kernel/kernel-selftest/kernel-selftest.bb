@@ -149,6 +149,7 @@ TEST_LIST = "\
 "
 # __MHWORDSIZE: the multilib header wrappers can't detect the word size when
 # clang builds for the bpf target.
+# FORCE_TARGETS: fail when any of TEST_LIST doesn't build, not only when all do.
 EXTRA_OEMAKE = '\
     CROSS_COMPILE=${TARGET_PREFIX} \
     ARCH=${ARCH} \
@@ -158,6 +159,7 @@ EXTRA_OEMAKE = '\
     CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${KBUILD_OUTPUT}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -D__MHWORDSIZE=${SITEINFO_BITS} -Wno-error=unused-command-line-argument" \
     DESTDIR="${D}" \
     V=1 \
+    FORCE_TARGETS=1 \
 '
 EXTRA_OEMAKE:append:toolchain-clang = "\
     LLVM=1 CONFIG_CC_IS_GCC= CONFIG_CC_IS_CLANG=y CONFIG_CC_IMPLICIT_FALLTHROUGH= \
