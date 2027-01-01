@@ -1,38 +1,46 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Khem Raj <khem.raj@oss.qualcomm.com>
-Date: Sat, 12 Sep 2026 00:00:00 -0700
-Subject: [PATCH] selftests/filesystems: idmapped_tmpfile: chown the layer
- directory into the idmapped range
+From 9ba6627ef6b12debd1c54443939718db63234274 Mon Sep 17 00:00:00 2001
+From: Bjoern Doebel <doebel@amazon.de>
+Date: Thu, 1 Oct 2026 08:24:11 +0000
+Subject: [PATCH] selftests/filesystems: Fix idmapped_tmpfile layer dir ownership
 
-mapped_caller_creates_and_links fails with EACCES:
+The recent idmapped_tmpfile selftest creates a new directory in tmpfs
+owned by user ID 0. It then idmaps the mount as caller [0,10000) to disk
+[10000,20000). The original uid 0 owner does not exist in the mapped
+range. As a result, mapped_caller_creates_and_links fails at the
+O_TMPFILE open because inode_permission() rejects MAY_WRITE access:
 
-  idmapped_tmpfile.c:145:mapped_caller_creates_and_links:Expected fd (-1) >= 0 (0)
+  idmapped_tmpfile.c:145:mapped_caller_creates_and_links:
+  Expected fd (-1) >= 0 (0)
 
-The fixture creates /tmp/d as root, i.e. owned by on-disk id 0. The
-idmapped mount maps caller ids [0, 10000) onto on-disk ids
-[10000, 20000), so the directory owner has no mapping through the mount
-and inode_permission() refuses MAY_WRITE with -EACCES because of
-HAS_UNMAPPED_ID(), before the world-writable mode is even looked at.
+Chown the directory into the mapped range to satisfy the UID
+requirement.
 
-Chown the directory to MAP_HOST so it is representable through the
-idmapped mount. The unmapped caller test still reaches the
-fsuidgid_has_mapping() check in vfs_tmpfile() and gets -EOVERFLOW.
-
-Fixes: d943e68edc5c ("selftests/filesystems: test O_TMPFILE creation on idmapped mounts")
-Upstream-Status: Pending
+Fixes: d943e68edc5cb ("selftests/filesystems: test O_TMPFILE creation on idmapped mounts")
+Cc: stable@vger.kernel.org # 7.2+
+Upstream-Status: Backport [https://git.kernel.org/torvalds/c/9ba6627ef6b1]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
+Link: https://patch.msgid.link/20261001082411.1493072-1-doebel@amazon.de
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+
 ---
- tools/testing/selftests/filesystems/idmapped_tmpfile.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/filesystems/idmapped_tmpfile.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/tools/testing/selftests/filesystems/idmapped_tmpfile.c b/tools/testing/selftests/filesystems/idmapped_tmpfile.c
+index bc411ab8281ea..77b96d0943578 100644
 --- a/tools/testing/selftests/filesystems/idmapped_tmpfile.c
 +++ b/tools/testing/selftests/filesystems/idmapped_tmpfile.c
-@@ -91,6 +91,8 @@
+@@ -91,6 +91,13 @@ FIXTURE_SETUP(idmapped_tmpfile)
  	ASSERT_EQ(mkdir(self->dir, 0777), 0);
  	/* World-writable so an unmapped caller still passes permission(). */
  	ASSERT_EQ(chmod(self->dir, 0777), 0);
-+	/* Owned by an id the idmapped mount can represent, else MAY_WRITE is refused. */
++	/*
++	 * The directory itself must be inside the range the mount maps.
++	 * Left owned by 0 it has no mapping in the mount, and
++	 * inode_permission() then fails MAY_WRITE via HAS_UNMAPPED_ID()
++	 * before any of the tmpfile logic is reached, regardless of mode.
++	 */
 +	ASSERT_EQ(chown(self->dir, MAP_HOST, MAP_HOST), 0);
  }
  

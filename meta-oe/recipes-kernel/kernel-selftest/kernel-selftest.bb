@@ -25,10 +25,7 @@ SRC_URI += "file://run-ptest \
             file://COPYING \
             file://0001-selftests-timers-Fix-clock_adjtime-for-newer-32-bit-.patch \
             file://0001-selftests-filelock-zero-initialize-struct-flock-in-o.patch \
-            file://0001-selftests-filelock-fix-the-test-plan-count-in-ofdloc.patch \
             file://0001-selftests-cgroup-memcontrol-keep-anon-page-touches-f.patch \
-            file://0001-selftests-filesystems-idmapped_tmpfile-chown-the-lay.patch \
-            file://0001-selftests-core-fix-unshare_test-with-large-fs.nr_ope.patch \
             file://0001-selftests-proc-proc-empty-vm-treat-pkey_alloc-ENOSPC.patch \
             file://0001-selftests-proc-read-tolerate-tasks-exiting-during-th.patch \
             file://0001-selftests-sched-install-cs_prctl_test-from-the-outpu.patch \
@@ -48,7 +45,16 @@ SRC_URI += "file://run-ptest \
             file://0001-selftests-net-icmp-skip-without-tcpdump.patch \
             file://0001-selftests-cgroup-wait-for-the-frozen-state-in-test_f.patch \
             ${@bb.utils.contains('PACKAGECONFIG', 'mm', '${MM_PATCH}', '', d)} \
+            ${@' '.join('file://%s;apply=no' % p for p in d.getVar('KERNEL_SELFTEST_BACKPORTS').split())} \
             "
+
+# Fixes merged in Linux 7.4 and tagged for stable. The sources come from the
+# kernel being built, so apply_backports skips those it already has.
+KERNEL_SELFTEST_BACKPORTS = "\
+    0001-selftests-core-fix-unshare_test-with-large-fs.nr_ope.patch \
+    0001-selftests-filelock-fix-the-test-plan-count-in-ofdloc.patch \
+    0001-selftests-filesystems-idmapped_tmpfile-chown-the-lay.patch \
+"
 
 # now we just test bpf and mm (formerly known as vm)
 # we will append other kernel selftest in the future
@@ -229,7 +235,7 @@ do_install() {
     chown root:root  -R ${D}/usr/kernel-selftest
 }
 
-do_patch[prefuncs] += "copy_kselftest_source_from_kernel remove_unrelated"
+do_patch[prefuncs] += "copy_kselftest_source_from_kernel apply_backports remove_unrelated"
 python copy_kselftest_source_from_kernel() {
     sources = (d.getVar("KERNEL_SELFTEST_SRC") or "").split()
     src_dir = d.getVar("STAGING_KERNEL_DIR")
@@ -242,6 +248,16 @@ python copy_kselftest_source_from_kernel() {
             oe.path.copytree(src, dest)
         else:
             bb.utils.copyfile(src, dest)
+}
+
+apply_backports() {
+    for p in ${KERNEL_SELFTEST_BACKPORTS}; do
+        if patch -d ${S} -p1 -R -F0 -f -s --dry-run -i ${UNPACKDIR}/$p >/dev/null 2>&1; then
+            bbnote "$p is already in the kernel"
+        else
+            patch -d ${S} -p1 -F0 -f -i ${UNPACKDIR}/$p || bbfatal "$p does not apply"
+        fi
+    done
 }
 
 remove_unrelated() {

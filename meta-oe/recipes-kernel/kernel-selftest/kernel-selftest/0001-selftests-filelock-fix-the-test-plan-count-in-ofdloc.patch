@@ -14,7 +14,7 @@ flags the mismatch and the test fails anyway:
 Set the plan to five.
 
 Fixes: 33d5b13098fb ("kselftest/filelock: report each test in oftlocks separately")
-Upstream-Status: Pending
+Upstream-Status: Backport [https://git.kernel.org/torvalds/c/d05de2360a3e]
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  tools/testing/selftests/filelock/ofdlocks.c | 2 +-
