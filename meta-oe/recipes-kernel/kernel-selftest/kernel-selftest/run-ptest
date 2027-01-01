@@ -39,11 +39,19 @@ fi
 # need (the options are in each collection's "config" file). Skip a test when
 # the running kernel has any of its options neither built in nor as a module.
 NEEDS_CONFIG="
-landlock:audit_test AUDIT
-landlock:fs_test AUDIT
-landlock:net_test AUDIT
-landlock:ptrace_test AUDIT
-landlock:scoped_abstract_unix_test AUDIT
+gpio:gpio-mockup.sh GPIO_MOCKUP
+ipc:msgque CHECKPOINT_RESTORE
+landlock:audit_test SECURITY_LANDLOCK AUDIT
+landlock:base_test SECURITY_LANDLOCK
+landlock:cap_test SECURITY_LANDLOCK
+landlock:fs_test SECURITY_LANDLOCK AUDIT
+landlock:net_test SECURITY_LANDLOCK AUDIT
+landlock:ns_test SECURITY_LANDLOCK
+landlock:ptrace_test SECURITY_LANDLOCK AUDIT
+landlock:scoped_abstract_unix_test SECURITY_LANDLOCK AUDIT
+landlock:scoped_signal_test SECURITY_LANDLOCK
+landlock:scoped_test SECURITY_LANDLOCK
+landlock:tsync_test SECURITY_LANDLOCK
 net:bridge_vlan_dump.sh BRIDGE_VLAN_FILTERING
 net:busy_poll_test.sh NETDEVSIM
 net:cmsg_so_mark.sh IPV6_MULTIPLE_TABLES
@@ -83,6 +91,9 @@ net:udpgro_frglist.sh NET_CLS_BPF
 net:vlan_bridge_binding.sh BRIDGE_VLAN_FILTERING
 net:vrf-xfrm-tests.sh NET_VRF XFRM_INTERFACE
 net:vrf_route_leaking.sh NET_VRF
+ptrace:get_set_sud SYSCALL_USER_DISPATCH
+syscall_user_dispatch:sud_benchmark SYSCALL_USER_DISPATCH
+syscall_user_dispatch:sud_test SYSCALL_USER_DISPATCH
 "
 if [ -r /proc/config.gz ]; then
     KCONFIG=$(zcat /proc/config.gz)
