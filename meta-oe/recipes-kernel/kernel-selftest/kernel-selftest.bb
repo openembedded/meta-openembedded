@@ -147,13 +147,15 @@ TEST_LIST = "\
     watchdog \
     zram \
 "
+# __MHWORDSIZE: the multilib header wrappers can't detect the word size when
+# clang builds for the bpf target.
 EXTRA_OEMAKE = '\
     CROSS_COMPILE=${TARGET_PREFIX} \
     ARCH=${ARCH} \
     CC="${CC} ${DEBUG_PREFIX_MAP}" \
     AR="${AR}" \
     LD="${LD}" \
-    CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${KBUILD_OUTPUT}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -Wno-error=unused-command-line-argument" \
+    CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${KBUILD_OUTPUT}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -D__MHWORDSIZE=${SITEINFO_BITS} -Wno-error=unused-command-line-argument" \
     DESTDIR="${D}" \
     V=1 \
 '
@@ -180,7 +182,7 @@ KERNEL_SELFTEST_SRC ?= "Makefile \
                         tools \
                         scripts \
                         arch \
-                        ${@bb.utils.filter('PACKAGECONFIG', 'mm', d)} \
+                        ${@bb.utils.contains('PACKAGECONFIG', 'mm', 'mm', 'mm/gup_test.h', d)} \
                         LICENSES \
 "
 do_compile() {
@@ -247,6 +249,7 @@ python copy_kselftest_source_from_kernel() {
         if os.path.isdir(src):
             oe.path.copytree(src, dest)
         else:
+            bb.utils.mkdirhier(os.path.dirname(dest))
             bb.utils.copyfile(src, dest)
 }
 
